@@ -1,0 +1,117 @@
+--- thinking/tools.py
++++ thinking/tools.py
+@@ -7,6 +7,8 @@ GLOB_TOOL = {
+     "input_schema": {
+         "type": "object",
+         "properties": {
++            "cwd": {"type": "string",
++                     "description": "Directory to run in, relative to the project root. Defaults to the project root."},
+             "pattern": {
+                 "type": "string",
+                 "description": "The glob pattern, e.g., '**/*.test.ts'"
+@@ -22,6 +24,8 @@ GREP_TOOL = {
+     "input_schema": {
+         "type": "object",
+         "properties": {
++            "path": {"type": "string",
++                     "description": "Directory or file to search, relative to the project root. Defaults to the project root."},
+             "pattern": {
+                 "type": "string",
+                 "description": "The regex or text to find."
+@@ -98,6 +102,10 @@ BASH_TOOL = {
+     "input_schema": {
+         "type": "object",
+         "properties": {
++            "cwd": {"type": "string",
++                     "description": "Directory to run in, relative to the project root. Defaults to the project root."},
++            "timeout": {"type": "number",
++                     "description": "Seconds before the command is killed (max 600, default 120)."},
+             "command": {
+                 "type": "string",
+                 "description": "The bash/shell command to execute."
+@@ -179,11 +187,84 @@ PATCH_TOOL = {
+     }
+ }
+ 
++FETCH_MEMORY_TOOL = {
++    "name": "fetch_memory",
++    "description": "Fetches the raw code content of a past interaction from the memory database using its Context Block ID. Use this if a memory summary seems relevant to your current task and you need to see the exact code that was written.",
++    "input_schema": {
++        "type": "object",
++        "properties": {
++            "entry_id": {
++                "type": "integer",
++                "description": "The integer ID of the Context Block to retrieve (e.g., 42)."
++            }
++        },
++        "required": ["entry_id"]
++    }
++}
++
++AEVE_READ_TOOL = {
++    "name": "aeve_read",
++    "description": "Reads a specific AST marker (function, class) from a file using Aeve's context bundler. This intelligently pulls just the requested logic and its dependencies without reading the whole file.",
++    "input_schema": {
++        "type": "object",
++        "properties": {
++            "file": {
++                "type": "string",
++                "description": "Path to the file to read."
++            },
++            "lang": {
++                "type": "string",
++                "description": "Language of the file (e.g., 'python', 'javascript')."
++            },
++            "marker": {
++                "type": "string",
++                "description": "The AST marker to read (e.g., 'my_function')."
++            }
++        },
++        "required": ["file", "lang", "marker"]
++    }
++}
++
++AEVE_EDIT_TOOL = {
++    "name": "aeve_edit",
++    "description": "Safely applies an edit to specific line batches in a file.",
++    "input_schema": {
++        "type": "object",
++        "properties": {
++            "file": {
++                "type": "string",
++                "description": "Path to the file to edit."
++            },
++            "lang": {
++                "type": "string",
++                "description": "Language of the file (e.g., 'python')."
++            },
++            "batches": {
++                "type": "array",
++                "description": "A list of batch numbers where the target code is located (e.g., [1] or [3, 4]).",
++                "items": {
++                    "type": "integer"
++                }
++            },
++            "search_block": {
++                "type": "string",
++                "description": "The exact original code block you want to replace."
++            },
++            "replace_block": {
++                "type": "string",
++                "description": "The new code block that will replace the search block."
++            }
++        },
++        "required": ["file", "lang", "batches", "search_block", "replace_block"]
++    }
++}
++
+ # The complete static tool suite
+ STATIC_TOOLS = [
+     GLOB_TOOL, GREP_TOOL, LS_TOOL, 
+     READ_TOOL, NOTEBOOK_READ_TOOL, 
+     BASH_TOOL, AGENT_TOOL, ASK_USER_TOOL,
+-    CHECK_SYNTAX_TOOL, PATCH_TOOL
++    CHECK_SYNTAX_TOOL, PATCH_TOOL, FETCH_MEMORY_TOOL,
++    AEVE_READ_TOOL, AEVE_EDIT_TOOL
+ ]
+ 

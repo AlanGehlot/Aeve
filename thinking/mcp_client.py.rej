@@ -1,0 +1,58 @@
+--- thinking/mcp_client.py
++++ thinking/mcp_client.py
+@@ -20,8 +20,13 @@ class MCPClientManager:
+     def load_config(self, filepath: str = "mcp_config.json"):
+         """Loads standard MCP server configurations from a JSON file."""
+         if not os.path.exists(filepath):
+-            logger.warning(f"MCP config file {filepath} not found.")
+-            return
++            # Fallback to the package root directory
++            package_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++            fallback_path = os.path.join(package_root, filepath)
++            if not os.path.exists(fallback_path):
++                logger.warning(f"MCP config file {filepath} not found in cwd or package root.")
++                return
++            filepath = fallback_path
+ 
+         try:
+             with open(filepath, 'r', encoding='utf-8') as f:
+@@ -34,13 +39,17 @@ class MCPClientManager:
+                 env = config.get("env", {})
+                 
+                 if command:
+-                    if "your_api_key_here" in str(env.values()):
+-                        logger.warning(f"Skipping MCP server '{name}' due to placeholder API key.")
+-                        continue
+-                        
+-                    # Merge existing environment with the config's env
+                     merged_env = os.environ.copy()
+-                    merged_env.update(env)
++                    
++                    # If mcp_config specifies env vars, apply them only if not already provided by settings.json
++                    for k, v in env.items():
++                        if k not in merged_env or not merged_env[k]:
++                            merged_env[k] = v
++                            
++                    # If any required API keys are still placeholders, skip the server gracefully
++                    if "your_api_key_here" in str(merged_env.values()):
++                        logger.warning(f"Skipping MCP server '{name}' due to placeholder API key in settings.")
++                        continue
+                     
+                     self.connect(command, args, merged_env)
+                     logger.info(f"Loaded MCP server config: {name}")
+@@ -53,6 +62,15 @@ class MCPClientManager:
+         Example: connect("npx", ["-y", "@modelcontextprotocol/server-postgres", "..."])
+         """
+         args = args or []
++        # De-dupe: load_config can run more than once in a process (cwd + package-
++        # root discovery, or a re-init on reconnect), and re-registering the same
++        # server just spawns a second identical child that fails/duplicates and
++        # doubles the startup cost. Key on command + args.
++        sig = (command, tuple(args))
++        for existing in self.server_configs:
++            if (getattr(existing, "command", None), tuple(getattr(existing, "args", []) or [])) == sig:
++                logger.info(f"[MCP] Skipping already-registered server: {command} {' '.join(args)}")
++                return
+         logger.info(f"[MCP] Registering server: {command} {' '.join(args)}")
+         server_params = StdioServerParameters(command=command, args=args, env=env)
+         self.server_configs.append(server_params)

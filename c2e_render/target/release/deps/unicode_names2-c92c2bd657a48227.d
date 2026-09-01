@@ -1,0 +1,14 @@
+D:\Aeve\c2e_render\target\release\deps\unicode_names2-c92c2bd657a48227.d: C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\lib.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\jamo.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\iter_str.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_phf.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_alias.rs
+
+D:\Aeve\c2e_render\target\release\deps\libunicode_names2-c92c2bd657a48227.rlib: C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\lib.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\jamo.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\iter_str.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_phf.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_alias.rs
+
+D:\Aeve\c2e_render\target\release\deps\libunicode_names2-c92c2bd657a48227.rmeta: C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\lib.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\jamo.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\iter_str.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_phf.rs D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_alias.rs
+
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\lib.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\jamo.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode_names2-1.3.0\src\iter_str.rs:
+D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated.rs:
+D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_phf.rs:
+D:\Aeve\c2e_render\target\release\build\unicode_names2-75ae11142ba48285\out/generated_alias.rs:
+
+# env-dep:OUT_DIR=D:\\Aeve\\c2e_render\\target\\release\\build\\unicode_names2-75ae11142ba48285\\out

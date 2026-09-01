@@ -1,0 +1,13 @@
+TARGET BATCHES: 1
+<<<< SEARCH
+CREATE TABLE users (
+    id INT,
+    id INT,
+    name VARCHAR(255)
+);
+==== REPLACE
+CREATE TABLE users (
+    id INT,
+    name VARCHAR(255)
+);
+>>>>

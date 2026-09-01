@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aeve</title>
+  <!-- The server injects the session token plus a fetch wrapper right before
+       the closing head tag, so every /api call below is authenticated without
+       any token handling in the frontend. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d97757'/%3E%3Ctext x='16' y='22.5' font-family='Segoe UI,Arial,sans-serif' font-size='18' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/theme.css?v=6">
+  <link rel="stylesheet" href="/static/css/base.css?v=6">
+  <link rel="stylesheet" href="/static/css/components.css?v=6">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="empty" style="width:100vw;">
+      <div class="spinner" style="width:22px;height:22px;"></div>
+      <h2>Starting Aeve…</h2>
+    </div>
+  </div>
+  <script>window.Prism = { manual: true };</script>
+  <script src="/static/vendor/prism.js?v=6"></script>
+  <script type="module" src="/static/js/app.js?v=6"></script>
+</body>
+</html>

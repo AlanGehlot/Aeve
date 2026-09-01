@@ -1,0 +1,5 @@
+function sendOrderConfirmation($email, $order_details) {
+    // BUG: Sends null body
+    $body = null;
+    mail($email, "Order Confirmed", $body);
+}

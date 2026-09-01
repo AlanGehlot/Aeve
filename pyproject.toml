@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeve"
+version = "0.2.0"
+description = "Aeve: a coding agent with ambiguity-guarded edits, checkpoints/undo, and a symbol graph"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+    "psutil",
+    "llama-cpp-python",
+    "huggingface-hub",
+    "litellm",
+    "mcp",
+    "nodeenv",
+    "tree-sitter>=0.23",
+    "tree-sitter-language-pack",
+    # the server and desktop shell - previously missing, so `pip install -e .`
+    # produced an install that could not start
+    "fastapi",
+    "uvicorn[standard]",
+    "pywebview",
+    "pydantic>=2",
+    "instructor",
+    "numpy",
+    "httpx",             # OpenRouter key exchange in aeve_server
+    "cryptography",      # at-rest encryption: secretstore + auth store
+    "click",             # aeve_anchor.cli
+]
+
+# Semantic memory is optional. faiss-cpu + sentence-transformers pull in torch
+# (~2GB) and frequently fail or time out on a first Windows install - and when
+# they were hard requirements that failure stopped the whole app (including the
+# UI) from starting. They are an extra now: `pip install -e .[memory]` turns on
+# semantic search; without it the app runs and memory uses keyword search only.
+[project.optional-dependencies]
+memory = [
+    "faiss-cpu",
+    "sentence-transformers",
+]
+
+[project.scripts]
+aeve = "core:main"
+aeve-server = "aeve_server:main"
+aeve-mcp = "aeve_mcp:main"
+
+[tool.setuptools]
+packages = ["memory", "thinking", "aeve_anchor", "aeve_graph", "aeve_lsp", "aeve_flow"]
+py-modules = ["core", "config", "bootstrap", "ui_types", "aeve_api",
+              "aeve_server", "aeve_desktop", "security", "aeve_rules",
+              "checkpoints", "gitops", "aeve_mcp", "aeve_bridge"]
+
+[tool.setuptools.package-data]
+aeve_anchor = ["queries/*.scm"]
+aeve_graph = ["queries/*.scm", "conventions.json"]
+thinking = ["tools_json/*.json", "prompts_json/*.json"]
+
+[tool.setuptools.data-files]
+"static" = ["static/index.html", "static/openrouter_callback.html", "static/style.css", "static/transitions.css"]
+"static/css" = ["static/css/base.css", "static/css/components.css", "static/css/theme.css"]
+"static/js" = ["static/js/api.js", "static/js/app.js", "static/js/artifacts.js", "static/js/diff.js", "static/js/icons.js", "static/js/markdown.js", "static/js/sidebar.js", "static/js/store.js", "static/js/theme.js", "static/js/timeline.js"]
+"static/js/views" = ["static/js/views/chat_review.js", "static/js/views/chat_usage.js", "static/js/views/chat.js", "static/js/views/customize.js", "static/js/views/explorer.js", "static/js/views/filepanel.js", "static/js/views/login.js", "static/js/views/memory.js", "static/js/views/settings.js"]
+"static/vendor" = ["static/vendor/prism.js"]

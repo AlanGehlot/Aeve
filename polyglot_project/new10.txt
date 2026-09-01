@@ -1,0 +1,16 @@
+TARGET BATCHES: 1
+<<<< SEARCH
+class App {
+    fun getStatusMessage(success: Boolean): String {
+        // BUG: Always returns Error
+        return "Error"
+    }
+}
+==== REPLACE
+class App {
+    fun getStatusMessage(success: Boolean): String {
+        // BUG: Always returns Error
+        return if (success) "Success" else "Error"
+    }
+}
+>>>>

@@ -1,0 +1,12 @@
+TARGET BATCHES: 1
+<<<< SEARCH
+    public void processPurchase(int count) {
+        // BUG: Adds to inventory instead of deducting
+        this.stock = this.stock + count;
+    }
+==== REPLACE
+    public void processPurchase(int count) {
+        // BUG: Adds to inventory instead of deducting
+        this.stock = this.stock - count;
+    }
+>>>>

@@ -1,0 +1,16 @@
+D:\Aeve\c2e_render\target\release\deps\unic_char_property-9ff6f5e4cd240cc7.d: C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\lib.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\pkg_info.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\property.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\range_types.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\macros.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\tables.rs
+
+D:\Aeve\c2e_render\target\release\deps\libunic_char_property-9ff6f5e4cd240cc7.rlib: C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\lib.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\pkg_info.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\property.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\range_types.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\macros.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\tables.rs
+
+D:\Aeve\c2e_render\target\release\deps\libunic_char_property-9ff6f5e4cd240cc7.rmeta: C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\lib.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\pkg_info.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\property.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\range_types.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\macros.rs C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\tables.rs
+
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\lib.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\pkg_info.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\property.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\range_types.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\macros.rs:
+C:\Users\Shivali\ Choudhary\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unic-char-property-0.9.0\src\tables.rs:
+
+# env-dep:CARGO_PKG_DESCRIPTION=UNIC — Unicode Character Tools — Character Property taxonomy, contracts and build macros
+# env-dep:CARGO_PKG_NAME=unic-char-property
+# env-dep:CARGO_PKG_VERSION=0.9.0

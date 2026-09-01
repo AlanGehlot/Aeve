@@ -1,0 +1,197 @@
+/* base.css — reset, window shell, sidebar/main layout, topbar */
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+body {
+  font-family: var(--font-ui);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: var(--line-height);
+  color: var(--text-primary);
+  background: var(--bg-dark);
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius:6px; border:2px solid transparent; background-clip:padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip:padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.app { display:flex; height:100vh; width:100vw; }
+
+/* ---- sidebar ---- */
+.sidebar {
+  width: var(--sidebar-width); min-width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display:flex; flex-direction:column;
+  user-select:none;
+}
+.sidebar-body { display:flex; flex-direction:column; flex:1; min-height:0; }
+.sidebar-tabs { display:flex; gap:4px; padding:10px 10px 6px; }
+.tab {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:7px 10px; border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm); font-weight:560; color: var(--text-secondary);
+  cursor:pointer; transition: background var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+.tab:hover { background: var(--bg-hover); color: var(--text-primary); }
+.tab.active { background: var(--bg-active); color: var(--text-primary); }
+.tab svg { width:15px; height:15px; }
+
+.sidebar-nav { padding:6px 8px; display:flex; flex-direction:column; gap:1px; }
+.nav-item {
+  display:flex; align-items:center; gap:11px;
+  padding:8px 10px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: var(--font-size); cursor:pointer;
+  transition: background var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+.nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+.nav-item.active { background: var(--bg-active); color: var(--text-primary); }
+.nav-item svg { width:17px; height:17px; opacity:.85; flex-shrink:0; }
+.nav-item .badge { margin-left:auto; font-size:10px; padding:1px 6px; border-radius:6px; background: var(--accent-soft); color: var(--accent-hover); }
+.nav-item .row-btn {
+  margin-left:auto; opacity:0; padding:3px; border-radius:5px; display:flex;
+  color: var(--text-muted); transition: opacity var(--speed) var(--ease);
+}
+.nav-item .row-btn + .row-btn { margin-left:2px; }
+.nav-item:hover .row-btn { opacity:.75; }
+.nav-item .row-btn:hover { opacity:1; background: var(--bg-active); color: var(--text-primary); }
+.nav-item .row-btn.danger:hover { color: var(--danger); }
+.nav-item .row-btn svg { width:14px; height:14px; }
+.nav-item .label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.nav-item .live-dot { width:7px; height:7px; border-radius:50%; background: var(--success); margin-left:auto;
+  animation: pulse 1.2s var(--ease) infinite; flex-shrink:0; }
+
+.sidebar-section { padding:12px 8px 4px; display:flex; flex-direction:column; min-height:0; }
+.section-head {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:4px 10px; color: var(--text-muted);
+  font-size:11px; font-weight:640; letter-spacing:.04em; text-transform:uppercase;
+}
+.section-head .add { cursor:pointer; opacity:.7; padding:2px; border-radius:5px; display:flex; }
+.section-head .add:hover { opacity:1; background: var(--bg-hover); }
+.section-head .add svg { width:14px; height:14px; }
+
+.tree { overflow-y:auto; padding:0 8px; max-height:180px; }
+.list-scroll { overflow-y:auto; flex:1; padding:0 8px; }
+
+.sidebar-foot {
+  margin-top:auto; padding:10px 12px; border-top:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.avatar { width:26px; height:26px; border-radius:8px; background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:640; flex-shrink:0; }
+.foot-meta { min-width:0; }
+.foot-meta .name { font-size:13px; font-weight:560; }
+.foot-meta .sub { font-size:11px; color: var(--text-muted); display:flex; align-items:center; gap:5px; }
+.conn-dot { width:6px; height:6px; border-radius:50%; background: var(--danger); flex-shrink:0; }
+.conn-dot.on { background: var(--success); }
+
+/* ---- main + titlebar/header ---- */
+.main { flex:1; display:flex; flex-direction:column; background: var(--bg-main); min-width:0; }
+.topbar {
+  height:48px; display:flex; align-items:center; gap:10px; flex-shrink:0;
+  padding:0 14px 0 16px; border-bottom:1px solid var(--border); color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  background: var(--bg-main); user-select:none;
+}
+.topbar .crumb { color: var(--text-primary); font-weight:540; }
+.topbar .crumb-sep { opacity:.4; }
+.topbar .crumb-zone { display:flex; align-items:center; gap:10px; height:100%; }
+.topbar .top-spacer { flex:1; align-self:stretch; }
+
+/* window controls — right-hand end of the bar (frameless desktop shell only) */
+.top-actions { display:flex; align-items:center; gap:2px; margin-right:6px; }
+.traffic { display:flex; gap:8px; align-items:center; margin-left:10px; padding:0 2px; }
+.traffic[hidden] { display:none; }
+/* Quiet by default: neutral grey dots. Only the button under the cursor reveals
+   its colour and stretches from a dot into a horizontal capsule; the other two
+   stay grey circles. Colour + glyph + action all agree:
+   minimize = green −, full-screen = amber ○, close = red ×. */
+.tl { width:13px; height:13px; border-radius:999px; cursor:pointer; position:relative;
+  background: var(--text-muted);
+  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25);
+  transition: width .18s var(--ease-spring), background .14s var(--ease), filter .12s var(--ease); }
+.tl:active { filter: brightness(.9); }
+.tl:hover { width:26px; filter: brightness(1.08); }
+.tl.min:hover   { background:#28c840; }   /* green → minimize */
+.tl.max:hover   { background:#febc2e; }   /* amber → full-screen */
+.tl.close:hover { background:#ff5f57; }   /* red   → close */
+/* Glyphs: weight 800, no stroke, grid-centred so − ○ × sit on the optical
+   middle. Revealed with the capsule when a button is hovered. */
+.tl::after { position:absolute; inset:0; display:grid; place-items:center;
+  font: 800 11px/1 "Segoe UI", sans-serif; color: rgba(0,0,0,.72); opacity:0;
+  transition: opacity .12s; padding-bottom:.5px; }
+/* Glyph matches the action: minimize −, full-screen ○, close ×. */
+.tl.min::after   { content:"−"; font-size:13px; }
+.tl.max::after   { content:"○"; font-size:10px; font-weight:700; }
+.tl.close::after { content:"×"; font-size:12px; }
+.tl:hover::after { opacity:1; }
+.top-chip {
+  display:flex; align-items:center; gap:7px; padding:5px 11px; border-radius:999px;
+  background: var(--accent-soft); color: var(--accent-hover); font-size: var(--font-size-xs);
+  font-weight:600; cursor:pointer; border:1px solid transparent; white-space:nowrap;
+}
+.top-chip:hover { border-color: var(--accent); }
+.top-chip[hidden] { display:none; }
+.top-chip .spinner { width:11px; height:11px; border-width:1.5px; }
+.top-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+  border-radius:8px; color: var(--text-secondary); cursor:pointer;
+  transition: background var(--speed) var(--ease), color var(--speed) var(--ease); }
+.top-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.top-btn svg { width:17px; height:17px; }
+
+/* ---- window minimize / restore / close motion (frameless desktop shell) ----
+   The traffic lights fire native pywebview calls (destroy / minimize /
+   toggle_fullscreen), which are instant. We play a short animation on the whole
+   app shell FIRST, so closing collapses and minimizing drops toward the taskbar
+   instead of blinking out; the shell fades back in when the window is restored.
+   Origin is bottom-centre so the motion reads as "toward the dock". */
+.app { transform-origin: 50% 100%; }
+@keyframes winClose    { to { opacity:0; transform: scale(.93) translateY(10px); } }
+@keyframes winMinimize { to { opacity:0; transform: scale(.82) translateY(64px); } }
+@keyframes winRestore  { from { opacity:0; transform: scale(.9) translateY(44px); } }
+@keyframes winResize   { from { opacity:.72; transform: scale(.985); } }
+.app.win-closing    { animation: winClose .2s var(--ease) forwards; pointer-events:none; }
+.app.win-minimizing { animation: winMinimize .19s var(--ease-out) forwards; pointer-events:none; }
+.app.win-restoring  { animation: winRestore .26s var(--ease-out); }
+.app.win-resizing   { animation: winResize .22s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .app.win-closing, .app.win-minimizing, .app.win-restoring, .app.win-resizing { animation:none; }
+}
+
+/* drag-to-resize handles — a frameless window has no OS resize border, so we
+   draw invisible grips on the edges/corners (desktop shell only; injected by
+   app.js when the pywebview API is present). */
+#rz-grips { position:fixed; inset:0; z-index:200; pointer-events:none; }
+#rz-grips .rz { position:absolute; pointer-events:auto; }
+.rz-n  { top:0;    left:8px;  right:8px;  height:4px; cursor:ns-resize; }
+.rz-s  { bottom:0; left:8px;  right:8px;  height:4px; cursor:ns-resize; }
+.rz-w  { left:0;   top:8px;   bottom:8px; width:4px;  cursor:ew-resize; }
+.rz-e  { right:0;  top:8px;   bottom:8px; width:4px;  cursor:ew-resize; }
+.rz-nw { top:0;    left:0;  width:9px; height:9px; cursor:nwse-resize; }
+.rz-se { bottom:0; right:0; width:9px; height:9px; cursor:nwse-resize; }
+.rz-ne { top:0;    right:0; width:9px; height:9px; cursor:nesw-resize; }
+.rz-sw { bottom:0; left:0;  width:9px; height:9px; cursor:nesw-resize; }
+body.rz-active, body.rz-active * { user-select:none !important; }
+
+.content { flex:1; display:flex; min-height:0; min-width:0; }
+.view { flex:1; min-height:0; min-width:0; display:flex; flex-direction:column; }
+.view[hidden] { display:none; }
+.view.view-anim { animation: viewIn .22s var(--ease-out); }
+@keyframes viewIn { from { opacity:0; transform: translateY(8px) scale(.995); } }
+
+.empty {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; color: var(--text-muted); text-align:center; padding:40px;
+}
+.empty h2 { color: var(--text-secondary); font-weight:560; font-size:17px; }
+.empty svg { width:40px; height:40px; opacity:.4; stroke-width:1.4; }
+
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width:14px; height:14px; border-radius:50%; flex-shrink:0;
+  border:2px solid var(--accent-soft); border-top-color: var(--accent);
+  animation: spin .8s linear infinite;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }

@@ -1,0 +1,55 @@
+=== TARGET BATCHES: batch1 ===
+
+[batch1 | solve]
+def solve(puzzle):
+    import re
+    left, right = puzzle.split(" == ")
+    left_words = re.findall(r'[A-Z]+', left)
+    right_word = right.strip()
+    
+    words = left_words + [right_word]
+    letters = set(c for w in words for c in w)
+    if len(letters) > 10:
+        return None
+        
+    first_letters = set(w[0] for w in words)
+    
+    coeff = {c: 0 for c in letters}
+    for w in left_words:
+        for i, c in enumerate(reversed(w)):
+            coeff[c] += 10**i
+    for i, c in enumerate(reversed(right_word)):
+        coeff[c] -= 10**i
+        
+    sorted_letters = sorted(letters, key=lambda c: abs(coeff[c]), reverse=True)
+    sorted_coeffs = [coeff[c] for c in sorted_letters]
+    sorted_firsts = [c in first_letters for c in sorted_letters]
+    
+    max_rem = [sum(c for c in sorted_coeffs[i:] if c > 0) * 9 for i in range(len(sorted_coeffs) + 1)]
+    min_rem = [sum(c for c in sorted_coeffs[i:] if c < 0) * 9 for i in range(len(sorted_coeffs) + 1)]
+    
+    def search(index, current_sum, used_mask):
+        if index == len(sorted_letters):
+            if current_sum == 0:
+                return {}
+            return None
+            
+        if current_sum + max_rem[index] < 0 or current_sum + min_rem[index] > 0:
+            return None
+            
+        c_coeff = sorted_coeffs[index]
+        is_first = sorted_firsts[index]
+        
+        for d in range(10):
+            if (used_mask & (1 << d)) == 0:
+                if d == 0 and is_first:
+                    continue
+                    
+                res = search(index + 1, current_sum + c_coeff * d, used_mask | (1 << d))
+                if res is not None:
+                    res[sorted_letters[index]] = d
+                    return res
+                    
+        return None
+        
+    return search(0, 0, 0)

@@ -1,0 +1,756 @@
+--- thinking/orchestrator.py
++++ thinking/orchestrator.py
+@@ -14,26 +14,261 @@ class ThinkingResult:
+     messages: Optional[List[Dict[str, Any]]] = None
+ 
+ import json
++import re
+ import litellm
++import asyncio
+ from thinking.tools import STATIC_TOOLS
+ from thinking.executor import execute_tool
+ from thinking.mcp_client import MCPClientManager
+-from thinking.prompts import SYSTEM_PROMPT_TRADEOFF, SYSTEM_PROMPT_THINKING
++from thinking.prompt_engine import PromptEngine
+ from thinking.rules_parser import get_project_rules
+-from ui_bridge import AeveUIBridge
++from thinking.tool_schema import (select as select_tools, describe_selection,
++                                  load_tools, for_provider, capabilities,
++                                  PARALLEL_SAFE_TOOLS)
++from thinking.budget import RunBudget, CancelToken, Cancelled, BudgetExceeded
++from memory.ui_stream import stream_logger
++from ui_types import AeveUIBridge
+ import os
++import time
++from contextlib import nullcontext as _nullctx
+ 
+-def is_error_result(tool_name: str, result: str) -> bool:
+-    if result.startswith("Error:") or result.startswith("Execution Error:"):
++
++# --------------------------------------------------------------------------- #
++# Why a ReAct phase stopped before it declared itself done.
++#
++# Shared by both orchestrators ΓÇö the execution phase (output_orchestrator)
++# imports these to explain an unfinished run in words the user can act on:
++# "stopped at the step limit" reads differently from "stopped at its budget
++# ceiling", and collapsing them to one message loses the distinction the user
++# needs to decide what to do next. The values are opaque sentinels; only their
++# distinctness matters.
++# --------------------------------------------------------------------------- #
++RESEARCH_MAX_STEPS = "max_steps"
++RESEARCH_ERRORS = "error_streak"
++RESEARCH_BUDGET = "budget"
++
++#: Step at which research gets a one-time nudge to converge ΓÇö commit to its
++#: findings rather than keep browsing. Drawn from real perf logs where research
++#: ran 30-38 steps (re-reading, re-grepping) on tasks that needed a handful;
++#: generation over a transcript that big is the single largest cost of a run
++#: (70-79% of wall time in those logs), so ending the browse early is the
++#: biggest speed lever the harness has.
++_RESEARCH_SOFT_CAP = 12
++
++
++def _is_dedup_note(content: Any) -> bool:
++    """True for an executor dedup pointer ΓÇö a result that starts "(You already ΓÇª".
++
++    Those come back when the model re-reads or re-greps something it already
++    fetched this task (see thinking/executor._dedup). They are not errors, so a
++    step that only produced them reads as a success ΓÇö but it carried no NEW
++    information, and counting it as progress is exactly what let research spin in
++    place. Detecting it lets the loop tell "made progress" from "asked again".
++    """
++    return isinstance(content, str) and content.lstrip().startswith("(You already ")
++
++
++def append_active_set(messages: List[Dict[str, Any]],
++                      config: ModelConfig = DEFAULT_CONFIG
++                      ) -> List[Dict[str, Any]]:
++    """
++    Append the active-set grounding block as the FINAL message of a phase.
++
++    The block is a small, recency-ranked list of what this session has touched,
++    so the model can resolve "it", "that file", "the timelog" instead of asking
++    every time (see thinking/active_set.py). It is appended once, at the end,
++    before the ReAct loop starts: its content is fixed for the phase, and the
++    cache manager keeps the final message outside the cached prefix, so it costs
++    nothing on the steps that follow.
++
++    Best-effort by construction: grounding is an aid and must never fail a run,
++    and it adds literally nothing on a first turn ΓÇö render_block returns "" when
++    the session has touched nothing yet.
++    """
++    try:
++        if not getattr(config, "active_set", True):
++            return messages
++        from thinking import active_set
++        b = active_set.bound()
++        cid = b[0] if b else "default"
++        turn = b[1] if b else 0
++        block = active_set.render_block(
++            cid, turn,
++            max_entries=getattr(config, "active_set_max", active_set.MAX_ENTRIES),
++            window=getattr(config, "active_set_window", active_set.WINDOW))
++        if block:
++            messages = list(messages) + [{"role": "user", "content": block}]
++    except Exception as e:
++        logger.debug(f"active-set grounding skipped: {e}")
++    return messages
++
++
++def sanitize_tool_calls(msg_dict: Dict[str, Any]) -> Dict[str, Any]:
++    """
++    Repair unparseable tool-call arguments BEFORE the message enters history.
++
++    When a model hits its output limit mid-JSON, the truncated string comes
++    back as `function.arguments`. The executor already catches that and returns
++    an error result ΓÇö but the broken string used to stay in the message list,
++    and providers validate history server-side: every subsequent request then
++    fails with `messages[N].tool_calls[0].function.arguments must be a valid
++    JSON object string`, the error streak trips, and the run dies. One bad
++    generation poisoned the whole conversation.
++
++    Replacing the arguments with "{}" keeps the tool_call/result pairing intact
++    (the paired error result tells the model what happened) while making the
++    history valid again.
++    """
++    for tc in (msg_dict.get("tool_calls") or []):
++        fn = tc.get("function") if isinstance(tc, dict) else None
++        if not isinstance(fn, dict):
++            continue
++        args = fn.get("arguments")
++        if isinstance(args, str):
++            try:
++                json.loads(args)
++            except (ValueError, TypeError):
++                logger.warning(
++                    f"Tool call {fn.get('name')!r} returned truncated/invalid "
++                    f"JSON arguments ({len(args)} chars); replacing with {{}} "
++                    f"so the conversation stays sendable.")
++                fn["arguments"] = "{}"
++    return msg_dict
++
++
++#: per-tool-result cap for the trade-off call; head+tail keeps signatures and
++#: conclusions, which is what an option comparison actually cites
++_TRADEOFF_TOOL_CHARS = 1600
++
++
++def _condense_tool_results(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
++    """
++    A copy of the transcript with long tool outputs shortened.
++
++    Only tool messages are touched, and only over the cap - the model's own
++    reasoning and the user's words go through verbatim.
++    """
++    out = []
++    for m in messages:
++        content = m.get("content")
++        if (m.get("role") == "tool" and isinstance(content, str)
++                and len(content) > _TRADEOFF_TOOL_CHARS):
++            head = content[: _TRADEOFF_TOOL_CHARS * 2 // 3]
++            tail = content[-_TRADEOFF_TOOL_CHARS // 3:]
++            m = dict(m)
++            m["content"] = (f"{head}\n...[{len(content) - _TRADEOFF_TOOL_CHARS} "
++                            f"chars trimmed for the trade-off step]...\n{tail}")
++        out.append(m)
++    return out
++
++
++#: the model's private working notes (see <reasoning> in prompts.py). They are
++#: valuable IN the loop and noise in the final answer, so every user-facing
++#: return strips them ΓÇö which is also what makes the prompt's "be as rough as
++#: you need" promise true.
++_SCRATCHPAD_RE = re.compile(r"<scratchpad>.*?(?:</scratchpad>|\Z)\s*",
++                            re.DOTALL | re.IGNORECASE)
++_MARKER_LINE_RE = re.compile(r"(?m)^\s*#\s*Execution Complete\s*$\n?")
++
++
++def clean_final_answer(text: str) -> str:
++    """Strip scratchpad blocks and the completion marker from a final reply."""
++    if not text:
++        return text
++    out = _SCRATCHPAD_RE.sub("", text)
++    out = _MARKER_LINE_RE.sub("", out)
++    out = re.sub(r"\n{3,}", "\n\n", out).strip()
++    return out or text.strip()
++
++
++def _last_assistant_text(messages: List[Dict[str, Any]]) -> str:
++    """
++    The model's most recent prose, for the read-only path that returns an
++    answer instead of an architectural decision.
++    """
++    for msg in reversed(messages or []):
++        if msg.get("role") == "assistant":
++            content = msg.get("content")
++            if isinstance(content, str) and content.strip():
++                return clean_final_answer(content)
++    return ""
++
++#: Commands whose exit code is an ANSWER, not a malfunction.
++#:
++#: grep/findstr exit 1 for "no match", find exits 1 for "nothing found", test
++#: and diff and cmp exit 1 for "false"/"differs", which/where exit 1 for "not
++#: installed". Every one of those is a successful question successfully
++#: answered "no".
++#:
++#: Treating them as failures is not cosmetic: `error_streak` counts them, and
++#: three in a row abort the phase. A real run died with "Execution aborted due
++#: to recurring tool failures" after `ls /mingw64/bin | grep sfml` and friends
++#: correctly reported that SFML was not installed ΓÇö the agent was doing exactly
++#: the right thing and got killed for it.
++_EXIT_CODE_IS_AN_ANSWER = {
++    "grep", "egrep", "fgrep", "rg", "ag", "findstr", "find",
++    "test", "[", "diff", "cmp", "which", "where", "command", "hash",
++}
++
++
++#: "Exit Code: 1  (0.3s)" ΓÇö the code, tolerating the duration suffix.
++#: The old parser did int() on the whole remainder, which ALWAYS raised on the
++#: "  (0.3s)" suffix shell.render() appends ΓÇö so every bash failure (pytest 1,
++#: build 2, missing binary 127) was scored as success, the error-streak abort
++#: never fired for the most-used tool, and failing output was handed back
++#: without the "analyze the traceback" framing (H-1).
++_EXIT_CODE_RE = re.compile(r"^Exit Code:\s*(-?\d+)")
++
++
++def _segment_heads(command: str) -> List[str]:
++    """The command word of each pipeline/`;`/&&/|| segment, basename'd."""
++    heads = []
++    for seg in re.split(r"\|\|?|&&|;|\n", command or ""):
++        seg = seg.strip()
++        while seg[:1] in "({":                    # `(grep x)` / `{ grep x; }`
++            seg = seg[1:].lstrip()
++        m = re.match(r"\S+", seg)
++        if not m:
++            continue
++        head = m.group(0).rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
++        head = head[:-4] if head.lower().endswith(".exe") else head
++        heads.append(head)
++    return heads
++
++
++def _bash_exit_is_failure(result: str, command: str = "") -> bool:
++    """
++    Whether a non-zero bash exit should count against the error streak.
++
++    Exit code 1 from a search is "not found". Anything else non-zero ΓÇö and any
++    code above 1 even from a search ΓÇö is a genuine failure.
++    """
++    first = (result or "").split("\n", 1)[0]
++    m = _EXIT_CODE_RE.match(first)
++    if not m:
++        return False
++    code = int(m.group(1))
++    if code == 0:
++        return False
++    if code == 1:
++        # Only the HEAD of each segment counts. Scanning every token masked
++        # real failures: `npm test` and `cargo test` exiting 1 were forgiven
++        # because the literal word "test" appeared as an argument.
++        if any(h in _EXIT_CODE_IS_AN_ANSWER for h in _segment_heads(command)):
++            return False
++    return True
++
++
++def is_error_result(tool_name: str, result: str, args: Optional[Dict] = None) -> bool:
++    if (result.startswith("Error:") or
++        result.startswith("Execution Error:") or
++        result.startswith("TypeScript/JavaScript Errors:") or
++        result.startswith("MCP Tool Error:") or
++        result.startswith("MCP Execution Error:")):
+         return True
+     if tool_name == "bash":
+         if result.startswith("Exit Code: "):
+-            try:
+-                code_str = result.split("\n")[0].replace("Exit Code: ", "").strip()
+-                if code_str != "0":
+-                    return True
+-            except:
+-                pass
++            return _bash_exit_is_failure(result, (args or {}).get("command", ""))
+     if tool_name == "check_syntax":
+         if result.startswith("Found ") and "issues:" in result:
+             return True
+@@ -60,7 +295,9 @@ class ThinkingOrchestrator:
+                  ask_user_callback: Optional[Callable[[TradeOffMatrix], Awaitable[str]]] = None,
+                  ask_user_string_callback: Optional[Callable[[str], Awaitable[str]]] = None,
+                  config: ModelConfig = DEFAULT_CONFIG, 
+-                 allow_sub_agents: bool = True):
++                 allow_sub_agents: bool = True,
++                 budget=None,
++                 cancel=None):
+         """
+         Initializes the Thinking Orchestrator.
+         """
+@@ -73,15 +310,54 @@ class ThinkingOrchestrator:
+             
+         self.config = config
+         self.allow_sub_agents = allow_sub_agents
++        # Inbox for receiving messages asynchronously (e.g. from send_message tool)
++        import asyncio
++        self.inbox = asyncio.Queue()
++        self.conversation_id = getattr(self.config, "conversation_id", None) or "default"
+         self.mcp = MCPClientManager()
+         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++        # mcp_config.json is Aeve's OWN config and correctly lives in the
++        # install dir. Project rules are NOT: they belong to the user's repo.
+         self.mcp.load_config(os.path.join(base_dir, "mcp_config.json"))
+-        
+-        # Phase 1: Institutional Knowledge
+-        self.project_rules = get_project_rules(base_dir)
++        # Optional run accounting and a way to stop mid-flight.
++        # A shared RunBudget lets both phases bill into one total.
++        self.budget = budget
++        self.cancel = cancel
++
++    @property
++    def project_rules(self) -> str:
++        """
++        Rules for the CURRENT project, read fresh each access.
++
++        This orchestrator is constructed once and reused for every request,
++        which may target different projects. Caching the rules at __init__ (and
++        from Aeve's install dir) meant every task got the install dir's rules,
++        forever. workspace_root() is bound per-request by set_workspace().
++        """
++        try:
++            from thinking.executor import workspace_root
++            return get_project_rules(workspace_root())
++        except Exception:
++            return ""
+ 
+     async def _default_terminal_ask(self, matrix: TradeOffMatrix) -> str:
+         """Fallback CLI prompt if no UI callback is provided."""
++        # In the GUI/server there is no interactive stdin, so input() below
++        # blocks a thread-pool worker forever. This path is also what an
++        # unbridged SUB-AGENT hits. When stdin is not a TTY, do not block: pick
++        # the recommended option (or the first) and record why.
++        import sys
++        if not sys.stdin or not sys.stdin.isatty():
++            idx = getattr(matrix, "recommended_option_index", -1)
++            if isinstance(idx, int) and 0 <= idx < len(matrix.options):
++                chosen = matrix.options[idx]
++            elif matrix.options:
++                chosen = matrix.options[0]
++            else:
++                return "No interactive input available; proceeding with best judgement."
++            logger.warning("No TTY for HITL question; auto-selecting recommended "
++                           f"option '{chosen.title}'.")
++            return f"Auto-selected (no interactive UI): {chosen.title}"
+         print("\n\n" + "="*50)
+         print("≡ƒ¢æ HUMAN-IN-THE-LOOP PAUSE: AMBIGUOUS ARCHITECTURE")
+         print("="*50)
+@@ -121,6 +397,14 @@ class ThinkingOrchestrator:
+ 
+     async def _default_terminal_ask_string(self, question: str) -> str:
+         """Fallback CLI prompt for flat string questions (like terminal permissions)."""
++        # This is the APPROVAL path for dangerous operations. With no TTY (the
++        # GUI/server, or an unbridged sub-agent) input() would hang a worker
++        # forever, so refuse instead - "no" is the safe default for an
++        # unanswered risk, matching AskGate/SAFE_DEFAULT.
++        import sys
++        if not sys.stdin or not sys.stdin.isatty():
++            logger.warning(f"No TTY to approve '{question}'; denying by default.")
++            return "no"
+         print("\n\n" + "="*50)
+         print("≡ƒ¢æ HUMAN-IN-THE-LOOP PAUSE")
+         print("="*50)
+@@ -130,94 +414,348 @@ class ThinkingOrchestrator:
+         choice = await loop.run_in_executor(None, input, "Your answer (Yes/No): ")
+         return choice.strip()
+ 
+-    async def process_task(self, task: str, memory_context: str) -> ThinkingResult:
++    async def process_task(self, task: str, memory_context: str = "",
++                           history: Optional[List[Dict[str, str]]] = None,
++                           skip_tradeoff: bool = False,
++                           resume_messages: Optional[List[Dict[str, Any]]] = None) -> ThinkingResult:
+         """
+         The STTC Thinking Loop + ReAct Tool Calling.
+-        1. Explores codebase via Tools (Research Phase).
+-        2. Generates the Trade-Off Matrix.
+-        3. Evaluates ambiguity.
+-        4. Pauses for HITL if needed.
+         """
+-        logger.info("Starting Research Phase...")
+-        
+-        system_content = SYSTEM_PROMPT_THINKING + "\n\nYou are currently in the research phase. Use tools to gather context."
+-        if self.project_rules:
+-            system_content = self.project_rules + system_content
+-            
+-        messages = [
+-            {"role": "system", "content": system_content},
+-            {"role": "user", "content": f"TASK:\n{task}\n\nMEMORY CONTEXT:\n{memory_context}"}
+-        ]
++        logger.info(f"Starting Thinking (Research) Phase for task: {task[:50]}...")
+         
+-        base_tools = [t for t in STATIC_TOOLS if self.allow_sub_agents or t["name"] != "agent"]
+-        available_tools = base_tools + self.mcp.get_dynamic_tools()
++        system_content = PromptEngine.build_thinking_prompt(self.project_rules,
++                                                            allow_sub_agents=self.allow_sub_agents)
++
++        if resume_messages is not None:
++            # We are continuing a previous agent's brain state
++            messages = list(resume_messages)
++            # Make sure system prompt is updated (in case tools/rules changed)
++            if messages and messages[0].get("role") == "system":
++                messages[0]["content"] = system_content
++            # Append the new instruction
++            messages.append({"role": "user", "content": f"[CONTINUATION INSTRUCTION]:\n{task}"})
++        else:
++            # Standard fresh startup
++            messages = [{"role": "system", "content": system_content}]
++            if history:
++                from thinking.vision import inject_vision
++                from thinking.executor import workspace_root
++                ws_root = workspace_root()
++                
++                for m in history:
++                    if m.get("role") in ("user", "assistant") and m.get("content"):
++                        formatted_content = m["content"]
++                        if m.get("role") == "user":
++                            formatted_content = inject_vision(formatted_content, ws_root)
++                        messages.append({"role": m["role"], "content": formatted_content})
++                        
++            repo_map = ""
++            relevant = ""
++            try:
++                from aeve_graph.repomap import repo_map_for
++                from thinking.executor import workspace_root, relevant_code_for
++                loop = asyncio.get_running_loop()
++                repo_map = await loop.run_in_executor(
++                    None, lambda: repo_map_for(workspace_root(), 1200))
++                relevant = await relevant_code_for(task, 6)
++            except Exception as e:
++                logger.warning(f"repo map / relevant-code skipped: {e}")
++            ctx = f"TASK:\n{task}\n\nMEMORY CONTEXT:\n{memory_context}"
++            if relevant:
++                ctx = ("RELEVANT CODE ΓÇö the local semantic index matched these symbols to your "
++                       "request; their bodies are below. Start from these and edit them directly; "
++                       "read the file only if you need more than what is shown here:\n"
++                       f"{relevant}\n\n" + ctx)
++            if repo_map:
++                ctx = ("REPO MAP ΓÇö the most-referenced symbols grouped by file, for orientation. Use "
++                       "it to jump straight to the right file with find_symbol / aeve_read instead of "
++                       "globbing; verify by reading the actual code, and don't assume it is "
++                       f"exhaustive:\n{repo_map}\n\n" + ctx)
++            messages.append({"role": "user", "content": ctx})
++        # Same recency-ranked grounding block the execution phase gets, so a
++        # research turn can resolve "it"/"that file" too. Appended LAST so it
++        # stays outside the cached prefix (see append_active_set).
++        messages = append_active_set(messages, self.config)
++
++        # Phase-scoped and format-normalised. Previously every tool was passed
++        # in Anthropic shape to an OpenAI-shaped API, and the research phase was
++        # handed `patch` and `aeve_edit` despite its prompt forbidding edits.
++        # Definitions come from thinking/tools_json/*.json, are filtered by
++        # phase, then reshaped for whichever provider this model belongs to -
++        # OpenAI, Anthropic, Gemini and DeepSeek disagree on both the wire
++        # format and which JSON Schema keywords they accept.
++        _declared = load_tools() or list(STATIC_TOOLS)
++        available_tools = for_provider(
++            select_tools(_declared + list(self.mcp.get_dynamic_tools()),
++                         phase="research", allow_sub_agents=self.allow_sub_agents),
++            self.config.thinking_model)
++        _caps = capabilities(self.config.thinking_model)
++        logger.info(f"research phase tools: {describe_selection(available_tools)}")
++
++        budget = self.budget or RunBudget(max_steps=20)
++        cancel = self.cancel
+         
+         # ReAct Loop
+         error_tool_call_ids = set()
+         error_streak = 0
++        progress_metric = 0
++        unproductive_streak = 0     # consecutive steps that surfaced nothing new
++        nudged = False              # the one-time convergence nudge
++        max_steps = budget.max_steps or 20
+         
+-        for step in range(10): # max 10 tool turns
+-            response = await litellm.acompletion(
+-                model=self.config.thinking_model,
+-                messages=messages,
+-                tools=available_tools
+-            )
++        step = 0
++        research_t0 = time.monotonic()
++        try:
++            from memory.ui_stream import stream_logger as _sl
++            _sl.log_phase("research", "start")
++        except Exception:
++            pass
++        while step < max_steps:
++            step += 1
++            try:
++                # Process any messages received in the background inbox
++                while not self.inbox.empty():
++                    msg = self.inbox.get_nowait()
++                    messages.append({"role": "user", "content": f"[Message from Parent Agent]: {msg}"})
++
++                # Bound the history before it outgrows the window (fatal on a
++                # local model). Elides old tool-result text, keeps pairing intact.
++                from thinking import context_budget
++                messages = context_budget.compact_messages(messages, self.config)
++                # Apply intelligent prompt caching to the system message prefix
++                from thinking.cache_manager import PromptCacheManager
++                messages = PromptCacheManager.configure_messages_for_caching(messages, self.config.thinking_model)
++                
++                # Anthropic prompt caching is generally available; the
++                # 2024-07-31 beta header is no longer needed. PromptCacheManager
++                # owns any header a provider does require.
++                extra_headers = PromptCacheManager.extra_headers(self.config.thinking_model)
++
++                # Streams assistant text to the UI token-by-token and returns
++                # the same ModelResponse shape as the blocking call. Also lets
++                # a Stop land mid-generation instead of after the reply.
++                from thinking.llm import acomplete
++                response = await acomplete(
++                    model=self.config.thinking_model,
++                    messages=messages,
++                    config=self.config,
++                    budget=budget,
++                    tools=available_tools,
++                    extra_headers=extra_headers if extra_headers else None,
++                    stream=getattr(self.config, "streaming", True),
++                    cancel=cancel,
++                    phase="research",
++                )
++            except (Cancelled, BudgetExceeded) as stop:
++                logger.warning(f"Stopping research phase: {stop}")
++                break
++            except Exception as e:
++                logger.error(f"LLM API Exception: {e}")
++                try:
++                    from memory.runlog import runlog
++                    runlog.llm_error("research", str(e), attempt=error_streak + 1)
++                except Exception:
++                    pass
++                error_streak += 1
++                if error_streak >= 3:
++                    logger.warning("Error streak reached 3 after API failures. Breaking ReAct loop.")
++                    break
++                messages.append({"role": "user", "content": f"System Alert: The previous completion attempt failed with API error: {str(e)[:200]}. Please retry."})
++                await asyncio.sleep(2)  # Backoff before retry
++                continue
++                
++            # acomplete already billed this against the model that ACTUALLY
++            # served it (budget= above), so cost follows a provider fallback
++            # instead of always being attributed to thinking_model ΓÇö which is
++            # what silently mis-priced runs and disabled the max_usd ceiling.
++            try:
++                budget.check(cancel)
++            except (Cancelled, BudgetExceeded) as stop:
++                logger.warning(f"Stopping research phase: {stop}")
++                break
++
+             msg = response.choices[0].message
++            if msg.content:
++                stream_logger.log_thought(msg.content)
++                
+             # Filter out none values for litellm message dict
+             msg_dict = {k: v for k, v in msg.model_dump().items() if v is not None}
+-            messages.append(msg_dict)
++            if "content" not in msg_dict:
++                msg_dict["content"] = ""
++            messages.append(sanitize_tool_calls(msg_dict))
+             
+             if not msg.tool_calls:
+                 logger.info("Research complete. No more tools called.")
+                 break
+                 
++            # Read-only research: independent parallel-safe reads run together,
++            # while anything else (ask_user, exploratory bash) stays sequential.
++            # Results are recorded in the model's original call order.
++            ERR_PREFIX = "Execution failed with the following traceback. Analyze the failure and try again.\n\n"
+             step_has_success = False
+-            for tool_call in msg.tool_calls:
+-                args = json.loads(tool_call.function.arguments)
++            step_has_new_info = False    # a genuinely new fetch, not a dedup pointer
++            slots = [None] * len(msg.tool_calls)     # (content, is_error) per call
++            todo = []                                # (idx, tool_call, args) to run
++
++            for idx, tool_call in enumerate(msg.tool_calls):
++                try:
++                    args = json.loads(tool_call.function.arguments)
++                except json.JSONDecodeError as e:
++                    logger.error(f"Malformed JSON arguments in tool call {tool_call.function.name}: {e}")
++                    slots[idx] = (f"Error: Malformed JSON arguments for tool "
++                                  f"'{tool_call.function.name}': {e}. Please provide valid JSON arguments.", True)
++                    continue
+                 logger.info(f"Tool Called: {tool_call.function.name}")
+-                result = await execute_tool(tool_call.function.name, args, self.ask_user_string_callback, self.mcp)
+-                
+-                is_err = is_error_result(tool_call.function.name, result)
++                todo.append((idx, tool_call, args))
++
++            def _fmt(name, res, a):
++                if is_error_result(name, res, a):
++                    return (f"{ERR_PREFIX}{res}", True)
++                return (res, False)
++
++            async def _run_one(tc, a):
++                # research is read-only: the command policy refuses anything that writes
++                return await execute_tool(tc.function.name, a,
++                                          self.ask_user_string_callback,
++                                          self.mcp, read_only=True)
++
++            _parallel_safe = PARALLEL_SAFE_TOOLS()
++            par = [(i, tc, a) for (i, tc, a) in todo
++                   if tc.function.name in _parallel_safe]
++            seq = [(i, tc, a) for (i, tc, a) in todo
++                   if tc.function.name not in _parallel_safe]
++            if len(par) < 2:                         # nothing to gain forking one call
++                seq, par = todo, []
++
++            if par:
++                gathered = await asyncio.gather(
++                    *[_run_one(tc, a) for (_, tc, a) in par], return_exceptions=True)
++                for (i, tc, a), res in zip(par, gathered):
++                    slots[i] = ((f"{ERR_PREFIX}{res}", True) if isinstance(res, Exception)
++                                else _fmt(tc.function.name, res, a))
++            for (i, tc, a) in seq:
++                res = await _run_one(tc, a)
++                slots[i] = _fmt(tc.function.name, res, a)
++
++            # record in original order; condense earlier error tracebacks as we
++            # append so the context window does not explode on a run of failures
++            for idx, tool_call in enumerate(msg.tool_calls):
++                content, is_err = slots[idx] or ("Error: no result produced.", True)
+                 if is_err:
+                     error_tool_call_ids.add(tool_call.id)
+-                    
+-                    # Condense prior errors to prevent context window explosion
+                     for m in messages:
+-                        if m.get("role") == "tool" and m.get("tool_call_id") in error_tool_call_ids:
+-                            prefix = "Execution failed with the following traceback. Analyze the failure and try again.\n\n"
+-                            if m.get("content", "").startswith(prefix):
+-                                orig_result = m["content"][len(prefix):]
+-                                m["content"] = condense_error(orig_result)
+-                                
+-                    formatted_result = f"Execution failed with the following traceback. Analyze the failure and try again.\n\n{result}"
++                        if (m.get("role") == "tool"
++                                and m.get("tool_call_id") in error_tool_call_ids
++                                and m.get("content", "").startswith(ERR_PREFIX)):
++                            m["content"] = condense_error(m["content"][len(ERR_PREFIX):])
+                 else:
+                     step_has_success = True
+-                    formatted_result = result
+-                    
++                    if not _is_dedup_note(content):
++                        step_has_new_info = True
++                
++                # If the tool result contains image attachments (e.g. from a view_image tool),
++                # convert it into a multi-modal payload before appending.
++                if isinstance(content, str):
++                    from thinking.vision import inject_vision
++                    from thinking.executor import workspace_root
++                    ws_root = workspace_root()
++                    content = inject_vision(content, ws_root)
++                
+                 messages.append({
+                     "role": "tool",
+                     "tool_call_id": tool_call.id,
+                     "name": tool_call.function.name,
+-                    "content": formatted_result
++                    "content": content,
+                 })
+-                
++
+             if not step_has_success:
+                 error_streak += 1
+             else:
+                 error_streak = 0
+-                
++
++            # Progress means NEW information, not merely a non-error result: a
++            # dedup pointer is the model re-asking for what it already has. Only
++            # real progress resets the spin counter and earns extra steps.
++            if step_has_new_info:
++                progress_metric += 1
++                unproductive_streak = 0
++                # Extend for genuine progress, but to a far lower ceiling than
++                # before (was 50 ΓÇö research that long is browsing, not
++                # converging). With the nudge below, typical research now lands
++                # around 10-15 steps instead of 30+.
++                if progress_metric > 6 and progress_metric % 4 == 0 and max_steps < 26:
++                    max_steps += 3
++            else:
++                unproductive_streak += 1
++
++            # Two steps running that surfaced nothing new (errors or dedup
++            # pointers) means more reading will not change the plan. Converge
++            # and let the trade-off / execution phase use what we have.
++            if unproductive_streak >= 2:
++                logger.info("Research stopped surfacing new information; "
++                            "converging early instead of re-treading it.")
++                break
++
++            # One gentle nudge partway through: commit to the findings rather
++            # than keep browsing. Fires once; the model may still continue if it
++            # genuinely needs to.
++            if not nudged and step >= _RESEARCH_SOFT_CAP:
++                nudged = True
++                messages.append({"role": "user", "content":
++                    "You have explored enough to name the change sites. Unless "
++                    "you are missing something specific, stop calling tools now "
++                    "and give your FINDINGS."})
++
+             if error_streak >= 3:
+                 logger.warning("Error streak reached 3. Breaking ReAct loop to prevent infinite error loop.")
+                 break
+         else:
+-            logger.warning("ReAct loop reached maximum steps (10) without completing research. Proceeding with incomplete context.")
+-        
++            logger.warning(f"ReAct loop reached dynamic maximum steps ({max_steps}) without completing research. Proceeding with incomplete context.")
++
++        _research_elapsed = time.monotonic() - research_t0
++        budget.add_seconds("research", _research_elapsed)
++        try:
++            from memory.ui_stream import stream_logger as _sl
++            _sl.log_phase("research", "end", _research_elapsed,
++                          f"{step} step{'s' if step != 1 else ''}")
++        except Exception:
++            pass
++
++
++        if skip_tradeoff:
++            # A read-only question has no architecture to weigh. Running the
++            # matrix anyway costs a full re-send of the research transcript and
++            # produces an "option" the user never asked to choose between.
++            logger.info("Trade-off phase skipped (read-only question).")
++            answer = _last_assistant_text(messages) or \
++                "I looked into it but could not produce an answer."
++            return ThinkingResult(decision_summary=answer, matrix=None,
++                                  chosen_option_index=None, messages=messages)
++
+         logger.info("Moving to Trade-Off generation...")
+         # Swap the system prompt to enforce the TradeOff formatting rules
+-        messages[0] = {"role": "system", "content": SYSTEM_PROMPT_TRADEOFF}
+-        
+-        matrix = await generate_tradeoff_matrix(messages, config=self.config)
+-        
++        messages[0] = {"role": "system", "content": PromptEngine.build_tradeoff_prompt(self.project_rules)}
++
++        # Apply intelligent prompt caching to the new system message prefix
++        from thinking.cache_manager import PromptCacheManager
++        messages = PromptCacheManager.configure_messages_for_caching(messages, self.config.thinking_model)
++
++        # The matrix call re-sends the whole research transcript, and raw tool
++        # output is the bulk of it - file bodies the matrix does not need to
++        # weigh pros and cons. Long tool results are trimmed in a COPY (live
++        # history keeps every byte for the execution handoff). No cache value
++        # is lost: the system message was just swapped, so every provider's
++        # prefix cache is already dead at message zero for this call.
++        matrix_messages = _condense_tool_results(messages)
++        with (budget.phase("tradeoff") if budget else _nullctx()):
++            matrix = await generate_tradeoff_matrix(matrix_messages, config=self.config,
++                                                    budget=self.budget)
++        try:
++            stream_logger.log_tradeoff(matrix.model_dump())
++        except AttributeError:
++            import dataclasses
++            stream_logger.log_tradeoff(dataclasses.asdict(matrix))
++            
+         if matrix.is_ambiguous:
+             logger.warning("Trade-Off Matrix is ambiguous. Triggering HITL interrupt()...")
+             # 4-Option Architecture hook

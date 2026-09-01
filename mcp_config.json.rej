@@ -1,0 +1,19 @@
+--- mcp_config.json
++++ mcp_config.json
+@@ -1,16 +1,5 @@
+ {
+   "mcpServers": {
+-    "fetch": {
+-      "command": "uvx",
+-      "args": ["mcp-server-fetch"]
+-    },
+-    "brave-search": {
+-      "command": "npx",
+-      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+-      "env": {
+-        "BRAVE_API_KEY": "your_api_key_here"
+-      }
+-    },
+     "scrap": {
+       "command": "npx",
+       "args": ["-y", "jsr:@sigma/scrap-mcp"]

@@ -1,0 +1,16 @@
+rank_bm25
+litellm
+pytest
+mcp
+instructor
+python-dotenv
+flet
+faiss-cpu
+tree-sitter
+tree-sitter-language-pack
+fastapi
+uvicorn
+websockets
+pywebview
+cryptography
+watchdog
