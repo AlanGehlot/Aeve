@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "scrap": {
-      "command": "npx",
-      "args": ["-y", "jsr:@sigma/scrap-mcp"]
-    }
-  }
-}

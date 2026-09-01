@@ -162,13 +162,18 @@ massive_file.py
 core_real.py
 core_head.py
 
-# Ignore generated ML features and binary matrices
-*.npz
-Aeve_web/rank/swe/shards/
-
-# Ignore the SWE-bench repositories
-swe_repos/
-
-# Ignore cached dictionaries
-dirs.json
-terms.json
+# --- things GitHub will simply refuse (>100 MB) ---------------------------- #
+# Found the hard way: raw_scores_massive.json alone is 1.37 GB, and the bundled
+# CUDA/ROCm runtimes are another 2 GB of .dll. `git checkout --orphan` KEEPS the
+# index, so these came along even after they were ignored -- the fix is
+# `git rm -r --cached .` before re-adding.
+Aeve_web/raw_scores_massive.json
+raw_scores_massive.json
+lib/ollama/
+ollama_runners/
+*.dll
+*.exe
+*.bin
+*.pt
+*.gguf
+*.safetensors

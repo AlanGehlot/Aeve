@@ -1,3 +1,0 @@
-[batch1 | solve]
-def solve(puzzle):
-    pass
