@@ -1,3 +1,18 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9b5444c878c8d049ace07c26d676e650f70f909ca1b151bcf8cb3d4c084de3c5
-size 428
+{
+  "requirement": "Must call log_request_dispatch before dispatching",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "log-request-dispatch",
+      "kind": "call",
+      "match": {
+        "file": "sessions.py",
+        "batch": 3,
+        "callee": "log_request_dispatch",
+        "scope": "Session.request"
+      },
+      "severity": "logic",
+      "note": "We must verify the dispatch is logged."
+    }
+  ]
+}

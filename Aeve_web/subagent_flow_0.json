@@ -1,3 +1,4 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:05124feac51f839e32767f864dcc936a248409162f1988a6dcc518b351b0abe6
-size 401
+{
+  "keywords": ["gios", "async_setup_entry", "return", "True", "False", "setup", "bool", "init"],
+  "llm_code": "async def async_setup_entry(hass, entry):\n    client = api(entry.data)\n    try:\n        await client.connect()\n    except Exception:\n        raise Error\n    coordinator = data_update_coordinator(hass, client)\n    await hass.async_forward_entry_setups(entry)\n    return True\n"
+}

@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:cdec38be6da1742f7f0e10ab4bc75395d6e7c03c3f12a32e6b056ce4e3388d21
-size 478
+{"rustc":3720210673988096810,"features":"[\"simd\", \"std\"]","declared_features":"[\"default\", \"no_simd\", \"simd\", \"std\"]","target":2607852365283500179,"profile":17257705230225558938,"path":14829554447742393629,"deps":[[8133669436535545281,"zerocopy",false,13766145577109544202]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\ppv-lite86-67daa536b6675524\\dep-lib-ppv_lite86","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

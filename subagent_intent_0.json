@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:36379a4eb7b77df99df4600b1e2fa49c694970ea4eb81d93c15b7a6612ec67ba
-size 225
+{
+  "target_function_name": "async setup entry",
+  "keywords": ["gios", "async_setup_entry", "return", "True", "False", "setup", "bool", "init"],
+  "expected_logic": [
+    {"action": "return", "expected_value": "TRUE"}
+  ]
+}

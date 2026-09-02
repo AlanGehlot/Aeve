@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ae1821b5db2b73d603d4e9a6df747098f9ab5a7d5804a436f20a99c6a7e4bb2b
-size 255
+{"rustc":3720210673988096810,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[5148925301303650630,"build_script_build",false,2908283625106904380]],"local":[{"Precalculated":"0.2.4"}],"rustflags":[],"config":0,"compile_kind":0}

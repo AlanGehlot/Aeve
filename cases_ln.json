@@ -1,3 +1,82 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:35fdce491433b5f7b5799a9c6bcd84248c7a289ff8fb9b64f23417c697e14b41
-size 1619
+[
+  {
+    "file": "d:/LN/main.py",
+    "qname": "_execute_move"
+  },
+  {
+    "file": "d:/LN/chess_gui/pieces.py",
+    "qname": "_draw_rook"
+  },
+  {
+    "file": "d:/LN/chess_engine/board.py",
+    "qname": "get_fen_position_key"
+  },
+  {
+    "file": "d:/LN/new_folder/library_catalog/records.py",
+    "qname": "validate_book"
+  },
+  {
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "handle_event"
+  },
+  {
+    "file": "d:/LN/chess_engine/ai.py",
+    "qname": "_minimax"
+  },
+  {
+    "file": "d:/LN/new_folder/library_catalog/availability.py",
+    "qname": "compute_availability"
+  },
+  {
+    "file": "d:/LN/new_folder/library_catalog/storage.py",
+    "qname": "return_loan"
+  },
+  {
+    "file": "d:/LN/main.py",
+    "qname": "cycle_ai_difficulty"
+  },
+  {
+    "file": "d:/LN/library_catalog/storage.py",
+    "qname": "save"
+  },
+  {
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "draw"
+  },
+  {
+    "file": "d:/LN/library_catalog/storage.py",
+    "qname": "add_book"
+  },
+  {
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "_restart"
+  },
+  {
+    "file": "d:/LN/chess_engine/moves.py",
+    "qname": "_generate_pawn_moves"
+  },
+  {
+    "file": "d:/LN/main.py",
+    "qname": "handle_mouse_up"
+  },
+  {
+    "file": "d:/LN/chess_engine/board.py",
+    "qname": "opposite"
+  },
+  {
+    "file": "d:/LN/chess_engine/board.py",
+    "qname": "setup_standard_board"
+  },
+  {
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "show"
+  },
+  {
+    "file": "d:/LN/chess_engine/moves.py",
+    "qname": "start_row"
+  },
+  {
+    "file": "d:/LN/chess_engine/moves.py",
+    "qname": "end_row"
+  }
+]

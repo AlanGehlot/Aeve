@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:20a89f854ddd03c3562fb0a1ba07a46a274ba88226b5228cd00895378e45051e
-size 538
+{
+  "name": "aeve_skeleton",
+  "description": "Parses a Python file and returns its architectural skeleton (class names, function signatures, and docstrings) while completely omitting the implementation logic. This allows you to rapidly understand the architecture of large files for almost zero token cost.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Absolute path to the Python file to parse."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

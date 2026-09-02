@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:98679b1a9eee04b3aa937c8dd5ecc1cc9dccee9bbadcb6a094d791f7b8b30be8
-size 385
+{
+  "name": "notebook_read",
+  "description": "Specifically designed to parse .ipynb (Jupyter Notebook) files cleanly, separating code cells from markdown and output.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The path to the notebook file."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

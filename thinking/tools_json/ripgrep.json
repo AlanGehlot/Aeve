@@ -1,3 +1,28 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:503634e0a0ab15b8c641f2b214c12f927b7150da3815bd16fb0af7bd505321f3
-size 755
+{
+  "name": "ripgrep",
+  "description": "Searches for specific strings or regex patterns across the codebase. Extremely fast because it uses ripgrep locally.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "The regex or text to find."
+      },
+      "path": {
+        "type": "string",
+        "description": "Directory to search in. Defaults to the project root."
+      },
+      "include": {
+        "type": "string",
+        "description": "Glob to restrict search. Leave blank if unknown."
+      },
+      "exclude": {
+        "type": "string",
+        "description": "Glob to ignore. Leave blank if unknown."
+      }
+    },
+    "required": [
+      "pattern"
+    ]
+  }
+}

@@ -1,3 +1,22 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9f85a31ed5c06637587dd45dc37faf0d247b10e7f73a58cf6d1161bc44050b5a
-size 2652
+[
+  { "id": 0, "expanded_words": ["gios", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 1, "expanded_words": ["air_quality", "async_setup", "return", "false", "disabled", "setup", "platform", "off", "fail"] },
+  { "id": 2, "expanded_words": ["radiotherm", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 3, "expanded_words": ["emulated_hue", "async_setup", "return", "false", "disabled", "setup", "off", "fail"] },
+  { "id": 4, "expanded_words": ["bayesian", "process_numeric_state", "return", "false", "disabled", "numeric", "state", "off", "fail"] },
+  { "id": 5, "expanded_words": ["onvif", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 6, "expanded_words": ["glances", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 7, "expanded_words": ["soma", "is_closed", "return", "false", "disabled", "closed", "property", "off", "fail"] },
+  { "id": 8, "expanded_words": ["generic_hygrostat", "async_setup", "return", "false", "disabled", "setup", "platform", "off", "fail"] },
+  { "id": 9, "expanded_words": ["mysensors", "is_same_device", "return", "false", "disabled", "same", "device", "off", "fail"] },
+  { "id": 10, "expanded_words": ["zimi", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 11, "expanded_words": ["electric_kiwi", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 12, "expanded_words": ["overseerr", "async_setup", "return", "false", "disabled", "setup", "off", "fail"] },
+  { "id": 13, "expanded_words": ["govee_light_local", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 14, "expanded_words": ["kaleidescape", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 15, "expanded_words": ["climate", "async_check_significant_change", "return", "false", "disabled", "significant", "change", "off", "fail"] },
+  { "id": 16, "expanded_words": ["firefly_iii", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 17, "expanded_words": ["fluss", "is_closed", "return", "false", "disabled", "closed", "property", "off", "fail"] },
+  { "id": 18, "expanded_words": ["wallbox", "async_setup_entry", "return", "false", "disabled", "setup", "entry", "off", "fail"] },
+  { "id": 19, "expanded_words": ["concord232", "validate_code", "return", "false", "disabled", "validate", "code", "off", "fail"] }
+]

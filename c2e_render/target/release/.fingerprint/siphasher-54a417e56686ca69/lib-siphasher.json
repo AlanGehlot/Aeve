@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4ad7b594552a1aa195956f77980233749092887f431d4f40de1e090acc8297d4
-size 456
+{"rustc":3720210673988096810,"features":"[\"default\", \"std\"]","declared_features":"[\"default\", \"serde\", \"serde_json\", \"serde_no_std\", \"serde_std\", \"std\"]","target":4119152769974956727,"profile":4701875279837757004,"path":14764451408334794723,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\siphasher-54a417e56686ca69\\dep-lib-siphasher","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

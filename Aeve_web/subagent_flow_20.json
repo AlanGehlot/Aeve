@@ -1,3 +1,102 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:64d937e1bb21a92bc8af98b3fd8debf63a836e5bd20aa3d9617423a64bf77ce5
-size 10023
+[
+  {
+    "id": 0,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["gios", "async_setup_entry", "hass", "config_entry", "data", "coordinator", "setup", "entry", "async", "api", "client", "platform"]
+  },
+  {
+    "id": 1,
+    "llm_code": "async def async_setup(%hass%, %config%):\n    %component% = %hass%.data[%domain%] = %entity_component%(%hass%, %domain%)\n    await %component%.async_setup(%config%)\n    return True",
+    "keywords": ["air_quality", "async_setup", "hass", "config", "component", "setup", "async", "quality", "air", "domain", "entity_component"]
+  },
+  {
+    "id": 2,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["radiotherm", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 3,
+    "llm_code": "async def async_setup(%hass%, %config%):\n    %component% = %hass%.data[%domain%] = %entity_component%(%hass%, %domain%)\n    await %component%.async_setup(%config%)\n    return True",
+    "keywords": ["emulated_hue", "emulated", "hue", "async_setup", "hass", "config", "component", "setup", "async", "domain", "entity_component"]
+  },
+  {
+    "id": 4,
+    "llm_code": "def process_numeric_state(%self%, %entity_id%, %state%):\n    %value% = float(%state%.state)\n    if %value% > %self%.%threshold%:\n        return True\n    return False",
+    "keywords": ["bayesian", "process_numeric_state", "process", "numeric", "state", "sensor", "hass", "entity", "value", "update", "threshold"]
+  },
+  {
+    "id": 5,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["onvif", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 6,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["glances", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 7,
+    "llm_code": "@property\ndef is_closed(%self%):\n    return %self%.%coordinator%.data.%status% == %closed_state%",
+    "keywords": ["soma", "is_closed", "property", "state", "coordinator", "cover", "blind", "closed", "shade", "status"]
+  },
+  {
+    "id": 8,
+    "llm_code": "async def async_setup(%hass%, %config%):\n    %component% = %hass%.data[%domain%] = %entity_component%(%hass%, %domain%)\n    await %component%.async_setup(%config%)\n    return True",
+    "keywords": ["generic_hygrostat", "generic", "hygrostat", "async_setup", "hass", "config", "component", "setup", "async", "domain", "entity_component"]
+  },
+  {
+    "id": 9,
+    "llm_code": "def is_same_device(%self%, %other%):\n    return %self%.%device_id% == %other%.%device_id%",
+    "keywords": ["mysensors", "is_same_device", "device", "gateway", "node", "child", "sensor", "compare", "identity", "same"]
+  },
+  {
+    "id": 10,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["zimi", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 11,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["electric_kiwi", "electric", "kiwi", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client"]
+  },
+  {
+    "id": 12,
+    "llm_code": "async def async_setup(%hass%, %config%):\n    %component% = %hass%.data[%domain%] = %entity_component%(%hass%, %domain%)\n    await %component%.async_setup(%config%)\n    return True",
+    "keywords": ["overseerr", "async_setup", "hass", "config", "component", "setup", "async", "domain", "entity_component", "integration"]
+  },
+  {
+    "id": 13,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["govee_light_local", "govee", "light", "local", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator"]
+  },
+  {
+    "id": 14,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["kaleidescape", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 15,
+    "llm_code": "async def async_check_significant_change(%hass%, %old_state%, %new_state%, %extra%):\n    return %new_state%.state != %old_state%.state",
+    "keywords": ["climate", "async_check_significant_change", "significant", "change", "state", "hass", "old_state", "new_state", "async", "check", "temperature"]
+  },
+  {
+    "id": 16,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["firefly_iii", "firefly", "iii", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 17,
+    "llm_code": "@property\ndef is_closed(%self%):\n    return %self%.%coordinator%.data.%status% == %closed_state%",
+    "keywords": ["fluss", "is_closed", "property", "state", "coordinator", "cover", "bluetooth", "closed", "door", "status"]
+  },
+  {
+    "id": 18,
+    "llm_code": "async def async_setup_entry(%hass%, %entry%):\n    %client% = %api%(%entry%.data)\n    try:\n        await %client%.connect()\n    except Exception as %err%:\n        raise %error_type%\n    %coordinator% = %data_update_coordinator%(%hass%, %client%)\n    await %coordinator%.async_config_entry_first_refresh()\n    %hass%.data.setdefault(%domain%, {})[%entry%.entry_id] = %coordinator%\n    await %hass%.config_entries.async_forward_entry_setups(%entry%, %platforms%)\n    return True",
+    "keywords": ["wallbox", "async_setup_entry", "hass", "config_entry", "data", "setup", "entry", "async", "coordinator", "client", "api"]
+  },
+  {
+    "id": 19,
+    "llm_code": "def validate_code(%self%, %code%):\n    if len(%code%) != %valid_length%:\n        return False\n    return True",
+    "keywords": ["concord232", "validate_code", "validate", "code", "alarm_control_panel", "alarm", "pin", "code_format", "match", "auth", "security"]
+  }
+]

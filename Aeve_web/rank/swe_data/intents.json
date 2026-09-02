@@ -1,3 +1,116 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a8c91d5e2b23a7b2df4af77ff6fc6015488772b50a588fdc3ea2c6f556afbdbf
-size 4890
+[
+  {
+    "id": 0,
+    "possible_names": [
+      "multiply",
+      "handle_mask",
+      "bitwise_or",
+      "_arithmetic_mask"
+    ],
+    "name_confidence": 0.7,
+    "flow_pseudo_code": "def multiply(self, operand, handle_mask=None):\n    if handle_mask is not None:\n        if self.mask is None and operand.mask is not None:\n            # BUG: bitwise_or fails when self.mask is None\n            return handle_mask(self.mask, operand.mask)\n        # ... return result"
+  },
+  {
+    "id": 1,
+    "possible_names": [
+      "fitsrec",
+      "replace",
+      "_scale_back"
+    ],
+    "name_confidence": 0.6,
+    "flow_pseudo_code": "def replace_exponent(output_field, format):\n    if 'D' in format:\n        # BUG: replace on chararray is not in-place\n        output_field.replace(encode_ascii('E'), encode_ascii('D'))"
+  },
+  {
+    "id": 2,
+    "possible_names": [
+      "separability_matrix"
+    ],
+    "name_confidence": 1.0,
+    "flow_pseudo_code": "def separability_matrix(model):\n    if isinstance(model, CompoundModel):\n        left = separability_matrix(model.left)\n        right = separability_matrix(model.right)\n        # BUG: incorrect merging of separability matrices for nested models\n        return combine_matrices(left, right, model.op)\n    return matrix"
+  },
+  {
+    "id": 3,
+    "possible_names": [
+      "update_proxy_permissions"
+    ],
+    "name_confidence": 0.8,
+    "flow_pseudo_code": "def update_proxy_permissions(apps, schema_editor):\n    for Model in apps.get_models():\n        if Model._meta.proxy:\n            # BUG: tries to recreate already existing entries, causing duplicate key error\n            create_permissions(Model)"
+  },
+  {
+    "id": 4,
+    "possible_names": [
+      "delete"
+    ],
+    "name_confidence": 0.9,
+    "flow_pseudo_code": "def delete(self, using=None, keep_parents=False):\n    # delete dependencies\n    # delete the model\n    # BUG: PK not set to None for models without dependencies\n    # self.pk = None"
+  },
+  {
+    "id": 5,
+    "possible_names": [
+      "to_python",
+      "resolve"
+    ],
+    "name_confidence": 0.7,
+    "flow_pseudo_code": "def resolve(path):\n    try:\n        return converter.to_python(value)\n    except ValueError:\n        # skips\n        pass\n    # BUG: does not handle Http404 raised in to_python"
+  },
+  {
+    "id": 6,
+    "possible_names": [
+      "resolve",
+      "readlink",
+      "iter_all_python_module_files",
+      "watched_files"
+    ],
+    "name_confidence": 0.8,
+    "flow_pseudo_code": "def iter_all_python_module_files():\n    for module in modules:\n        # BUG: embedded null byte error in pathlib resolve\n        yield Path(module.__file__).resolve()"
+  },
+  {
+    "id": 7,
+    "possible_names": [
+      "HttpResponse",
+      "make_bytes",
+      "content"
+    ],
+    "name_confidence": 0.9,
+    "flow_pseudo_code": "class HttpResponse:\n    def __init__(self, content=b''):\n        self.content = content\n    @property\n    def content(self):\n        # BUG: doesn't handle memoryview objects properly\n        if isinstance(self._content, memoryview):\n            return bytes(self._content)\n        return self._content"
+  },
+  {
+    "id": 8,
+    "possible_names": [
+      "FilePathField",
+      "__init__",
+      "deconstruct"
+    ],
+    "name_confidence": 0.9,
+    "flow_pseudo_code": "class FilePathField(Field):\n    def __init__(self, path=None, **kwargs):\n        # BUG: does not handle callable path properly, making it resolved at migration time\n        self.path = path if not callable(path) else path()\n        super().__init__(**kwargs)"
+  },
+  {
+    "id": 9,
+    "possible_names": [
+      "sqlmigrate",
+      "execute",
+      "output_transaction"
+    ],
+    "name_confidence": 0.8,
+    "flow_pseudo_code": "class Command(BaseCommand):\n    def handle(self, *args, **options):\n        # BUG: only checks migration.atomic, does not consider connection.features.can_rollback_ddl\n        self.output_transaction = migration.atomic"
+  },
+  {
+    "id": 10,
+    "possible_names": [
+      "iter_all_python_module_files",
+      "watched_files",
+      "StatReloader"
+    ],
+    "name_confidence": 0.8,
+    "flow_pseudo_code": "def watched_files():\n    yield from iter_all_python_module_files()\n    # BUG: does not track manage.py or __main__ changes properly\n    yield Path(sys.argv[0]).resolve()"
+  },
+  {
+    "id": 11,
+    "possible_names": [
+      "get_order_by",
+      "SQLCompiler"
+    ],
+    "name_confidence": 0.9,
+    "flow_pseudo_code": "class SQLCompiler:\n    def get_order_by(self):\n        for expr in self.query.order_by:\n            sql = expr.as_sql()\n            # BUG: regex match on multiline sql returns only last line\n            without_ordering = self.ordering_parts.search(sql).group(1)\n            if without_ordering not in seen:\n                seen.add(without_ordering)\n                result.append(sql)"
+  }
+]

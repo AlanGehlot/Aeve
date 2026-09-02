@@ -1,3 +1,82 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:203d8bcd90632519a9686f817555bdc7eda876c08692b664a9931860754aa628
-size 2784
+[
+  {
+    "id": 0,
+    "symptom": "async setup entry on my gios always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 1,
+    "symptom": "async setup on my air quality always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 2,
+    "symptom": "async setup entry on my radiotherm always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 3,
+    "symptom": "async setup on my emulated hue always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 4,
+    "symptom": "process numeric state on my bayesian always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 5,
+    "symptom": "async setup entry on my onvif always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 6,
+    "symptom": "async setup entry on my glances always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 7,
+    "symptom": "is closed on my soma always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 8,
+    "symptom": "async setup on my generic hygrostat always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 9,
+    "symptom": "is same device on my mysensors always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 10,
+    "symptom": "async setup entry on my zimi always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 11,
+    "symptom": "async setup entry on my electric kiwi always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 12,
+    "symptom": "async setup on my overseerr always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 13,
+    "symptom": "async setup entry on my govee light local always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 14,
+    "symptom": "async setup entry on my kaleidescape always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 15,
+    "symptom": "async check significant change on my climate always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 16,
+    "symptom": "async setup entry on my firefly iii always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 17,
+    "symptom": "is closed on my fluss always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 18,
+    "symptom": "async setup entry on my wallbox always reports off. It never shows as enabled no matter what I do."
+  },
+  {
+    "id": 19,
+    "symptom": "validate code on my concord232 always reports off. It never shows as enabled no matter what I do."
+  }
+]

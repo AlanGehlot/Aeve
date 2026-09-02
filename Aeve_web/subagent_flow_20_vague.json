@@ -1,3 +1,247 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c4b45962f08d5791fbb1f75c54c32abad546f72137e46c6b1da1ab696da64b99
-size 6405
+[
+  {
+    "id": 0,
+    "llm_code": "def check_gios_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "gios",
+      "Gios",
+      "GiosApiClient",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on",
+      "GiosSensor"
+    ]
+  },
+  {
+    "id": 1,
+    "llm_code": "def check_air_quality_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "air_quality",
+      "AirQuality",
+      "AirQualitySensor",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 2,
+    "llm_code": "def check_radiotherm_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "radiotherm",
+      "Radiotherm",
+      "RadiothermThermostat",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 3,
+    "llm_code": "def check_emulated_hue_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "emulated_hue",
+      "EmulatedHue",
+      "EmulatedHueBridge",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 4,
+    "llm_code": "def check_bayesian_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "bayesian",
+      "Bayesian",
+      "BayesianSensor",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 5,
+    "llm_code": "def check_onvif_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "onvif",
+      "ONVIF",
+      "OnvifCamera",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 6,
+    "llm_code": "def check_glances_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "glances",
+      "Glances",
+      "GlancesApiClient",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on",
+      "GlancesSensor"
+    ]
+  },
+  {
+    "id": 7,
+    "llm_code": "def check_soma_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "soma",
+      "Soma",
+      "SomaApiClient",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on",
+      "SomaCover"
+    ]
+  },
+  {
+    "id": 8,
+    "llm_code": "def check_generic_hygrostat_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "generic_hygrostat",
+      "GenericHygrostat",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 9,
+    "llm_code": "def check_mysensors_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "mysensors",
+      "MySensors",
+      "MySensorsGateway",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 10,
+    "llm_code": "def check_zimi_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "zimi",
+      "Zimi",
+      "ZimiController",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 11,
+    "llm_code": "def check_electric_kiwi_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "electric_kiwi",
+      "ElectricKiwi",
+      "ElectricKiwiApiClient",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 12,
+    "llm_code": "def check_overseerr_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "overseerr",
+      "Overseerr",
+      "OverseerrClient",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 13,
+    "llm_code": "def check_govee_light_local_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "govee_light_local",
+      "GoveeLightLocal",
+      "GoveeLocalApi",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on",
+      "GoveeLight"
+    ]
+  },
+  {
+    "id": 14,
+    "llm_code": "def check_kaleidescape_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "kaleidescape",
+      "Kaleidescape",
+      "KaleidescapeSystem",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on",
+      "KaleidescapeMediaPlayer"
+    ]
+  },
+  {
+    "id": 15,
+    "llm_code": "def check_climate_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "climate",
+      "Climate",
+      "ClimateEntity",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 16,
+    "llm_code": "def check_firefly_iii_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "firefly_iii",
+      "FireflyIII",
+      "FireflyIIIApi",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 17,
+    "llm_code": "def check_fluss_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "fluss",
+      "Fluss",
+      "FlussClient",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 18,
+    "llm_code": "def check_wallbox_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "wallbox",
+      "Wallbox",
+      "WallboxPortal",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on"
+    ]
+  },
+  {
+    "id": 19,
+    "llm_code": "def check_concord232_status(%hass%):\n    if not %api%.is_connected:\n        return False\n    return %entity%.is_on()",
+    "possible_names": [
+      "concord232",
+      "Concord232",
+      "Concord232Client",
+      "async_setup_entry",
+      "is_enabled",
+      "is_on",
+      "Concord232Alarm"
+    ]
+  }
+]

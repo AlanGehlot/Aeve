@@ -1,3 +1,47 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:144a93257d6dbc34b00ebe6d2717f48e9b07642f22c41cb6db06089345c9a7df
-size 1151
+{
+  "requirement": "Restore the loop and correct classes/exceptions in resolve_redirects.",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "loop-must-be-while",
+      "kind": "branch",
+      "match": {
+        "file": "sessions_nightmare.py",
+        "batch": 5,
+        "left": "not url"
+      },
+      "expect": {
+      },
+      "severity": "structure",
+      "note": "This should be a `while url:` loop, not an `if not url:`."
+    },
+    {
+      "id": "prepared-request-copy",
+      "kind": "call",
+      "match": {
+        "file": "sessions_nightmare.py",
+        "batch": 5,
+        "callee": "Request"
+      },
+      "expect": {
+        "callee": "req.copy"
+      },
+      "severity": "structure",
+      "note": "We must call req.copy(), not instantiate a bare Request()."
+    },
+    {
+      "id": "too-many-redirects-exception",
+      "kind": "call",
+      "match": {
+        "file": "sessions_nightmare.py",
+        "batch": 5,
+        "callee": "ConnectionError"
+      },
+      "expect": {
+        "callee": "TooManyRedirects"
+      },
+      "severity": "structure",
+      "note": "We must raise TooManyRedirects."
+    }
+  ]
+}

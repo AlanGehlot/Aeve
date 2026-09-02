@@ -1,3 +1,15 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b6f88d763ffe1304c5900e99d9ebba1263455ad7aaff91e454a8a8f10a9e2c53
-size 634
+{
+  "_note": "Big model (Claude). The correct bound (i < n) is decided from the contract — 'sum a[0..n-1]' — not from the code, which has `<=`.",
+  "requirement": "sum_first sums the n elements a[0..n-1]. The loop index must stay strictly below n (i < n) and never read a[n].",
+  "language": "c",
+  "expectations": [
+    {
+      "id": "bound",
+      "kind": "compare",
+      "match": { "scope": "sum_first", "left": "i" },
+      "expect": { "op": "<" },
+      "severity": "logic",
+      "note": "Reading a[n] is out of bounds; the guard must be i < n. Scoped to sum_first so it does not match main's correct `i < n`."
+    }
+  ]
+}

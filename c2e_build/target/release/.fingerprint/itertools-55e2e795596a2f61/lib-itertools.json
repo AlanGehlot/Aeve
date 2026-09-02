@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:7f9cab818beb19e7eb6a75e4c1ad86322b260009e6c346047c656818c1c9752a
-size 492
+{"rustc":3720210673988096810,"features":"[\"default\", \"use_alloc\", \"use_std\"]","declared_features":"[\"default\", \"use_alloc\", \"use_std\"]","target":9541170365560449339,"profile":16503403049695105087,"path":4895472613618897606,"deps":[[13370710369771896710,"either",false,15389923579322572351]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\itertools-55e2e795596a2f61\\dep-lib-itertools","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

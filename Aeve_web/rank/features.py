@@ -67,7 +67,7 @@ from errors import DataError, FlowError, Tally, require       # noqa: E402
 #: Bumped whenever the feature vocabulary or the extraction changes. A cache
 #: written by a different version is refused rather than silently mixed --
 #: the tuner would otherwise fit weights to a vocabulary that no longer exists.
-CACHE_VERSION = 3
+CACHE_VERSION = 4
 
 
 def _hms(sec):
@@ -184,7 +184,7 @@ def _preprocess_llm_code(code: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-def build(cases, intents, symptoms, retrieve, out_path,
+def build(cases, intents, symptoms, retrieve, out_path, sense=None,
           max_cands=200, max_guess=8, max_cand_paths=16,
           oracle=False, split_at=None, progress=True,
           strict=True, legacy=False, allow_missing_intents=0,
@@ -281,6 +281,13 @@ def build(cases, intents, symptoms, retrieve, out_path,
 
         target_key = case["target_key"]
         cands = retrieve(case, symptom, guessed)
+        #: THE SENSE SCALAR, if a projector was supplied. `retrieve` owns the
+        #: corpus, so it also owns the space built over it -- `build` never
+        #: learns what a repository is.
+        sense_of = (sense(case, symptom, guessed,
+                          [o.get("kind") for p in (intent.get("paths") or ())
+                           for o in (p.get("ops") or ())])
+                    if sense else None)
 
         present_raw = any(k == target_key for k, _p, _n, _s in cands)
         #: THE POOL BEFORE THE CUT, WHICH IS A DIFFERENT FACT FROM THE POOL
@@ -332,7 +339,8 @@ def build(cases, intents, symptoms, retrieve, out_path,
             ratio = (len(cpaths) / len(guess_paths)) if guess_paths else 0.0
             cand_scalars.append([lex / max_lex,
                                  name_similarity(guessed, fname),
-                                 min(ratio, 4.0)])
+                                 min(ratio, 4.0),
+                                 sense_of(key) if sense_of else 0.0])
 
             prows, gids = A.align_all(guess_paths, cpaths,
                                       max_guess, max_cand_paths)
@@ -549,6 +557,44 @@ def default_retriever(root_of, max_funcs=900, hop=0.5,
     return retrieve
 
 
+def default_sense(root_of, verbose=True):
+    """(case, symptom, guessed, flow_ops) -> (candidate key -> similarity).
+
+    One space per corpus, built the first time that corpus is touched and
+    reused for every case on it -- the same lazy-per-root shape as the
+    retriever, for the same reason: the build is the expensive part and it is
+    a property of the repository, not of the report.
+    """
+    import sense as SN
+    try:
+        import thinking.web_locator as _wl
+    except Exception:                                          # noqa: BLE001
+        import web_locator as _wl                              # type: ignore
+    spaces = {}
+
+    def project(case, symptom, guessed, flow_ops):
+        root = root_of(case)
+        sp = spaces.get(root)
+        if sp is None:
+            web = _wl._web(root)
+            sp = SN.SenseSpace(web, root, verbose=verbose).build()
+            spaces[root] = sp
+        import c2e_web as W
+        words = W.english_words(symptom)
+        #: THE LANDED SET IS THE POINT. It is the report already expanded
+        #: through the project dictionary, carrying its landing weights, so
+        #: both sides have been through the same corpus before they meet.
+        try:
+            landed = sp.web.land_english(words, only=None, hop=0.5)
+        except Exception:                                      # noqa: BLE001
+            landed = None
+        q = sp.query(words, landed=landed, flow_ops=flow_ops or (),
+                     extra=guessed or ())
+        return lambda key: sp.similarity(q, key)
+
+    return project
+
+
 def load_dataset(cases_path, symptoms_path, intents_path, root_prefix=""):
     cases = json.load(open(cases_path, encoding="utf-8"))
     cases = cases.get("cases", cases) if isinstance(cases, dict) else cases
@@ -606,6 +652,10 @@ def main():
                     help="{case id: [extra query terms]} from the fast model. "
                          "Filtered against the repo vocabulary before use; "
                          "widens what LANDS, never what is in scope.")
+    ap.add_argument("--no-sense", action="store_true", dest="no_sense",
+                    help="build without the sense_sim scalar (it is written "
+                         "as 0.0). The ablation row: everything else "
+                         "unchanged, so the two caches are comparable.")
     ap.add_argument("--prefer-w", type=float, default=3.0,
                     help="score multiplier for a file named in the `prefer` "
                          "list. A boost, never a gate: a wrong entry costs "
@@ -669,6 +719,7 @@ def main():
     retrieve = default_retriever(root_of, terms_of=terms_of, dirs_of=dirs_of,
                                  prefer_of=prefer_of, prefer_w=a.prefer_w)
     build(cases, intents, symptoms, retrieve, a.out,
+          sense=(None if a.no_sense else default_sense(root_of)),
           max_cands=a.max_cands, max_guess=a.max_guess_paths,
           max_cand_paths=a.max_cand_paths, oracle=a.oracle,
           split_at=a.split_at, strict=not a.no_strict, legacy=a.legacy,

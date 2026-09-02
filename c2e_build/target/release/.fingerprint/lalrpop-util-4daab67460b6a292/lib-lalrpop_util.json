@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3e10ae03ee91acfcee760b025a0b6ca503aa677b17f140a5fde3432db093d829
-size 428
+{"rustc":3720210673988096810,"features":"[]","declared_features":"[\"default\", \"lexer\", \"regex-automata\", \"std\", \"unicode\"]","target":15894622294146047739,"profile":16503403049695105087,"path":12174468039026435345,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\lalrpop-util-4daab67460b6a292\\dep-lib-lalrpop_util","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

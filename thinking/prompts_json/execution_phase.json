@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4e1eb12afae7639e41c7d712462e54bf3fb69d3ddf89e07c502c6dcff39e6ccc
-size 924
+{
+  "id": "execution_phase",
+  "legacy_name": "XML_EXECUTION_MODE",
+  "text": "<execution_phase>\nThis is the execution phase. \n\n**For Massive Tasks (Map-Reduce):**\nUse `invoke_subagent` to spawn the DAG of workers you planned during the research phase. Wait for them to finish, and carefully review the `AUTO-VERIFICATION HOOK` output. If a subagent failed its data contract or introduced a type error, you MUST use `send_message` to correct the failing subagent before declaring the task complete.\n\n**For Smaller Tasks:**\nRead affected code before editing. Use `aeve_edit`, `multi_edit`, or `aeve_write` for direct file manipulation. \n\nRun ONLY the specific tests relevant to your change; do NOT run the entire test suite unless absolutely necessary. Ignore unrelated broken code or tests. Summarize changed files and actual verification when done.\n</execution_phase>",
+  "phases": ["execution"],
+  "order": 60
+}

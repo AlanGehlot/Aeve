@@ -1,0 +1,162 @@
+[
+ {
+  "id": 0,
+  "file": "homeassistant/components/habitica/calendar.py",
+  "qname": "get_recurrence_dates",
+  "line": 101,
+  "kind": "inverted_none_guard",
+  "symptom": "my habitica comes up empty every time even though everything is connected"
+ },
+ {
+  "id": 1,
+  "file": "homeassistant/components/rainmachine/diagnostics.py",
+  "qname": "async_get_config_entry_diagnostics",
+  "line": 46,
+  "kind": "missing_await",
+  "symptom": "my rainmachine gives me back something unusable instead of the actual data"
+ },
+ {
+  "id": 2,
+  "file": "homeassistant/components/liebherr/number.py",
+  "qname": "_temperature_step",
+  "line": 61,
+  "kind": "off_by_one",
+  "symptom": "my liebherr drops the first result and I never see it"
+ },
+ {
+  "id": 3,
+  "file": "homeassistant/components/specialized_turbo/__init__.py",
+  "qname": "async_setup_entry",
+  "line": 43,
+  "kind": "inverted_none_guard",
+  "symptom": "my specialized turbo comes up empty every time even though everything is connected"
+ },
+ {
+  "id": 4,
+  "file": "homeassistant/auth/mfa_modules/notify.py",
+  "qname": "_async_load",
+  "line": 118,
+  "kind": "inverted_none_guard",
+  "symptom": "my mfa modules comes up empty every time even though everything is connected"
+ },
+ {
+  "id": 5,
+  "file": "homeassistant/components/openai_conversation/ai_task.py",
+  "qname": "_async_generate_data",
+  "line": 75,
+  "kind": "missing_await",
+  "symptom": "my openai conversation finishes far too fast and hands back nothing meaningful"
+ },
+ {
+  "id": 6,
+  "file": "homeassistant/components/oasa_telematics/sensor.py",
+  "qname": "extra_state_attributes",
+  "line": 94,
+  "kind": "off_by_one",
+  "symptom": "my oasa telematics the last entry is missing from what it gives me"
+ },
+ {
+  "id": 7,
+  "file": "homeassistant/components/mqtt/schemas.py",
+  "qname": "check_unique_id",
+  "line": 200,
+  "kind": "off_by_one",
+  "symptom": "my mqtt returns one row too many every time"
+ },
+ {
+  "id": 8,
+  "file": "homeassistant/components/rpi_power/repairs.py",
+  "qname": "async_step_init",
+  "line": 25,
+  "kind": "missing_await",
+  "symptom": "my rpi power the result is some internal thing rather than the value I expect"
+ },
+ {
+  "id": 9,
+  "file": "homeassistant/components/recorder/websocket_api.py",
+  "qname": "ws_get_statistic_during_period",
+  "line": 193,
+  "kind": "wrong_dict_key",
+  "symptom": "my recorder is showing some other setting instead of the right one"
+ },
+ {
+  "id": 10,
+  "file": "homeassistant/components/tplink/siren.py",
+  "qname": "_async_update_attrs",
+  "line": 167,
+  "kind": "boolean_flipped",
+  "symptom": "my tplink says inactive when the thing is clearly running"
+ },
+ {
+  "id": 11,
+  "file": "homeassistant/components/homeassistant/triggers/event.py",
+  "qname": "async_attach_trigger",
+  "line": 202,
+  "kind": "boolean_flipped",
+  "symptom": "my homeassistant always reports off and never shows as enabled no matter what I do"
+ },
+ {
+  "id": 12,
+  "file": "homeassistant/components/verisure/alarm_control_panel.py",
+  "qname": "_async_set_arm_state",
+  "line": 93,
+  "kind": "wrong_dict_key",
+  "symptom": "my verisure picks up the wrong attribute and shows that instead"
+ },
+ {
+  "id": 13,
+  "file": "homeassistant/components/ourgroceries/coordinator.py",
+  "qname": "_update_list",
+  "line": 49,
+  "kind": "wrong_dict_key",
+  "symptom": "my ourgroceries the reading it shows is for the wrong property"
+ },
+ {
+  "id": 14,
+  "file": "homeassistant/components/sun/__init__.py",
+  "qname": "async_setup",
+  "line": 48,
+  "kind": "boolean_flipped",
+  "symptom": "my sun shows the opposite of what is actually happening"
+ },
+ {
+  "id": 15,
+  "file": "homeassistant/components/netdata/sensor.py",
+  "qname": "async_setup_platform",
+  "line": 95,
+  "kind": "wrong_exception",
+  "symptom": "my netdata crashes instead of handling the problem, I get an unhandled error in the log"
+ },
+ {
+  "id": 16,
+  "file": "homeassistant/components/snmp/sensor.py",
+  "qname": "async_update",
+  "line": 238,
+  "kind": "arithmetic_flipped",
+  "symptom": "my snmp is out by one in the wrong direction"
+ },
+ {
+  "id": 17,
+  "file": "homeassistant/components/stream/__init__.py",
+  "qname": "async_record",
+  "line": 590,
+  "kind": "arithmetic_flipped",
+  "symptom": "my stream is out by one in the wrong direction"
+ },
+ {
+  "id": 18,
+  "file": "homeassistant/components/nmap_tracker/config_flow.py",
+  "qname": "_normalize_ips_and_network",
+  "line": 68,
+  "kind": "wrong_exception",
+  "symptom": "my nmap tracker an error escapes and takes the whole thing down"
+ },
+ {
+  "id": 19,
+  "file": "homeassistant/components/nibe_heatpump/config_flow.py",
+  "qname": "validate_modbus_input",
+  "line": 151,
+  "kind": "wrong_exception",
+  "symptom": "my nibe heatpump an error escapes and takes the whole thing down"
+ }
+]

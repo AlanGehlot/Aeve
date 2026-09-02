@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f3667d9c2d5e1841354f179481f60197d058933d9abc2ebd8d736f3234108e9e
-size 476
+{"rustc":3720210673988096810,"features":"[\"default\", \"std\"]","declared_features":"[\"backtrace\", \"default\", \"std\"]","target":1563897884725121975,"profile":17257705230225558938,"path":17586830651917722351,"deps":[[10364619138950789809,"build_script_build",false,10589259097055581623]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\anyhow-fa9af064f55f10e0\\dep-lib-anyhow","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

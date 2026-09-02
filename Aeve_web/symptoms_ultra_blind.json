@@ -1,3 +1,82 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:eec9a32e4ed2683a3e74014ffe6e3a429d7f6947586298814a2c82aa5a972ea4
-size 1865
+[
+  {
+    "id": 0,
+    "symptom": "My polish air quality sensors are dead. Just says unavailable."
+  },
+  {
+    "id": 1,
+    "symptom": "Air quality component is broken on boot."
+  },
+  {
+    "id": 2,
+    "symptom": "Can't add my wifi thermostat anymore, throws a config error."
+  },
+  {
+    "id": 3,
+    "symptom": "Alexa integration is completely broken, it's not exposing my lights."
+  },
+  {
+    "id": 4,
+    "symptom": "My probability sensor is stuck. The math should trigger it but it just sits there."
+  },
+  {
+    "id": 5,
+    "symptom": "Generic camera stream won't load on startup."
+  },
+  {
+    "id": 6,
+    "symptom": "System monitor isn't connecting to my server anymore."
+  },
+  {
+    "id": 7,
+    "symptom": "My smart blinds are showing backwards in the dashboard."
+  },
+  {
+    "id": 8,
+    "symptom": "Trying to build a custom humidifier in yaml and it's throwing setup errors."
+  },
+  {
+    "id": 9,
+    "symptom": "My gateway keeps creating ghost nodes of the same device."
+  },
+  {
+    "id": 10,
+    "symptom": "Australian smart switches dropped off the network, initialization failed."
+  },
+  {
+    "id": 11,
+    "symptom": "Power company integration won't set up."
+  },
+  {
+    "id": 12,
+    "symptom": "Media request app isn't booting."
+  },
+  {
+    "id": 13,
+    "symptom": "My LED strips won't connect locally anymore."
+  },
+  {
+    "id": 14,
+    "symptom": "Movie server config flow just dies after I put in the IP."
+  },
+  {
+    "id": 15,
+    "symptom": "Thermostat history isn't saving unless I reboot HA."
+  },
+  {
+    "id": 16,
+    "symptom": "Finance tracker won't start."
+  },
+  {
+    "id": 17,
+    "symptom": "App says lock is closed but HA says open."
+  },
+  {
+    "id": 18,
+    "symptom": "EV charger failing on boot."
+  },
+  {
+    "id": 19,
+    "symptom": "Panel won't arm. It keeps rejecting my pin but I know it's right."
+  }
+]

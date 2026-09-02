@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:bed4b9e22d25af2a6ce275f06606eadfd7249e67d9d02cc0f5ab3efe890d3ff3
-size 742
+{"rustc":3720210673988096810,"features":"[\"default\", \"location\", \"malachite-bigint\"]","declared_features":"[\"all-nodes-with-ranges\", \"default\", \"full-lexer\", \"lalrpop\", \"location\", \"malachite-bigint\", \"num-bigint\", \"serde\"]","target":5408242616063297496,"profile":17257705230225558938,"path":2602439482868895110,"deps":[[1280075590338009456,"phf_codegen",false,11031400434386334962],[4280712380738690914,"tiny_keccak",false,1160503904974779191],[10364619138950789809,"anyhow",false,13085894084224978366]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\rustpython-parser-ed024741a5cb10ce\\dep-build-script-build-script-build","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

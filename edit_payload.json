@@ -1,3 +1,9 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:58ed9b29ef3a99aaef70aa4dca593c83f6842717649cd6002b319094227b334e
-size 1100
+{
+  "tool": "aeve_edit",
+  "args": {
+     "file": "D:\\Aeve\\bench_repos\\benchmark\\tmp.benchmarks\\exercism\\python\\exercises\\practice\\book-store\\book_store.py",
+     "batches": [1],
+     "search_block": "def total(basket):\n    pass\n",
+     "replace_block": "def total(basket):\n    from collections import Counter\n    prices = [0, 800, 1520, 2160, 2560, 3000]\n\n    def get_min_price(counts, memo):\n        counts = tuple(sorted((c for c in counts if c > 0), reverse=True))\n        if not counts:\n            return 0\n        if counts in memo:\n            return memo[counts]\n            \n        min_price = float('inf')\n        for group_size in range(1, len(counts) + 1):\n            new_counts = list(counts)\n            for i in range(group_size):\n                new_counts[i] -= 1\n            price = prices[group_size] + get_min_price(new_counts, memo)\n            if price < min_price:\n                min_price = price\n                \n        memo[counts] = min_price\n        return min_price\n\n    return get_min_price(Counter(basket).values(), {})\n"
+  }
+}

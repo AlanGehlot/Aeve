@@ -1,0 +1,22 @@
+{
+  "0": {"dirs": ["ludo"], "prefer": ["ai.py", "board.py", "game.py", "player.py"]},
+  "1": {"dirs": ["ludo"], "prefer": ["board.py", "game.py"]},
+  "2": {"dirs": ["ludo"], "prefer": ["game.py", "board.py", "player.py"]},
+  "3": {"dirs": ["ludo"], "prefer": ["dice.py", "game.py"]},
+  "4": {"dirs": ["ludo"], "prefer": ["dice.py", "game.py"]},
+  "5": {"dirs": ["ludo"], "prefer": ["game.py", "dice.py"]},
+  "6": {"dirs": ["ludo"], "prefer": ["game.py", "main.py", "ai.py"]},
+  "7": {"dirs": ["ludo"], "prefer": ["main.py", "game.py"]},
+  "8": {"dirs": ["ludo"], "prefer": ["renderer.py", "board.py", "main.py"]},
+  "9": {"dirs": [], "prefer": []},
+  "10": {"dirs": [], "prefer": []},
+  "11": {"dirs": ["codegen", "parser"], "prefer": ["keyword_manager.py", "linter.py", "tokenizer.py"]},
+  "12": {"dirs": ["codegen", "ir"], "prefer": ["generator.py", "cpp_generator.py", "tree_printer.py"]},
+  "13": {"dirs": [], "prefer": []},
+  "14": {"dirs": ["codegen"], "prefer": ["smart_patcher.py", "local_fix_store.py"]},
+  "15": {"dirs": ["codegen", "ir", "parser"], "prefer": ["indexer.py", "model.py", "parser.py"]},
+  "16": {"dirs": ["codegen", "ir", "codegen/reverse"], "prefer": ["generator.py", "converter.py", "cpp_generator.py"]},
+  "17": {"dirs": ["llm", "llm/providers", "cli"], "prefer": ["config.py", "base_provider.py", "main.py"]},
+  "18": {"dirs": ["codegen", "ir", "parser"], "prefer": ["generator.py", "model.py", "ast_nodes.py"]},
+  "19": {"dirs": ["llm", "llm/providers"], "prefer": ["config.py", "base_provider.py"]}
+}

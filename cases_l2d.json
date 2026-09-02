@@ -1,3 +1,82 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9e0672bd555fc44d9acb340173a1ac831c2c51794252ce553521c318e188b6c9
-size 1694
+[
+  {
+    "file": "d:/L2D/ludo/game.py",
+    "qname": "_advance_turn"
+  },
+  {
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_classify_raw_content"
+  },
+  {
+    "file": "d:/L2D/cli/generate_prompt.py",
+    "qname": "main"
+  },
+  {
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_append"
+  },
+  {
+    "file": "d:/L2D/codegen/reverse/rust_reverse.py",
+    "qname": "let_decl_repl"
+  },
+  {
+    "file": "d:/L2D/codegen/reverse/go_reverse.py",
+    "qname": "var_decl_repl"
+  },
+  {
+    "file": "d:/L2D/codegen/reverse/c_reverse.py",
+    "qname": "get_language_name"
+  },
+  {
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_gen_return"
+  },
+  {
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_for_range"
+  },
+  {
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_render_block"
+  },
+  {
+    "file": "d:/L2D/parser/ast_nodes.py",
+    "qname": "raw_blocks"
+  },
+  {
+    "file": "d:/L2D/llm/providers/cohere_provider.py",
+    "qname": "send_prompt"
+  },
+  {
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "generate"
+  },
+  {
+    "file": "d:/L2D/ludo/board.py",
+    "qname": "legal_moves"
+  },
+  {
+    "file": "d:/L2D/corpus/HarnessTest/fmt-main/support/python/mkdocstrings_handlers/cxx/__init__.py",
+    "qname": "collect_compound"
+  },
+  {
+    "file": "d:/L2D/cli/harness.py",
+    "qname": "count_tokens"
+  },
+  {
+    "file": "d:/L2D/cli/harness.py",
+    "qname": "categorize_error"
+  },
+  {
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_resolve_type"
+  },
+  {
+    "file": "d:/L2D/codegen/reverse/cpp_reverse.py",
+    "qname": "raw"
+  },
+  {
+    "file": "d:/L2D/codegen/reverse/fallback.py",
+    "qname": "reverse_compile"
+  }
+]

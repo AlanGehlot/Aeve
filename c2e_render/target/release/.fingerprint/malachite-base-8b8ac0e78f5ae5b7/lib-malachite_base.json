@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e74c7494eff96ffca0a21f81fc25c9480ba778a6789b6cf47a7d18c8564e2888
-size 734
+{"rustc":3720210673988096810,"features":"[]","declared_features":"[\"bin_build\", \"clap\", \"getrandom\", \"gnuplot\", \"rand\", \"rand_chacha\", \"random\", \"sha3\", \"test_build\", \"time\", \"walkdir\"]","target":10935411164059960805,"profile":4701875279837757004,"path":1545042063012556722,"deps":[[6400797066282925533,"ryu",false,4166327762347624603],[8471564120405487369,"libm",false,431396981225827146],[13018563866916002725,"hashbrown",false,584534482591349563],[15190275674338974840,"itertools",false,17508957113923543818]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\malachite-base-8b8ac0e78f5ae5b7\\dep-lib-malachite_base","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

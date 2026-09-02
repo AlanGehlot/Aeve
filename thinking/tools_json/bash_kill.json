@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3b8480ad36dbcc198f6578330b8e4cd65657b41fabc4a3d556301367689f72e4
-size 344
+{
+  "name": "bash_kill",
+  "description": "Stop a background job and everything it spawned. Always stop servers you started once you are done with them.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "job_id": {"type": "string", "description": "The id returned by bash_background."}
+    },
+    "required": ["job_id"]
+  }
+}

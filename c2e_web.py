@@ -277,6 +277,13 @@ _CLASS_W = {"punct": W_PUNCT, "lit": W_LIT, "keyword": W_KEYWORD,
 #: `Lang.has_param_query` already reports whether the language supports it.
 _NOINFO = frozenset()
 
+#: How much a run is rewarded for its matched query tokens living in one
+#: container. 0.0 = the behaviour this file had before the term existed.
+COHERENCE_W = 0.0
+
+#: How much a token's LINKERS vote on whether it is relevant here. 0.0 = off.
+LINK_W = 0.0
+
 
 def tok_weight(t: str) -> float:
     """0.0 for punctuation: it shapes the line, it never votes on it.
@@ -2261,6 +2268,9 @@ class Web:
             # one on the line that matters.
             w = sum(landed[t] * min(self.idf(t), 6.0) * tok_weight(t)
                     for t in hit) / (1.0 + 0.06 * len(seq))
+            #: THE LINKERS VOTE. See `link_relevance`.
+            if LINK_W:
+                w *= (1.0 + LINK_W * self.link_relevance(hit, landed))
             odd, why = self.oddity(seq)
             sc = w + 3.0 * odd
             if close > 0.0:
@@ -2375,6 +2385,20 @@ class Web:
             rank = {}
             for key, (tot, cnt, lids) in grp.items():
                 fs = tot / (cnt ** func_p) if cnt else 0.0
+                #: CONTAINER COHERENCE, at the FUNCTION level -- which is where
+                #: it belongs, because `compose` already decided that a
+                #: function is the unit. `same_tok` matched by spelling alone,
+                #: so the `index` in `Inventory` and the `index` in `Parser`
+                #: were interchangeable; this asks whether the enclosing
+                #: component's own vocabulary contains what the user said.
+                #:
+                #: ORDERING ONLY. Nothing is dropped, so presence cannot move --
+                #: a wrong gate loses a case outright and a wrong bonus costs
+                #: it rank.
+                if COHERENCE_W and len(key) == 2 and landed:
+                    fs *= (1.0 + COHERENCE_W
+                           * self.coherence(key[0], lids and idx[lids[0]][5],
+                                            landed))
                 for lid in lids:
                     rank[lid] = fs
             best = sorted(
@@ -2387,6 +2411,111 @@ class Web:
                                           -kv[1][0]))[:n]
         self.last_pool = len(idx)
         return [(sc, w, odd, why, fi, li, nh) for _l, (sc, w, odd, why, fi, li, nh) in best]
+
+    def use_vocab_linkers(self, root, hops=0, cap=400, verbose=True):
+        """Rebuild `contains`/`container` at RESOLUTION level instead of
+        BINDING level, from `vocab.py` sitting beside this file.
+
+        OPT-IN. Nothing calls this; the web is unchanged until you do. Pair it
+        with `c2e_web.LINK_W = 2.0` -- that combination is the one that was
+        measured (top-10 6 -> 11 at hops=0; hops=1 was worse, 9).
+
+            import c2e_web
+            c2e_web.LINK_W = 2.0
+            web.use_vocab_linkers(PROJECT_ROOT, hops=0)
+
+        WHY IT MOVES ANYTHING. `declared_in` records `self` as a member of
+        every method's container, so 344 components "contained" it and every
+        name looked related to every other. Resolution level puts `self.foo`
+        under the owning class and drops parameter-only bindings; `self` lands
+        in 0 components and `dice` reaches exactly the words a dice actually
+        touches.
+        """
+        import os as _os
+        import sys as _sys
+        _here = _os.path.dirname(_os.path.abspath(__file__))
+        if _here not in _sys.path:
+            _sys.path.insert(0, _here)
+        import vocab as _vocab
+        contains, container = _vocab.build(root, verbose=verbose,
+                                           hops=hops, cap=cap)
+        self.contains = contains
+        self.container = container
+        return self
+
+    def link_relevance(self, hit, landed):
+        """Is this token relevant IN CONTEXT, or did the name just collide?
+
+        Admission is `t in landed` -- the token alone. So `__init__` is landed
+        for every query that reaches any constructor, and every `__init__` in
+        the project is admitted identically. The linkers know the difference:
+        `Board.__init__` sits among board, pieces, players; `Tokenizer.__init__`
+        among tokens, pos, source. Whichever neighbourhood the query is about
+        is the real one.
+
+        For each matched token, find the components that contain it and ask how
+        much of THEIR vocabulary the query reached. Scores the token by its best
+        neighbourhood.
+
+        MULTIPLIES, NEVER ADMITS OR REMOVES -- a token whose linkers are
+        irrelevant keeps its line in the pool, at a lower depth.
+        """
+        if not hit or not self.contains:
+            return 0.0
+        best = 0.0
+        for t in hit:
+            for c in (self.container.get(t) or ()):
+                voc = self.contains.get(c) or ()
+                if len(voc) < 2:
+                    continue
+                r = sum(1 for w in voc if w in landed) / len(voc)
+                if r > best:
+                    best = r
+        return best
+
+    def coherence(self, fi, li, want, cap_share=0.25):
+        """Does THIS line's own container speak the user's words?
+
+        `same_tok` matches by spelling, so the `index` in `Inventory` and the
+        `index` in `Parser` satisfy a query identically. The linker knows the
+        difference and was never asked.
+
+        The first version asked whether the matched tokens were bound in a
+        SHARED container, and it returned zero on every real run: `board` is
+        bound in 5 containers and `piece` in 4, and they are not the same five.
+        Names do not agree with each other -- they agree with a PLACE.
+
+        So the question is asked from the candidate's own location instead. The
+        line sits in some function; that function and its owner contain a set
+        of names; how many of the user's words are in that set? A line inside
+        `Parser` scores nothing for a query about boards, however many times it
+        happens to spell `index`.
+
+        A BONUS, NEVER A VETO -- a wrong gate loses the case outright, which is
+        exactly what one bad `dirs` entry did today.
+        """
+        fn = self.func_of(fi).get(li, "")
+        if not fn:
+            return 0.0
+        #: `func_of` gives a QNAME -- `Board._can_advance`. The last segment
+        #: is the method, whose `contains` is only its own parameters; the
+        #: OWNER is the class, and the class is the neighbourhood that matters.
+        parts = [x.lower() for x in fn.split(".") if x]
+        base = parts[-1]
+        names = set()
+        for seg in parts:
+            names |= set(self.contains.get(seg, ()))
+            if seg in self.contains:
+                names.add(seg)
+        n_cont = max(1, len(self.contains))
+        for c in self.container.get(base, ()):
+            if len(self.contains.get(c, ())) <= cap_share * n_cont * 4:
+                names.add(c)
+                names |= set(self.contains.get(c, ()))
+        if not names:
+            return 0.0
+        hit = sum(1 for t in want if t in names)
+        return hit / max(1, len(want))
 
     def select_seq(self, queries, want, only=None, n=5, max_lines=6,
                    cap=400000, min_frac=0.5, need=None):
@@ -2493,6 +2622,10 @@ class Web:
             # A tie on shape is broken by the words the user actually gave.
             bonus = sum(want.get(t, 0.0) * tok_weight(t) * self.idf(t)
                         for t in set(stream) if t in want)
+            #: CONTAINER COHERENCE. Off by default: COHERENCE_W is 0.0, so this
+            #: file behaves exactly as it did unless a caller turns it on.
+            if COHERENCE_W:
+                bonus *= (1.0 + COHERENCE_W * self.coherence(fi, li, want))
             out.append((best_f, bonus, fi, li, best_q, j - lid))
         # A TEST IS NOT AN IMPLEMENTATION. `rainmachine` filled all five
         # slots with `tests/components/rainmachine/test_config_flow.py`, which

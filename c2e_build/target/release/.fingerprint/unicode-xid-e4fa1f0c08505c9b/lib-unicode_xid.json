@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b738bf09ff8281fc886146906b0e06dce397bafe835c2340631ae4dd34e5a9e3
-size 406
+{"rustc":3720210673988096810,"features":"[\"default\"]","declared_features":"[\"bench\", \"default\", \"no_std\"]","target":5619579867478607190,"profile":17257705230225558938,"path":16580786849325244943,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\unicode-xid-e4fa1f0c08505c9b\\dep-lib-unicode_xid","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

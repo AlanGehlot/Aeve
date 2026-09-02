@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b11aab2b6ddbaf3f4eef1be1874f2b8922b19020d889f8a95f1b3e1d292ba8bd
-size 323
+{
+  "name": "ls",
+  "description": "Lists the contents of a specific directory to understand folder structures.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Directory path to list."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

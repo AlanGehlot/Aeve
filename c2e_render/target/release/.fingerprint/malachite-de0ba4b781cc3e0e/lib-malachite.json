@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e9a736c7879b1cb3292ec89fc380ad0c63b37b4b77d67e7642dce23e473b62a9
-size 850
+{"rustc":3720210673988096810,"features":"[\"default\", \"malachite-nz\", \"malachite-q\", \"naturals_and_integers\", \"rationals\"]","declared_features":"[\"32_bit_limbs\", \"default\", \"embed-doc-image\", \"enable_pyo3\", \"enable_serde\", \"floats\", \"malachite-float\", \"malachite-nz\", \"malachite-q\", \"naturals_and_integers\", \"random\", \"rationals\", \"serde\"]","target":6891881442823056804,"profile":4701875279837757004,"path":10660121720600051929,"deps":[[3137465306836380516,"malachite_nz",false,6096914842712691419],[5589257614073264226,"malachite_q",false,78114913989863202],[10438735314654398062,"malachite_base",false,9145095020036045158]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\malachite-de0ba4b781cc3e0e\\dep-lib-malachite","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

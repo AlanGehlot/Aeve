@@ -1,3 +1,49 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:55c170af76abcf4ae2c92fc9e1586f67f286e42f58d28eb1f14642347d033c99
-size 1112
+{
+  "requirement": "Fix stack limit checks and ensure we return 0 when out of bounds in CPython ceval.",
+  "language": "c",
+  "expectations": [
+    {
+      "id": "fix-hard-limit-check",
+      "kind": "compare",
+      "match": {
+        "file": "ceval_buggy.c",
+        "batch": 1,
+        "left": "_tstate->c_stack_hard_limit"
+      },
+      "expect": {
+        "op": "==",
+        "right": "0"
+      },
+      "severity": "logic"
+    },
+    {
+      "id": "fix-init-top-check",
+      "kind": "compare",
+      "match": {
+        "file": "ceval_buggy.c",
+        "batch": 2,
+        "left": "ts->c_stack_init_top"
+      },
+      "expect": {
+        "op": "!=",
+        "right": "0"
+      },
+      "severity": "logic"
+    },
+    {
+      "id": "missing-return",
+      "kind": "branch",
+      "match": {
+        "file": "ceval_buggy.c",
+        "batch": 3,
+        "left": "here_addr < _tstate->c_stack_hard_limit - _PyOS_STACK_MARGIN_BYTES"
+      },
+      "expect": {
+        "op": "return",
+        "right": "0"
+      },
+      "severity": "structure",
+      "note": "When out of bounds we must return 0"
+    }
+  ]
+}

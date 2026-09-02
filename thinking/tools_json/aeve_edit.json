@@ -1,3 +1,38 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:950d96eef15c3cdfabfeaa513920ff12de1450c203c48b5eb1754993f9aaae6c
-size 1054
+{
+  "name": "aeve_edit",
+  "description": "Safely applies an edit to specific line batches in a file.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "description": "Path to the file to edit."
+      },
+      "lang": {
+        "type": "string",
+        "description": "Language of the file (e.g., 'python'). Optional: the edit is applied line-wise, so this is documentation only."
+      },
+      "batches": {
+        "type": "array",
+        "description": "A list of batch numbers where the target code is located (e.g., [1] or [3, 4]).",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "search_block": {
+        "type": "string",
+        "description": "The exact original code block you want to replace."
+      },
+      "replace_block": {
+        "type": "string",
+        "description": "The new code block that will replace the search block."
+      }
+    },
+    "required": [
+      "file",
+      "batches",
+      "search_block",
+      "replace_block"
+    ]
+  }
+}

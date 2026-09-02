@@ -1,3 +1,21 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a3af6f9d07840c12b2c83e7dae63c14dc8e007f71e6d555e094210a2c7d6babc
-size 636
+{
+  "name": "send_message",
+  "description": "Sends a message to an existing subagent by its ID. This allows you to give follow-up instructions, correct a mistake, or ask for more details from a subagent that just reported back to you.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "subagent_id": {
+        "type": "string",
+        "description": "The unique ID of the subagent to message (e.g. agent_a1b2c3d4)."
+      },
+      "message": {
+        "type": "string",
+        "description": "The follow-up instruction or question."
+      }
+    },
+    "required": [
+      "subagent_id",
+      "message"
+    ]
+  }
+}

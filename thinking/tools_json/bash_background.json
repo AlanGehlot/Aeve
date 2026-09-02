@@ -1,3 +1,12 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:de641c02199eb7d1b8b527f94b9b82e8327983dcf8930e2b1b3472437d459e03
-size 613
+{
+  "name": "bash_background",
+  "description": "Start a long-running command that does not finish on its own - a dev server, a file watcher, a log tail. Returns a job id immediately instead of blocking. Use bash_output to read what it has printed and bash_kill to stop it. For anything that terminates by itself, use bash instead.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "command": {"type": "string", "description": "The command to start."},
+      "cwd": {"type": "string", "description": "Directory to run in, relative to the project root."}
+    },
+    "required": ["command"]
+  }
+}

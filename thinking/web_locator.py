@@ -178,11 +178,108 @@ def _expand_terms(words, web, extra=None, cap: int = 32):
         return list(dict.fromkeys(seed)), None
 
 
+# ---------------------------------------------------------------------------
+# COHERENCE FILTERING ON `landed`  (query-expansion coherence, standard IR)
+#
+# THE DEFECT IT ADDRESSES. `land_english` maps each report word to repo
+# identifiers INDEPENDENTLY and never reassembles them. "The streak counter
+# never resets" produces the union of everything reachable from `streak`
+# (which lands on `uvicorn`, `host`, `sandbox` -- the streaking-as-running
+# sense), everything from `counter`, and everything from `reset`. Nothing ever
+# asks whether those belong together. `compose` is then matching the union of
+# everything any single word COULD have meant, which describes nothing, so the
+# lines matching it are about nothing. That is the junk, and it is not a
+# threshold problem: `min_hit=2` cut 68% of lines and top-10 stayed at 6,
+# because two junk tokens are barely harder to hit than one.
+#
+# THE RULE. Keep an expanded term only if it co-occurs with a term the query
+# is CERTAIN about. Certain means weight >= `anchor_w`: 1.0 (rule one, the
+# repo speaks it rarely and in scope) and 0.9 (the repo speaks it, or the
+# identifier the repo builds from a rule-one word). Bridged WordNet senses
+# arrive at 0.7 x sim and below and must earn their place.
+#
+#   KEEP t if ANY of
+#     1. landed[t] >= anchor_w            an anchor is never touched
+#     2. container[t] & container[anchor] the same component names both
+#     3. lindex[t]   & lindex[anchor]     they appear on the same line
+#
+# GUARDRAILS, in the order the handover set them:
+#   * NO ANCHORS -> DO NOTHING. "it just hangs forever" is pure symptom and
+#     has no certain term; filtering against nothing empties the query.
+#   * This is the ONLY REMOVAL in the pipeline and removals are fatal, so
+#     `mode="demote"` exists and multiplies instead of dropping. Same signal,
+#     no way to lose a case. MEASURE PRESENCE BEFORE ANY RANKING NUMBER.
+#   * Default is "off". Nothing changes until a caller or AEVE_COHERE says so.
+#
+# A token on tens of thousands of lines is a stopword, not evidence -- it
+# would co-occur with everything and keep the whole junk set -- so anchors
+# above `df_cap` postings do not vote through rule 3.
+# ---------------------------------------------------------------------------
+
+_COHERE_DF_CAP = 5000
+
+
+def _cohere(web, landed, mode="drop", demote=0.3, anchor_w=0.9,
+            df_cap=_COHERE_DF_CAP, stats=None):
+    """Drop (or demote) landed tokens no certain term supports. -> new dict."""
+    if not landed or mode in (None, "", "off"):
+        return landed
+    anchors = [t for t, w in landed.items() if w >= anchor_w]
+    if stats is not None:
+        stats["cohere_before"] = len(landed)
+        stats["cohere_anchors"] = len(anchors)
+        stats["cohere_mode"] = mode
+    if not anchors:
+        # Pure-symptom report. Untouched, deliberately.
+        if stats is not None:
+            stats["cohere_after"] = len(landed)
+        return landed
+
+    conts = set()
+    lines = set()
+    for a in anchors:
+        try:
+            conts |= set(web.container.get(a, ()))
+        except Exception:
+            pass
+        try:
+            post = web.lindex.get(a, ())
+            if len(post) <= df_cap:
+                lines |= set(post)
+        except Exception:
+            pass
+
+    out = {}
+    for t, w in landed.items():
+        if w >= anchor_w:
+            out[t] = w
+            continue
+        keep = False
+        if conts:
+            keep = bool(set(web.container.get(t, ())) & conts)
+        if not keep and lines:
+            post = web.lindex.get(t, ())
+            if len(post) <= df_cap:
+                keep = not lines.isdisjoint(post)
+            else:
+                keep = True          # too common to judge: never removed
+        if keep:
+            out[t] = w
+        elif mode == "demote":
+            out[t] = w * demote
+    if stats is not None:
+        stats["cohere_after"] = len(out)
+    return out
+
+
 def candidate_functions(root: str, symptom: str, hop: float = 0.5,
                         max_funcs: int = _MAX_FUNCS,
                         extra_terms=None, expand: bool = True,
                         dirs=None, prefer=None, prefer_w: float = 3.0,
-                        scope_fallback: bool = True):
+                        scope_fallback: bool = True,
+                        cohere: Optional[str] = None,
+                        cohere_demote: float = 0.3,
+                        func_p: Optional[float] = None):
     """symptom -> ({"rel::name": {...}}, scope words, files in scope, timing)
 
     Module-level lines are dropped: they have no enclosing function, they are
@@ -372,6 +469,9 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
             pmul = None
 
     landed = web.land_english(words, only=only or None, hop=hop)
+    if cohere is None:
+        cohere = os.environ.get("AEVE_COHERE", "off")
+    landed = _cohere(web, landed, mode=cohere, demote=cohere_demote, stats=t)
     t["scope_and_land"] = time.perf_counter() - t0
     t["terms"] = len(words)
     # `added is None` means the expander could not be imported at all, which is
@@ -403,6 +503,30 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
         return out
 
     funcs: Dict[str, Dict] = _collapse(hits)
+
+    # A FUNCTION'S SCORE MUST NOT BE A COUNT OF ITS OWN LINES.
+    #
+    # `_collapse` sums the score of every qualifying line, so a long function
+    # outscores a short one by having more surface to match against. Measured:
+    # corr(function score, number of qualifying lines) = 0.881. `ludo/main.py::
+    # run` tops the list with 198 lines because it is the longest function in
+    # the project, not because it matches anything.
+    #
+    # Dividing by count**p is the usual compromise: p=0 is today (sum, longest
+    # wins), p=1 is full averaging (a one-line function with one lucky token
+    # wins, which measured worse), p=0.5 is between. `compose(func_p=...)` does
+    # this to LINE ORDER only, and order is irrelevant here because n=10**7
+    # keeps every line and this sum is order-free -- so it has to happen here.
+    #
+    # ORDERING ONLY. Nothing is dropped, so presence cannot move.
+    if func_p is None:
+        _fp = os.environ.get("AEVE_FUNC_P", "").strip()
+        func_p = float(_fp) if _fp else None
+    if func_p:
+        for e in funcs.values():
+            n_l = len(e["lines"]) or 1
+            e["score"] /= n_l ** func_p
+    t["func_p"] = func_p
     t["pool_scoped"] = len(funcs)
     for e in funcs.values():
         m = web.func_of(e["fi"])

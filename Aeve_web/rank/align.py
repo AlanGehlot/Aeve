@@ -73,7 +73,12 @@ N_FEATURES = len(FEATURE_NAMES)
 
 #: Scalar, per-candidate features that live beside the structural ones. They
 #: are appended AFTER the structural block so a weight vector is one array.
-SCALAR_NAMES: Tuple[str, ...] = ("lexical", "name_sim", "n_paths_ratio")
+#: `sense_sim` is APPENDED, never inserted -- the order is the weight-vector
+#: order and it is frozen by every cache on disk. A cache written before it
+#: existed is zero-padded by `evaluate.Cache`, so old runs still load and score
+#: exactly as they did.
+SCALAR_NAMES: Tuple[str, ...] = ("lexical", "name_sim", "n_paths_ratio",
+                                 "sense_sim")
 SCALAR_INDEX: Dict[str, int] = {n: i for i, n in enumerate(SCALAR_NAMES)}
 N_SCALARS = len(SCALAR_NAMES)
 

@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:30d5622bdb3df4ae684762c570999009269099fbdda6b75326dd33aabea15c24
-size 594
+{"rustc":3720210673988096810,"features":"[\"std\"]","declared_features":"[\"compiler_builtins\", \"core\", \"custom\", \"js\", \"js-sys\", \"linux_disable_fallback\", \"rdrand\", \"rustc-dep-of-std\", \"std\", \"test-in-browser\", \"wasm-bindgen\"]","target":16244099637825074703,"profile":17257705230225558938,"path":17432878429386774138,"deps":[[7667230146095136825,"cfg_if",false,8941942696424077834]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\getrandom-798090422fddd2db\\dep-lib-getrandom","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

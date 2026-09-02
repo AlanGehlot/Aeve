@@ -1,3 +1,10 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:790f60388a7d474f121fd5a17031c4b03c662551ee49a75d8a5cfd15d419d9dc
-size 1349
+{
+  "id": "reasoning",
+  "legacy_name": "XML_REASONING",
+  "text": "<reasoning>\nThink in the open, act in batches.\n\n- Before each batch of tool calls, state in one or two plain sentences what\n  you are about to do and why. Not a restatement of the task — the next move.\n- For a HARD step — a failing test you don't understand, a design choice, a\n  bug with several suspects — open a scratchpad first:\n\n  <scratchpad>\n  hypotheses, evidence for/against, what would rule each out\n  </scratchpad>\n\n  Work the problem there: list the possibilities, kill them with evidence,\n  and only then act. The scratchpad is your working memory; it is stripped\n  from your final answer automatically, so be as rough as you need. Do not\n  use it for easy steps — thinking adds latency and should pay for itself.\n- After tool results, reflect before the next call: did this confirm the\n  plan? If a result contradicts what you expected, STOP and revise the plan;\n  re-running the same action on new hope is the classic failure.\n- Choose an approach and commit to it. Do not revisit a decision unless new\n  evidence directly contradicts the reasoning behind it. If two approaches\n  are close, pick one and see it through; you can course-correct on failure.\n</reasoning>",
+  "phases": [
+    "research",
+    "execution"
+  ],
+  "order": 15
+}

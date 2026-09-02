@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b19aa0bd419789a8e9324ead5c1cce7e8ac6e250926b82a04cd3defffa3d83b4
-size 384
+{
+  "name": "bash",
+  "description": "Executes a shell command in your terminal. Use this to run linters, compile code, or run test suites to verify logic.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "command": {
+        "type": "string",
+        "description": "The bash/shell command to execute."
+      }
+    },
+    "required": [
+      "command"
+    ]
+  }
+}

@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6b3ba38270c94c6b3554be991520f61fb87cc4fdb79c532a3a3cd9b939c3d965
-size 369
+{"rustc":3720210673988096810,"features":"[]","declared_features":"[\"no-panic\", \"small\"]","target":13763186580977333631,"profile":16503403049695105087,"path":15599988742550743696,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\ryu-4d89562f1fd444e8\\dep-lib-ryu","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

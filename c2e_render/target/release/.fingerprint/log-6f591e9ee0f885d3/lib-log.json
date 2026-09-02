@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:016a86c1fef5717cabe6632379cf2e4ac81db92e9641650374a7804980ac6c54
-size 850
+{"rustc":3720210673988096810,"features":"[]","declared_features":"[\"alloc\", \"kv\", \"kv_serde\", \"kv_std\", \"kv_sval\", \"kv_unstable\", \"kv_unstable_serde\", \"kv_unstable_std\", \"kv_unstable_sval\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"serde_core\", \"std\", \"sval\", \"sval_ref\", \"value-bag\"]","target":6550155848337067049,"profile":17257705230225558938,"path":6407951758028800455,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\log-6f591e9ee0f885d3\\dep-lib-log","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

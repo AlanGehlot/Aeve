@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9ab5a7bd72d387fcc5469e9045d8149e63f172a36c098fb16f8a5d4e25f3d32f
-size 638
+{"rustc":3720210673988096810,"features":"[\"default\", \"location\"]","declared_features":"[\"default\", \"location\", \"serde\"]","target":2834941017555363908,"profile":16503403049695105087,"path":15466660655067395619,"deps":[[3009661891061683160,"is_macro",false,4321235440075757899],[5136227134022690646,"rustpython_parser_vendored",false,9794943458165229153],[12613788554453945248,"memchr",false,13767960884975438174]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\rustpython-parser-core-3b2e78810256f8f5\\dep-lib-rustpython_parser_core","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f4a3cd60167cd57daea319a954ae07cc4f04c37fb21dcf5ffeef6c9c53175761
-size 420
+{
+  "name": "view_image",
+  "description": "Reads an image file from the disk so you can visually inspect it. Use this to look at screenshots, UI mockups, or diagrams in the codebase.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The absolute or relative path to the image file."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

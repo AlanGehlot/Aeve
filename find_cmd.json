@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:32b664955d6f6f209dcd68aae36ea3577ee00c3972805c4bbe4dc7b81068f7d2
-size 95
+{"name": "find_symbol", "args": {"queries": ["login", "maintenance", "session"], "limit": 10}}

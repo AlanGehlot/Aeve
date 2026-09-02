@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:da3a7e601dbdf99645ad0754f40c9eb5e5e182d83fcdec03df819a9925c29b02
-size 524
+{
+ "split_at": 10,
+ "train": 10,
+ "test": 2,
+ "skipped": {
+  "no_target": 3,
+  "repo": 0,
+  "multi": 5
+ },
+ "notes": [
+  "astropy__astropy-14365: patch touches 2 functions",
+  "astropy__astropy-14182: patch touches 2 functions",
+  "astropy__astropy-7746: patch touches 2 functions",
+  "django__django-11049: no python target",
+  "django__django-11564: no python target",
+  "django__django-11019: patch touches 3 functions",
+  "django__django-11099: patch touches 2 functions",
+  "django__django-10914: no python target"
+ ]
+}

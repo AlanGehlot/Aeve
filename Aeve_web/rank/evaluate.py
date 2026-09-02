@@ -31,7 +31,7 @@ class Cache:
     def __init__(self, path):
         z = np.load(path, allow_pickle=True)
         ver = int(z["version"])
-        if ver != CACHE_VERSION:
+        if ver > CACHE_VERSION or ver < CACHE_VERSION - 1:
             raise SystemExit(
                 f"{path}: cache version {ver}, this build expects "
                 f"{CACHE_VERSION}. "
@@ -44,6 +44,19 @@ class Cache:
         self.group_cand = z["group_cand"]
         self.cand_case = z["cand_case"]
         self.cand_scalars = z["cand_scalars"].astype(np.float32)
+        #: A CACHE FROM BEFORE A SCALAR EXISTED IS STILL A VALID CACHE.
+        #: `SCALAR_NAMES` is append-only, so the missing columns are the
+        #: newest ones and zero is exactly right for them: whatever weight the
+        #: tuner puts on a column of zeros changes nothing. Refusing to load
+        #: would mean rebuilding hours of retrieval to add one feature.
+        if self.cand_scalars.shape[1] < A.N_SCALARS:
+            miss = A.N_SCALARS - self.cand_scalars.shape[1]
+            print(f"  NOTE: this cache predates "
+                  f"{', '.join(A.SCALAR_NAMES[-miss:])} -- padding with zeros. "
+                  f"Those layers cannot contribute to any number below.")
+            self.cand_scalars = np.hstack([
+                self.cand_scalars,
+                np.zeros((len(self.cand_scalars), miss), np.float32)])
         self.cand_is_target = z["cand_is_target"]
         self.cand_file = z["cand_file"]
         self.cand_key = z["cand_key"]
@@ -195,6 +208,7 @@ class Cache:
             "hit1": int((r <= 1).sum()),
             "hit5": int((r <= 5).sum()),
             "hit10": int((r <= 10).sum()),
+            "hit20": int((r <= 20).sum()),
             "mrr": float(np.where(np.isfinite(r), 1.0 / np.maximum(r, 1), 0.0).sum() / n),
             "present": int(np.isfinite(r).sum()),
         }
@@ -216,13 +230,14 @@ def report(cache: Cache, w, title="", extra=""):
             f"\n  --- {label}  ({fn['n']} cases; retrieval had the target in "
             f"{pres}/{fn['n']}) ---")
         lines.append(f"    {'':10s} {'Hit@1':>10s} {'Hit@5':>10s} "
-                     f"{'Hit@10':>10s} {'MRR':>8s}")
+                     f"{'Hit@10':>10s} {'Hit@20':>10s} {'MRR':>8s}")
         for nm, m in (("function", fn), ("file", fl)):
             lines.append(
                 f"    {nm:10s} "
                 f"{m['hit1']:5d} {100 * m['hit1'] / max(1, m['n']):5.1f}% "
                 f"{m['hit5']:4d} {100 * m['hit5'] / max(1, m['n']):5.1f}% "
                 f"{m['hit10']:4d} {100 * m['hit10'] / max(1, m['n']):5.1f}% "
+                f"{m['hit20']:4d} {100 * m['hit20'] / max(1, m['n']):5.1f}% "
                 f"{m['mrr']:8.3f}")
         if pres < fn["n"]:
             lines.append(f"    the other {fn['n'] - pres} case(s) are counted "

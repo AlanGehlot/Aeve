@@ -1,3 +1,10 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:fb22878ea41172c8d641b76cd8caa39ea82ec6e7c6eadf08c1159a27e877618b
-size 521
+{
+  "name": "list_checkpoints",
+  "description": "List recent checkpoints of the project. A checkpoint is taken automatically at every task start (marked ⚑) and before each batch of edits, so every change Aeve makes is recoverable. Use this when the user asks to undo, revert or roll back something, then call restore_checkpoint with the id you picked.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "limit": {"type": "integer", "description": "How many to list (default 15, max 50)."}
+    }
+  }
+}

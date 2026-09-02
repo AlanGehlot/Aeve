@@ -1,3 +1,45 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8f836df1751f56bde88ba011c6034cad69cee05d5473226540310dd2924d8a8c
-size 1173
+{
+  "requirement": "Create a new complex_ast_rewriter function with type checks, a DFS loop, and replacement logic.",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "new-func-signature-and-typecheck",
+      "kind": "branch",
+      "match": {
+        "file": "sympy_buggy.py",
+        "scope": "complex_ast_rewriter",
+        "left": "isinstance(node, Piecewise)"
+      },
+      "expect": {
+      },
+      "severity": "structure",
+      "note": "Task 1: Define function and initial type check"
+    },
+    {
+      "id": "new-func-dfs-loop",
+      "kind": "branch",
+      "match": {
+        "file": "sympy_buggy.py",
+        "scope": "complex_ast_rewriter",
+        "left": "len(stack) > 0"
+      },
+      "expect": {
+      },
+      "severity": "structure",
+      "note": "Task 2: Depth-first search loop implementation"
+    },
+    {
+      "id": "new-func-replace-logic",
+      "kind": "call",
+      "match": {
+        "file": "sympy_buggy.py",
+        "scope": "complex_ast_rewriter",
+        "callee": "node.replace"
+      },
+      "expect": {
+      },
+      "severity": "structure",
+      "note": "Task 3: Node replacement logic inside the loop"
+    }
+  ]
+}

@@ -1,3 +1,18 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e2b6d9db007f060979f3db6e5f798e564235eacdf05c8c5f1ed2ee86c2e80d0a
-size 588
+{
+    "name": "check_syntax",
+    "description": "Instantly check a file for syntax or compilation errors. Use this instead of running bash commands to verify your edits.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "file_path": {
+                "type": "string",
+                "description": "Path to the file to check."
+            },
+            "lang": {
+                "type": "string",
+                "description": "Language of the file (e.g., 'python', 'ts')."
+            }
+        },
+        "required": ["file_path", "lang"]
+    }
+}

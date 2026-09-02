@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:cdf2992303b652d643ae769ef9e79008ab48c421f852bc3d59ca8b7f017183ac
-size 752
+{"rustc":3720210673988096810,"features":"[]","declared_features":"[\"atomic-polyfill\", \"compile-time-rng\", \"const-random\", \"default\", \"getrandom\", \"nightly-arm-aes\", \"no-rng\", \"runtime-rng\", \"serde\", \"std\"]","target":8470944000320059508,"profile":16503403049695105087,"path":14407504969082075829,"deps":[[966925859616469517,"build_script_build",false,3048082687534517907],[5855319743879205494,"once_cell",false,10888690290743411220],[7667230146095136825,"cfg_if",false,17114415223461259355],[8133669436535545281,"zerocopy",false,15665911583840943574]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\ahash-fb9f8bf0b535f042\\dep-lib-ahash","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

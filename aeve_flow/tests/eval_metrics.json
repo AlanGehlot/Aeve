@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4150a623348c941135182efaebc01dc32e972ca1d15e9a20fdd4a9d09afa5ee2
-size 232
+{
+  "in_coverage": {
+    "total": 8,
+    "CORRECT": 7,
+    "MISSED": 1,
+    "WRONG_FIX": 0,
+    "FALLBACK": 0
+  },
+  "out_of_coverage": {
+    "total": 3,
+    "CORRECT": 0,
+    "MISSED": 0,
+    "WRONG_FIX": 0,
+    "FALLBACK": 3
+  }
+}

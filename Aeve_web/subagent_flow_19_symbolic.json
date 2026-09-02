@@ -1,3 +1,8 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:101279cd6d2ce0ea73269be4030567b7b4e6badac90eeb63ef4a3863fb5148e7
-size 359
+[
+  {
+    "id": 19,
+    "symptom": "Panel won't arm. It keeps rejecting my pin but I know it's right.",
+    "flow_pseudo_code": "def validate_pin(self, %input_pin%):\n    if self.%lockout_active%():\n        return False\n    return str(%input_pin%) == str(self.%stored_pin%)",
+    "possible_names": ["alarm_control_panel", "security_system", "keypad"]
+  }
+]

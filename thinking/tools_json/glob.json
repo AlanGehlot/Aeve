@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:501907048800a819101a69bc126bcbc0d9c821dc2a264740e9f22fbde0296db9
-size 570
+{
+  "name": "glob",
+  "description": "Finds files matching a specific pattern (e.g., finding all test files). Use this to navigate the repository and find where code lives without opening every single file.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "The glob pattern, e.g., '**/*.test.ts'"
+      },
+      "cwd": {
+        "type": "string",
+        "description": "Directory to search from. Defaults to the project root."
+      }
+    },
+    "required": [
+      "pattern"
+    ]
+  }
+}

@@ -1,3 +1,22 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:18f9c9431f1c53dae37d15afff74d6fe101408ad84469879d15049fe0ab34a83
-size 1799
+[
+  {"id": 0, "symptom": "When I finish moving my token, the next player doesn't get to roll."},
+  {"id": 1, "symptom": "The code block parser is failing to identify C++ vs Rust snippets."},
+  {"id": 2, "symptom": "The prompt generation CLI tool just exits silently without creating the markdown."},
+  {"id": 3, "symptom": "The compiler throws a syntax error when using the array add operator."},
+  {"id": 4, "symptom": "The reverse transpiler for rust is dropping the mutability keyword."},
+  {"id": 5, "symptom": "Golang reverse generation is missing the := declaration syntax."},
+  {"id": 6, "symptom": "The C decompiler is labeling the output as generic C++."},
+  {"id": 7, "symptom": "Function outputs are missing the return keyword in the final transpiled code."},
+  {"id": 8, "symptom": "Traditional loop bounds aren't parsing properly."},
+  {"id": 9, "symptom": "Indentation is completely broken inside nested if statements."},
+  {"id": 10, "symptom": "Literal string blocks are being stripped of their newlines."},
+  {"id": 11, "symptom": "The Cohere API calls are failing with a 401 error."},
+  {"id": 12, "symptom": "The main transpilation pipeline is crashing on empty files."},
+  {"id": 13, "symptom": "My piece can jump over a blockade when it shouldn't be able to."},
+  {"id": 14, "symptom": "The C++ docstring collector is skipping overloaded functions."},
+  {"id": 15, "symptom": "The token counter is massively undercounting large prompt files."},
+  {"id": 16, "symptom": "All compiler failures are being binned as generic errors."},
+  {"id": 17, "symptom": "Type inference is failing on custom struct arrays."},
+  {"id": 18, "symptom": "C++ raw strings are escaping quotes unnecessarily."},
+  {"id": 19, "symptom": "The fallback decompiler just throws a NotImplemented error."}
+]

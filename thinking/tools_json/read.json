@@ -1,3 +1,24 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:13bd3888af65f0c2541fdc490cc5b1a5c8344e7faf97ad485cb16749ac30ad20
-size 929
+{
+  "name": "read",
+  "description": "Reads a file. For a LARGE code file this returns the file's symbol MAP - an outline of every function/class with its line span and [batchN] label - NOT the whole body; pick the symbol you need and aeve_read it for the full body. Small files and non-code files return their raw text. To force raw lines from a large file (the fallback), pass an explicit offset/limit.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The absolute or relative file path to read."
+      },
+      "offset": {
+        "type": "integer",
+        "description": "Starting line number to read from. Leave blank to read from the beginning."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Number of lines to read. Leave blank to read the whole file."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

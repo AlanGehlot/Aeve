@@ -1,3 +1,15 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:05e02782c23ed56b6e1ef65fe2f87988d16ef4ce315f25f490bdbc9ea3ab6fa6
-size 730
+{
+  "_note": "Big model (Claude). The requirement calls for a side effect that is entirely absent, so the overlap returns MISSING and the fix is GENERATION, not a value swap.",
+  "requirement": "register() must notify the newly registered user by email — call send_email with the user's own address (user.email) — after logging the registration and before returning.",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "notify-user",
+      "kind": "call",
+      "match": { "scope": "register", "callee": "send_email" },
+      "expect": {},
+      "severity": "structure",
+      "note": "There must be a send_email call inside register. It is absent -> MISSING -> a call must be generated and inserted."
+    }
+  ]
+}

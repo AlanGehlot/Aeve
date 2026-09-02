@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a431d3fd3ef3e3e40b4de96b92fdfc4ab6509c753b77391f2b2f64e16044a84a
-size 562
+{"rustc":3720210673988096810,"features":"[\"default\"]","declared_features":"[\"default\", \"generator-timing\", \"no_std\", \"unstable\"]","target":16481223100691874441,"profile":16503403049695105087,"path":7496877221322673286,"deps":[[4610430549393415699,"build_script_build",false,17458815338887089585],[17186037756130803222,"phf",false,10412976592666975695]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\unicode_names2-5e160bdb2c4d11a7\\dep-lib-unicode_names2","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

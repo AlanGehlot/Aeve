@@ -1,3 +1,314 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:240a50826400631e359ce7649dc59d162c794797a294922b0cb3584d68ea1dda
-size 44399
+[
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_engine/moves.py",
+    "qname": "is_insufficient_material",
+    "code": "@classmethod\ndef is_insufficient_material(cls, board: Board) -> bool:\n    pieces = []\n    for r in range(8):\n        for c in range(8):\n            p = board.grid[r][c]\n            if p:\n                pieces.append((p.piece_type, p.color, (r + c) % 2))\n    if len(pieces) == 2:\n        return True\n    if len(pieces) == 3:\n        minor_types = [p[0] for p in pieces if p[0] != PieceType.KING]\n        if len(minor_types) == 1 and minor_types[0] in (PieceType.BISHOP, PieceType.KNIGHT):\n            return True\n    if len(pieces) == 4:\n        bishops = [p for p in pieces if p[0] == PieceType.BISHOP]\n        if len(bishops) == 2 and bishops[0][1] != bishops[1][1]:\n            if bishops[0][2] == bishops[1][2]:\n                return True\n    return False"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_gen_while",
+    "code": "def _gen_while(self, stmt: WhileStmt, scope: Set[str]) -> str:\n    cond = self._gen_expr(stmt.condition)\n    body = self._render_block(stmt.body, scope)\n    return self.templates['while_stmt'].format(condition=cond, body=body)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_generate_internal",
+    "code": "def _generate_internal(self, program: Program) -> str:\n    parts: list[str] = []\n    if program.vars_block:\n        for decl in program.vars_block.declarations:\n            self.global_scope.add(decl.name)\n    if not self.is_source:\n        parts.append(self.templates['preamble'])\n    else:\n        pass\n    for imp in program.imports:\n        parts.append(self.templates.get('import_stmt', '#include {path}').format(path=imp.path))\n    if program.imports:\n        parts.append('')\n    if hasattr(program, 'macros'):\n        for mac in program.macros:\n            parts.append(f'{mac.name}({mac.arguments});')\n        if program.macros:\n            parts.append('')\n    for enum_node in program.enums:\n        parts.append(self._gen_enum(enum_node))\n        parts.append('')\n    if hasattr(program, 'global_vars'):\n        for gvar in program.global_vars:\n            prefix = 'const ' if gvar.is_const else ''\n            type_str = self.TYPE_SUFFIXES.get(gvar.type_suffix, gvar.type_suffix[1:] if gvar.type_suffix and gvar.type_suffix.startswith('_') else 'auto') if gvar.type_suffix else 'auto'\n            if type_str == 'auto':\n                type_str = 'int'\n            arr = ''\n            if gvar.is_array and gvar.array_size:\n                arr = f'[{self._gen_expr(gvar.array_size)}]'\n            elif gvar.is_array:\n                arr = '[]'\n            if gvar.value:\n                val_str = self._gen_expr(gvar.value)\n                parts.append(f'{prefix}{type_str} {gvar.name}{arr} = {val_str};')\n            else:\n                parts.append(f'{prefix}{type_str} {gvar.name}{arr};')\n        if program.global_vars:\n            parts.append('')\n    for struct in program.structs:\n        if not self.is_source:\n            parts.append(self._gen_struct(struct))\n            parts.append('')\n    for cls in program.classes:\n        parts.append(self._gen_class(cls))\n        parts.append('')\n    top_level_items = getattr(program, 'top_level_items', [])\n    if top_level_items:\n        for item in top_level_items:\n            if isinstance(item, RawBlock):\n                parts.append(item.content)\n            elif isinstance(item, (FnDef, MethodDef)):\n                parts.append(self._gen_fn(item))\n            else:\n                continue\n            parts.append('')\n            parts.append('')\n    else:\n        for raw in program.raw_blocks:\n            parts.append(raw.content)\n            parts.append('')\n        for method in program.methods:\n            parts.append(self._gen_fn(method))\n            parts.append('')\n    body_parts = []\n    if program.vars_block:\n        body_parts.append(self._indent(self._gen_vars(program.vars_block)))\n        body_parts.append('')\n    for fn in program.functions:\n        body_parts.append(self._indent(self._gen_fn(fn)))\n        body_parts.append('')\n    if body_parts:\n        wrapper = self.templates.get('program_wrapper', 'struct Context {{\\n{body}\\n}};')\n        parts.append(wrapper.format(body='\\n'.join(body_parts)))\n    return '\\n'.join(parts).rstrip('\\n') + '\\n'"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/cli/pipeline.py",
+    "qname": "init_project",
+    "code": "def init_project(project_path: str, lang: str) -> dict:\n    \"\"\"\n    Initializes a new L2D project with a DSL mirror.\n    Returns structured data about the operation.\n    \"\"\"\n    result = {'project_path': project_path, 'status': 'success', 'files_processed': 0, 'errors': []}\n    base_dir = Path(project_path).resolve()\n    l2d_dir = resolve_safe_path(base_dir, '.l2d')\n    dsl_mirror_dir = resolve_safe_path(l2d_dir, 'dsl_mirror')\n    compiled_dir = resolve_safe_path(l2d_dir, 'compiled')\n    dsl_mirror_dir.mkdir(parents=True, exist_ok=True)\n    compiled_dir.mkdir(parents=True, exist_ok=True)\n    config_path = resolve_safe_path(l2d_dir, 'config.json')\n    config = {'language': lang}\n    with open(config_path, 'w') as f:\n        json.dump(config, f, indent=4)\n    registry = ReverseCompilerRegistry()\n    for root, dirs, files in os.walk(base_dir):\n        dirs[:] = [d for d in dirs if not d.startswith('.')]\n        for file in files:\n            if file.startswith('.'):\n                continue\n            rel_path = (Path(root) / file).relative_to(base_dir)\n            file_path = resolve_safe_path(base_dir, rel_path)\n            ext = file_path.suffix.lower()\n            compiler = registry.get_compiler(file)\n            if compiler:\n                try:\n                    with open(file_path, 'r', encoding='utf-8') as f:\n                        source_code = f.read()\n                    dsl_code = compiler.reverse_compile(source_code, file)\n                    dsl_dest = resolve_safe_path(dsl_mirror_dir, str(rel_path) + '.dsl')\n                    dsl_dest.parent.mkdir(parents=True, exist_ok=True)\n                    with open(dsl_dest, 'w', encoding='utf-8') as f:\n                        f.write(dsl_code)\n                    result['files_processed'] += 1\n                except Exception as e:\n                    result['errors'].append({'file': str(rel_path), 'error': str(e)})\n    return result"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_render_block",
+    "code": "def _render_block(self, stmts: list, scope: Set[str]) -> str:\n    \"\"\"Render a list of statements, each indented by one unit.\"\"\"\n    rendered: list[str] = []\n    for stmt in stmts:\n        rendered.append(self._indent(self._gen_stmt(stmt, scope)))\n    return '\\n'.join(rendered)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/run_dsl.py",
+    "qname": "main",
+    "code": "def main() -> None:\n    print('=' * 50)\n    print('  DSL Interactive Tester')\n    print('=' * 50)\n    print()\n    print('Paste your DSL code below.')\n    print('When done, type COMPILE on its own line and press Enter.')\n    print()\n    lines: list[str] = []\n    while True:\n        try:\n            line = input()\n            if line.strip() == 'COMPILE':\n                break\n            lines.append(line)\n        except EOFError:\n            break\n    source = '\\n'.join(lines)\n    if not source.strip():\n        print('\\nNo input provided.')\n        return\n    try:\n        tokens = Tokenizer(source).tokenize()\n        print(f'\\n  Tokenized successfully ({len(tokens)} tokens)')\n        tree = Parser(tokens).parse()\n        print('  Parsed successfully')\n        ast_text = print_tree(tree)\n        output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dsl_output.txt')\n        with open(output_path, 'w') as f:\n            f.write(ast_text)\n        print(f\"\\n{'=' * 50}\")\n        print('  AST')\n        print(f\"{'=' * 50}\\n\")\n        print(ast_text)\n        print(f'AST written to: {output_path}')\n        grammar_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'codegen', 'grammar', 'cpp.grammar')\n        cpp_code = Generator(grammar_path).generate(tree)\n        cpp_output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output.cpp')\n        with open(cpp_output_path, 'w') as f:\n            f.write(cpp_code)\n        print(f'\\nC++ code successfully generated and written to: {cpp_output_path}')\n    except TokenizerError as e:\n        print(f'\\n  Tokenizer Error: {e}')\n        sys.exit(1)\n    except DSLParseError as e:\n        print(f'\\n  Parse Error: {e}')\n        sys.exit(1)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/json-develop/tools/amalgamate/amalgamate.py",
+    "qname": "main",
+    "code": "def main():\n    description = 'Amalgamate C source and header files.'\n    usage = ' '.join(['amalgamate.py', '[-v]', '-c path/to/config.json', '-s path/to/source/dir', '[-p path/to/prologue.(c|h)]'])\n    argsparser = argparse.ArgumentParser(description=description, usage=usage)\n    argsparser.add_argument('-v', '--verbose', dest='verbose', choices=['yes', 'no'], metavar='', help='be verbose')\n    argsparser.add_argument('-c', '--config', dest='config', required=True, metavar='', help='path to a JSON config file')\n    argsparser.add_argument('-s', '--source', dest='source_path', required=True, metavar='', help='source code path')\n    argsparser.add_argument('-p', '--prologue', dest='prologue', required=False, metavar='', help='path to a C prologue file')\n    amalgamation = Amalgamation(argsparser.parse_args())\n    amalgamation.generate()"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/cli/main.py",
+    "qname": "calculate_savings",
+    "code": "def calculate_savings(dsl_code: str, cpp_code: str):\n    \"\"\"\n    Calculate and print the estimated token and cost savings.\n    Assumes ~4 characters per token and a generic LLM generation cost of $15 / 1M tokens.\n    \"\"\"\n    dsl_len = len(dsl_code)\n    cpp_len = len(cpp_code)\n    dsl_tokens = dsl_len // 4\n    cpp_tokens = cpp_len // 4\n    tokens_saved = max(0, cpp_tokens - dsl_tokens)\n    dollars_saved = tokens_saved * (15.0 / 1000000.0)\n    print('\\n' + '=' * 50)\n    print(' $ LLM TOKEN & COST SAVINGS REPORT $')\n    print('=' * 50)\n    print(f'  Raw C++ Tokens (Estimated): {cpp_tokens:,}')\n    print(f'  DSL Tokens (Estimated):     {dsl_tokens:,}')\n    print(f'  Tokens Saved:               {tokens_saved:,} tokens!')\n    print(f'  Money Saved (at $15/1M):    ${dollars_saved:,.6f}')\n    print('=' * 50 + '\\n')"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/ludo/ai.py",
+    "qname": "choose_move",
+    "code": "def choose_move(board: Board, player: Player, dice: int) -> tuple[int, int] | None:\n    \"\"\"Return the ``(piece, target)`` move a heuristic AI would make.\n\n    Preferences, in order:\n      1. A move that captures an opponent piece.\n      2. A move that finishes a piece into the centre.\n      3. Bringing a piece out of home (only possible on a 6).\n      4. Advancing the piece closest to finishing.\n\n    Returns ``None`` if there are no legal moves.\n    \"\"\"\n    moves = board.legal_moves(player.color, dice)\n    if not moves:\n        return None\n    capturing = [m for m in moves if _would_capture(board, player, m[1])]\n    if capturing:\n        return _pick_farthest(board, player, capturing)\n    finishing = [m for m in moves if m[1] >= MAX_PROGRESS]\n    if finishing:\n        return max(finishing, key=lambda m: m[1])\n    leaving = [m for m in moves if m[0] == -1]\n    if leaving:\n        return leaving[0]\n    return _pick_farthest(board, player, moves)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/ludo/renderer.py",
+    "qname": "_draw_piece_at_base",
+    "code": "def _draw_piece_at_base(self, player: Player, idx: int):\n    x0, y0 = HOME_BASE_CORNER[player]\n    ox, oy = self._piece_offsets[idx]\n    cx = GRID_ORIGIN_X + (x0 + 1) * 52 + ox + 26\n    cy = GRID_ORIGIN_Y + (y0 + 1) * 52 + oy + 26\n    pygame.draw.circle(self.screen, player.color.value, (int(cx), int(cy)), PIECE_RADIUS - 4)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/renderer.py",
+    "qname": "current_pos",
+    "code": "def current_pos(self) -> Tuple[int, int]:\n    p = self.progress\n    curr_x = int(self.start_pos[0] + (self.end_pos[0] - self.start_pos[0]) * p)\n    curr_y = int(self.start_pos[1] + (self.end_pos[1] - self.start_pos[1]) * p)\n    return (curr_x, curr_y)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/reverse/fallback.py",
+    "qname": "reverse_compile",
+    "code": "def reverse_compile(self, source_code: str, filename: str) -> str:\n    lines = source_code.splitlines()\n    dsl_lines = []\n    for line in lines:\n        if not line.strip():\n            dsl_lines.append('')\n        else:\n            dsl_lines.append(f'/* UNPARSED: {line} */')\n    return '\\n'.join(dsl_lines)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/renderer.py",
+    "qname": "start_move_animation",
+    "code": "def start_move_animation(self, piece: Piece, start_sq: Tuple[int, int], end_sq: Tuple[int, int]):\n    p1 = self.board_to_screen_pos(*start_sq)\n    p2 = self.board_to_screen_pos(*end_sq)\n    self.active_animation = PieceAnimation(piece, p1, p2)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/cli/sandbox.py",
+    "qname": "rollback_snapshot",
+    "code": "def rollback_snapshot(l2d_dir: Path):\n    snapshot_dir = l2d_dir / 'snapshot'\n    if not snapshot_dir.exists():\n        print('  [ROLLBACK FAILED] No snapshot found.')\n        return\n    for target in ['dsl_mirror', 'compiled']:\n        if (l2d_dir / target).exists():\n            shutil.rmtree(l2d_dir / target)\n        if (snapshot_dir / target).exists():\n            shutil.copytree(snapshot_dir / target, l2d_dir / target)\n    if (snapshot_dir / 'symbol_table.json').exists():\n        shutil.copy(snapshot_dir / 'symbol_table.json', l2d_dir / 'symbol_table.json')\n    print('  [ROLLBACK] All files and symbol table restored to pre-pass state.')"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_gen_try",
+    "code": "def _gen_try(self, stmt: TryStmt, scope: Set[str]) -> str:\n    body = self._render_block(stmt.body, scope)\n    catch_body = self._render_block(stmt.catch_body, scope)\n    finally_body = ''\n    if stmt.finally_body:\n        finally_body = self._render_block(stmt.finally_body, scope)\n    try_cpp = self.templates.get('try_stmt', 'try {{\\n{body}\\n}} catch (const std::exception& e) {{\\n{catch_body}\\n}}').format(body=body, catch_body=catch_body)\n    if stmt.finally_body and 'finally_stmt' in self.templates:\n        try_cpp += '\\n' + self.templates['finally_stmt'].format(finally_body=finally_body)\n    return try_cpp"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/ludo/renderer.py",
+    "qname": "_draw_dice",
+    "code": "def _draw_dice(self):\n    if self.game.last_roll is None:\n        return\n    box = pygame.Rect(EDGE_PAD, WINDOW_H - 60, WINDOW_W - 2 * EDGE_PAD, 50)\n    pygame.draw.rect(self.screen, Colors.DICE.value, box)\n    pygame.draw.rect(self.screen, Colors.TEXT.value, box, 2)\n    text = f'{self.game.current_player().color.label} rolled {self.game.last_roll}'\n    if self.game.board.extra_rolls.get(self.game.current_player().color, 0):\n        text += '  (six! roll again)'\n    surf = self.font_small.render(text, True, Colors.TEXT.value)\n    self.screen.blit(surf, (box.x + 10, box.y + 12))"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "show",
+    "code": "def show(self, center_pos: Tuple[int, int], title: str, subtitle: str):\n    self.is_active = True\n    self.title = title\n    self.subtitle = subtitle\n    self.modal_rect.center = center_pos\n    self.restart_btn.rect.center = (self.modal_rect.centerx, self.modal_rect.bottom - 40)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_switch",
+    "code": "def _parse_switch(self) -> SwitchStmt:\n    self.expect('SWITCH')\n    target = self.parse_expression()\n    self.expect('COLON')\n    self.expect('NEWLINE')\n    cases = []\n    default_body = None\n    while not self.at('END') and (not self.at('EOF')):\n        if self.at('NEWLINE'):\n            self.advance()\n            continue\n        if self.at('CASE'):\n            self.advance()\n            value = self.parse_expression()\n            self.expect('COLON')\n            body = self._parse_block(stop_tokens=('END', 'EOF', 'CASE', 'DEFAULT'))\n            cases.append(SwitchCase(value=value, body=body))\n        elif self.at('DEFAULT'):\n            self.advance()\n            self.expect('COLON')\n            default_body = self._parse_block(stop_tokens=('END', 'EOF', 'CASE', 'DEFAULT'))\n        else:\n            raise DSLParseError(f'Expected CASE, DEFAULT or END inside SWITCH, got {self.peek().type}', self.peek().line)\n    self.expect('END')\n    return SwitchStmt(target=target, cases=cases, default_body=default_body)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_engine/moves.py",
+    "qname": "is_in_check",
+    "code": "@classmethod\ndef is_in_check(cls, board: Board, color: int) -> bool:\n    king_pos = board.find_king(color)\n    if king_pos is None:\n        return False\n    return cls.is_square_attacked(board, king_pos, Color.opposite(color))"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_if",
+    "code": "def _parse_if(self) -> IfStmt:\n    self.expect('IF')\n    negated = False\n    if self.at('NOT'):\n        negated = True\n        self.advance()\n    condition = self.parse_expression()\n    self.expect('COLON')\n    body = self._parse_block(stop_tokens=('END', 'EOF', 'ELSE'))\n    else_body = None\n    if self.at('ELSE'):\n        self.advance()\n        if self.at('IF'):\n            else_body = [self._parse_if()]\n            return IfStmt(condition=condition, negated=negated, body=body, else_body=else_body)\n        else:\n            self.expect('COLON')\n            else_body = self._parse_block(stop_tokens=('END', 'EOF'))\n    self.expect('END')\n    return IfStmt(condition=condition, negated=negated, body=body, else_body=else_body)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/pieces.py",
+    "qname": "_draw_rook",
+    "code": "def _draw_rook(self, surf, cx, S, fill, hl, out, det, out_w, det_w):\n    base_pts = [(int(cx - S * 0.34), int(S * 0.88)), (int(cx + S * 0.34), int(S * 0.88)), (int(cx + S * 0.27), int(S * 0.78)), (int(cx - S * 0.27), int(S * 0.78))]\n    shaft_pts = [(int(cx - S * 0.23), int(S * 0.78)), (int(cx + S * 0.23), int(S * 0.78)), (int(cx + S * 0.2), int(S * 0.38)), (int(cx - S * 0.2), int(S * 0.38))]\n    top_pts = [(int(cx - S * 0.28), int(S * 0.38)), (int(cx + S * 0.28), int(S * 0.38)), (int(cx + S * 0.28), int(S * 0.2)), (int(cx + S * 0.16), int(S * 0.2)), (int(cx + S * 0.16), int(S * 0.27)), (int(cx + S * 0.06), int(S * 0.27)), (int(cx + S * 0.06), int(S * 0.2)), (int(cx - S * 0.06), int(S * 0.2)), (int(cx - S * 0.06), int(S * 0.27)), (int(cx - S * 0.16), int(S * 0.27)), (int(cx - S * 0.16), int(S * 0.2)), (int(cx - S * 0.28), int(S * 0.2))]\n    pygame.draw.polygon(surf, fill, base_pts)\n    pygame.draw.polygon(surf, fill, shaft_pts)\n    pygame.draw.polygon(surf, fill, top_pts)\n    pygame.draw.polygon(surf, out, base_pts, out_w)\n    pygame.draw.polygon(surf, out, shaft_pts, out_w)\n    pygame.draw.polygon(surf, out, top_pts, out_w)\n    pygame.draw.line(surf, det, (int(cx - S * 0.22), int(S * 0.38)), (int(cx + S * 0.22), int(S * 0.38)), det_w)\n    pygame.draw.line(surf, det, (cx, int(S * 0.48)), (cx, int(S * 0.65)), det_w)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/main.py",
+    "qname": "_trigger_ai_move",
+    "code": "def _trigger_ai_move(self):\n    if self.is_ai_thinking or self.game_over_modal.is_active:\n        return\n    self.is_ai_thinking = True\n\n    def on_ai_complete(best_move: Optional[Move]):\n        self.ai_next_move = best_move\n        self.is_ai_thinking = False\n    ChessAI.find_best_move_async(self.board, self.ai_difficulty, on_ai_complete)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/json-develop/tools/serve_header/serve_header.py",
+    "qname": "find",
+    "code": "def find(self, path):\n    path = os.path.abspath(path)\n    with self.tree_lock:\n        for tree in self.trees:\n            if path == tree.header:\n                return tree\n    return None"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_engine/moves.py",
+    "qname": "is_threefold_repetition",
+    "code": "@classmethod\ndef is_threefold_repetition(cls, board: Board) -> bool:\n    if not board.position_history:\n        return False\n    current_key = board.position_history[-1]\n    return board.position_history.count(current_key) >= 3"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/llm/config.py",
+    "qname": "get_provider",
+    "code": "def get_provider(self) -> LLMProvider:\n    \"\"\"\n        Get the instantiated LLMProvider based on this config.\n        \n        Returns:\n            LLMProvider: The provider instance.\n        \"\"\"\n    provider_name = self.provider.lower()\n    if provider_name == 'openai':\n        return OpenAIProvider(self.api_key, self.model)\n    elif provider_name == 'anthropic':\n        return AnthropicProvider(self.api_key, self.model)\n    elif provider_name == 'google':\n        return GoogleProvider(self.api_key, self.model)\n    elif provider_name == 'deepseek':\n        return DeepSeekProvider(self.api_key, self.model)\n    elif provider_name == 'cohere':\n        return CohereProvider(self.api_key, self.model)\n    elif provider_name == 'mock':\n        return MockProvider(self.api_key, self.model)\n    else:\n        raise ValueError(f'Unknown provider: {self.provider}')"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/indexer.py",
+    "qname": "index",
+    "code": "def index(self):\n    if not self.dsl_mirror_dir.exists():\n        print(f'Error: {self.dsl_mirror_dir} does not exist.')\n        return\n    table = {}\n    for filepath in self.dsl_mirror_dir.rglob('*.dsl'):\n        if not filepath.is_file():\n            continue\n        raw_rel_path = filepath.relative_to(self.dsl_mirror_dir)\n        safe_filepath = resolve_safe_path(self.dsl_mirror_dir, raw_rel_path)\n        rel_path = str(safe_filepath.relative_to(self.dsl_mirror_dir)).replace('\\\\', '/')\n        try:\n            with open(safe_filepath, 'r', encoding='utf-8') as f:\n                dsl_code = f.read()\n            tokens = Tokenizer(dsl_code).tokenize()\n            tree = Parser(tokens).parse()\n            table[rel_path] = self._extract_symbols(tree)\n        except Exception as e:\n            error_msg = str(e)\n            print(f'Warning: Failed to index {rel_path} - {error_msg}')\n            import re\n            from codegen.keyword_manager import KeywordManager\n            match = re.search(\"got (?:IDENT|FOREIGN_KEYWORD) \\\\('([^']+)'\\\\)\", error_msg)\n            if match:\n                unknown_token = match.group(1)\n                lang = 'unknown_lang'\n                config_path = resolve_safe_path(self.base_dir, '.l2d/config.json')\n                if config_path.exists():\n                    with open(config_path, 'r', encoding='utf-8') as cf:\n                        lang = json.load(cf).get('language', lang)\n                try:\n                    KeywordManager.quarantine_keyword(lang, unknown_token, f'{rel_path}: {error_msg}')\n                    print(f\"  [QUARANTINE] Auto-staged unknown token '{unknown_token}' to keyword quarantine.\")\n                except Exception as qe:\n                    print(f'  [QUARANTINE_ERROR] Failed to quarantine: {qe}')\n            table[rel_path] = {'imports': [], 'symbols': {'error': 'unparseable'}}\n    execution_chunks = self._compute_execution_order(table)\n    final_table = {'execution_chunks': execution_chunks, 'files': table}\n    safe_sym_path = resolve_safe_path(self.base_dir, '.l2d/symbol_table.json')\n    with open(safe_sym_path, 'w', encoding='utf-8') as f:\n        json.dump(final_table, f, indent=4)\n    print(f'Successfully generated global symbol table at {safe_sym_path}')\n    return final_table"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/ludo/game.py",
+    "qname": "apply_move",
+    "code": "def apply_move(self, piece: int, target: int) -> None:\n    \"\"\"Apply a chosen legal move for the current player.\"\"\"\n    player = self.current_player()\n    if self.last_roll is None:\n        return\n    moves = self.board.legal_moves(player.color, self.last_roll)\n    if (piece, target) not in moves:\n        return\n    before = self.board.finished_pieces(player.color)\n    self.board.apply_move(player.color, piece, target)\n    after = self.board.finished_pieces(player.color)\n    self.last_capture = (player.color, after - before)\n    if self.board.has_won(player.color):\n        self.winner = player\n        self.is_over = True\n        return\n    if self.last_roll == 6 and (not self.dice.forfeited):\n        self.board.extra_rolls[player.color] = 1\n        self.last_roll = None\n    else:\n        self._advance_turn()"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/library_catalog/report.py",
+    "qname": "format_overdue_table",
+    "code": "def format_overdue_table(loans: List[Loan], books: List[Book], today_str: str) -> str:\n    active_loans = [l for l in loans if not l['returned']]\n    overdue_loans = []\n    for l in active_loans:\n        if l['due_date'] < today_str:\n            overdue_loans.append(l)\n    if not overdue_loans:\n        return 'No overdue loans.'\n    book_map = {b['id']: b for b in books}\n    header = f\"{'Book ID':<7} | {'Title':<30} | {'Borrower':<20} | {'Due Date':<10}\"\n    separator = '-' * len(header)\n    lines = [header, separator]\n    for l in overdue_loans:\n        b = book_map.get(l['book_id'])\n        if b:\n            title = b['title'][:27] + '...' if len(b['title']) > 30 else b['title']\n        else:\n            title = 'Unknown'\n        borrower = l['borrower'][:17] + '...' if len(l['borrower']) > 20 else l['borrower']\n        line = f\"{l['book_id']:<7} | {title:<30} | {borrower:<20} | {l['due_date']:<10}\"\n        lines.append(line)\n    return '\\n'.join(lines)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/pieces.py",
+    "qname": "_draw_knight",
+    "code": "def _draw_knight(self, surf, cx, S, is_white, fill, hl, out, det, out_w, det_w):\n    pts = [(int(cx - S * 0.32), int(S * 0.88)), (int(cx + S * 0.32), int(S * 0.88)), (int(cx + S * 0.26), int(S * 0.78)), (int(cx + S * 0.24), int(S * 0.62)), (int(cx + S * 0.22), int(S * 0.42)), (int(cx + S * 0.16), int(S * 0.26)), (int(cx + S * 0.12), int(S * 0.16)), (int(cx + S * 0.04), int(S * 0.22)), (int(cx - S * 0.02), int(S * 0.16)), (int(cx - S * 0.08), int(S * 0.25)), (int(cx - S * 0.26), int(S * 0.36)), (int(cx - S * 0.34), int(S * 0.44)), (int(cx - S * 0.28), int(S * 0.54)), (int(cx - S * 0.14), int(S * 0.52)), (int(cx - S * 0.06), int(S * 0.66)), (int(cx - S * 0.22), int(S * 0.78))]\n    pygame.draw.polygon(surf, fill, pts)\n    pygame.draw.polygon(surf, out, pts, out_w)\n    eye_pos = (int(cx - S * 0.1), int(S * 0.34))\n    pygame.draw.circle(surf, det, eye_pos, max(3, int(S * 0.028)))\n    pygame.draw.line(surf, det, (int(cx - S * 0.28), int(S * 0.46)), (int(cx - S * 0.24), int(S * 0.44)), det_w)\n    pygame.draw.line(surf, det, (int(cx + S * 0.14), int(S * 0.3)), (int(cx + S * 0.04), int(S * 0.38)), det_w)\n    pygame.draw.line(surf, det, (int(cx + S * 0.18), int(S * 0.46)), (int(cx + S * 0.08), int(S * 0.54)), det_w)\n    pygame.draw.line(surf, det, (int(cx + S * 0.2), int(S * 0.62)), (int(cx + S * 0.12), int(S * 0.68)), det_w)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/llm/providers/deepseek_provider.py",
+    "qname": "send_prompt",
+    "code": "def send_prompt(self, system_prompt: str, user_prompt: str) -> str:\n    import requests\n    url = 'https://api.deepseek.com/v1/chat/completions'\n    headers = {'Content-Type': 'application/json', 'Authorization': f'Bearer {self.api_key}'}\n    messages = []\n    if system_prompt:\n        messages.append({'role': 'system', 'content': system_prompt})\n    if user_prompt:\n        messages.append({'role': 'user', 'content': user_prompt})\n    payload = {'model': self.model, 'messages': messages}\n    try:\n        response = requests.post(url, headers=headers, json=payload)\n        response.raise_for_status()\n        data = response.json()\n        return data['choices'][0]['message']['content']\n    except Exception as e:\n        print(f'DeepSeekProvider error: {e}', file=sys.stderr)\n        if 'response' in locals() and hasattr(response, 'text'):\n            print(f'Response: {response.text}', file=sys.stderr)\n        return ''"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/reverse/cpp_reverse.py",
+    "qname": "_brace_delta",
+    "code": "@staticmethod\ndef _brace_delta(line: str) -> int:\n    \"\"\"A deliberately small brace counter which ignores quoted strings.\"\"\"\n    clean = re.sub('\"(?:\\\\\\\\.|[^\"\\\\\\\\])*\"|\\\\\\'(?:\\\\\\\\.|[^\\\\\\'\\\\\\\\])*\\\\\\'', '', line)\n    return clean.count('{') - clean.count('}')"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/ludo/board.py",
+    "qname": "captured_count",
+    "code": "def captured_count(self, player: Player) -> int:\n    \"\"\"Number of opponent pieces sent back to their base so far.\"\"\"\n    count = 0\n    for opp in self.players:\n        if opp is player:\n            continue\n        count += sum((1 for i in self.pieces_on_board(opp) if self.progress[opp][i] < 0))\n    return count"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/cli/sandbox.py",
+    "qname": "take_snapshot",
+    "code": "def take_snapshot(l2d_dir: Path):\n    snapshot_dir = l2d_dir / 'snapshot'\n    if snapshot_dir.exists():\n        shutil.rmtree(snapshot_dir)\n    snapshot_dir.mkdir(parents=True)\n    mirror_src = resolve_safe_path(l2d_dir, 'dsl_mirror')\n    if mirror_src.exists():\n        shutil.copytree(mirror_src, snapshot_dir / 'dsl_mirror')\n    sym_src = resolve_safe_path(l2d_dir, 'symbol_table.json')\n    if sym_src.exists():\n        shutil.copy(sym_src, snapshot_dir / 'symbol_table.json')\n    compiled_src = resolve_safe_path(l2d_dir, 'compiled')\n    if compiled_src.exists():\n        shutil.copytree(compiled_src, snapshot_dir / 'compiled')\n    print('  [SNAPSHOT] DSL state securely saved.')"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "reset",
+    "code": "def reset(self, seconds: Optional[int]=None):\n    if seconds is not None:\n        self.initial_seconds = seconds\n    self.time_left = float(self.initial_seconds)\n    self.is_running = False\n    self.is_active = False"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/reverse/rust_reverse.py",
+    "qname": "return_repl",
+    "code": "def return_repl(match):\n    val = match.group(1).strip() if match.group(1) else ''\n    if val:\n        return f'RETURN {val}'\n    return 'RETURN'"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/fmt-main/support/python/mkdocstrings_handlers/cxx/__init__.py",
+    "qname": "doxyxml2html",
+    "code": "def doxyxml2html(nodes: 'list[ET.Element]'):\n    out = ''\n    for n in nodes:\n        tag = tag_map.get(n.tag)\n        if tag:\n            out += convert_node(n, tag)\n            continue\n        if n.tag == 'programlisting' or n.tag == 'verbatim':\n            out += '<pre>'\n            out += convert_node(n, 'code', {'class': 'language-cpp'})\n            out += '</pre>'\n            continue\n        if n.tag == 'ulink':\n            out += convert_node(n, 'a', {'href': n.attrib['url']})\n            continue\n        out += tag_text_map[n.tag]\n    return out"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/local_fix_store.py",
+    "qname": "abstract_trigger_pattern",
+    "code": "@staticmethod\ndef abstract_trigger_pattern(raw_error_message: str) -> str:\n    \"\"\"\n        Takes a raw AST parsing error or trigger context and heavily redacts it \n        to ensure zero source code leakage.\n        For example: \"Line 42: Expected METHOD, got IDENT ('MySuperSecretCompanyClass')\"\n        Becomes: \"Expected <EXPECTED_TYPE>, got <ACTUAL_TYPE> ('<IDENTIFIER>')\"\n        \"\"\"\n    msg = re.sub('Line \\\\d+:\\\\s*', '', raw_error_message)\n    msg = re.sub(\"'[^']*'\", \"'<IDENTIFIER>'\", msg)\n    msg = re.sub('\"[^\"]*\"', '\"<IDENTIFIER>\"', msg)\n    msg = re.sub('[A-Za-z]:\\\\\\\\[^\\\\s]+', '<PATH>', msg)\n    msg = re.sub('/[^\\\\s]+', '<PATH>', msg)\n    return msg"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/fmt-main/support/docopt.py",
+    "qname": "match",
+    "code": "def match(self, left, collected=None):\n    assert len(self.children) == 1\n    collected = [] if collected is None else collected\n    l = left\n    c = collected\n    l_ = None\n    matched = True\n    times = 0\n    while matched:\n        matched, l, c = self.children[0].match(l, c)\n        times += 1 if matched else 0\n        if l_ == l:\n            break\n        l_ = l\n    if times >= 1:\n        return (True, l, c)\n    return (False, left, collected)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/json-develop/tools/amalgamate/amalgamate.py",
+    "qname": "_process_pragma_once",
+    "code": "def _process_pragma_once(self):\n    content_len = len(self.content)\n    if content_len < len('#include <x>'):\n        return 0\n    skippable_contexts = self._find_skippable_contexts()\n    pragmas = []\n    pragma_once_match = self.pragma_once_pattern.search(self.content)\n    while pragma_once_match:\n        if not _is_within(pragma_once_match, skippable_contexts):\n            pragmas.append(pragma_once_match)\n        pragma_once_match = self.pragma_once_pattern.search(self.content, pragma_once_match.end())\n    prev_end = 0\n    tmp_content = ''\n    for pragma_match in pragmas:\n        tmp_content += self.content[prev_end:pragma_match.start()]\n        prev_end = pragma_match.end()\n    tmp_content += self.content[prev_end:]\n    self.content = tmp_content"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_for_each",
+    "code": "def _parse_for_each(self) -> ForEachStmt:\n    self.expect('EACH')\n    var_name = self.expect('IDENT').value\n    self.expect('IN')\n    collection = self.parse_expression()\n    self.expect('COLON')\n    body = self._parse_block()\n    self.expect('END')\n    return ForEachStmt(var_name=var_name, collection=collection, body=body)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/fmt-main/support/docopt.py",
+    "qname": "transform",
+    "code": "def transform(pattern):\n    \"\"\"Expand pattern into an (almost) equivalent one, but with single Either.\n\n    Example: ((-a | -b) (-c | -d)) => (-a -c | -a -d | -b -c | -b -d)\n    Quirks: [-a] => (-a), (-a...) => (-a -a)\n\n    \"\"\"\n    result = []\n    groups = [[pattern]]\n    while groups:\n        children = groups.pop(0)\n        parents = [Required, Optional, OptionsShortcut, Either, OneOrMore]\n        if any((t in map(type, children) for t in parents)):\n            child = [c for c in children if type(c) in parents][0]\n            children.remove(child)\n            if type(child) is Either:\n                for c in child.children:\n                    groups.append([c] + children)\n            elif type(child) is OneOrMore:\n                groups.append(child.children * 2 + children)\n            else:\n                groups.append(child.children + children)\n        else:\n            result.append(children)\n    return Either(*[Required(*e) for e in result])"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_or",
+    "code": "def _parse_or(self):\n    left = self._parse_and()\n    while self.at('OR'):\n        self.advance()\n        right = self._parse_and()\n        left = BinOp(op='OR', left=left, right=right)\n    return left"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/library_catalog/report.py",
+    "qname": "format_catalog_table",
+    "code": "def format_catalog_table(availability: List[BookAvailability]) -> str:\n    if not availability:\n        return 'No books in catalog.'\n    header = f\"{'ID':<5} | {'Title':<30} | {'Author':<20} | {'Year':<5} | {'Total':<5} | {'Loaned':<6} | {'Avail':<5}\"\n    separator = '-' * len(header)\n    lines = [header, separator]\n    for b in availability:\n        title = b['title'][:27] + '...' if len(b['title']) > 30 else b['title']\n        author = b['author'][:17] + '...' if len(b['author']) > 20 else b['author']\n        line = f\"{b['id']:<5} | {title:<30} | {author:<20} | {b['year']:<5} | {b['copies_total']:<5} | {b['copies_on_loan']:<6} | {b['copies_available']:<5}\"\n        lines.append(line)\n    return '\\n'.join(lines)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/ludo/game.py",
+    "qname": "roll_dice",
+    "code": "def roll_dice(self) -> int:\n    \"\"\"Roll the dice, grant an extra roll on a six, forfeit on 3 sixes.\"\"\"\n    value = self.dice.roll()\n    self.last_roll = value\n    player = self.current_player()\n    if self.dice.forfeited:\n        self.board.extra_rolls[player.color] = 0\n        self._advance_turn()\n    else:\n        self.board.extra_rolls[player.color] = 1 if value == 6 else 0\n        if not self.board.legal_moves(player.color, value):\n            self._advance_turn()\n        else:\n            self.pending_move = None\n    return value"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_engine/pgn.py",
+    "qname": "pgn_move_notation",
+    "code": "def pgn_move_notation(board_before: Board, move: Move) -> str:\n    \"\"\"Formats a Move into standard algebraic notation given the board before the move.\"\"\"\n    piece = board_before.grid[move.start_row][move.start_col]\n    if not piece:\n        return str(move)\n    if move.is_castling:\n        san = 'O-O' if move.end_col == 6 else 'O-O-O'\n    elif piece.piece_type == PieceType.PAWN:\n        if move.start_col != move.end_col:\n            start_file = chr(ord('a') + move.start_col)\n            end_sq = square_to_algebraic(move.end_row, move.end_col)\n            san = f'{start_file}x{end_sq}'\n        else:\n            san = square_to_algebraic(move.end_row, move.end_col)\n        if move.promotion:\n            san += f'={move.promotion}'\n    else:\n        p_char = piece.piece_type\n        legal_moves = MoveGenerator.get_legal_moves(board_before, piece.color)\n        candidates = [m for m in legal_moves if m.end_sq == move.end_sq and m != move and board_before.grid[m.start_row][m.start_col] and (board_before.grid[m.start_row][m.start_col].piece_type == piece.piece_type)]\n        disambiguation = ''\n        if candidates:\n            same_file = any((m.start_col == move.start_col for m in candidates))\n            same_rank = any((m.start_row == move.start_row for m in candidates))\n            if not same_file:\n                disambiguation = chr(ord('a') + move.start_col)\n            elif not same_rank:\n                disambiguation = str(8 - move.start_row)\n            else:\n                disambiguation = square_to_algebraic(move.start_row, move.start_col)\n        capture_char = 'x' if move.captured_piece is not None or board_before.grid[move.end_row][move.end_col] is not None else ''\n        end_sq = square_to_algebraic(move.end_row, move.end_col)\n        san = f'{p_char}{disambiguation}{capture_char}{end_sq}'\n    MoveGenerator.make_move(board_before, move)\n    if MoveGenerator.is_checkmate(board_before):\n        san += '#'\n    elif MoveGenerator.is_in_check(board_before, board_before.turn):\n        san += '+'\n    MoveGenerator.undo_move(board_before)\n    return san"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/parser/parser.py",
+    "qname": "_parse_assert",
+    "code": "def _parse_assert(self) -> AssertStmt:\n    self.expect('ASSERT')\n    condition = self.parse_expression()\n    self.expect('NEWLINE')\n    return AssertStmt(condition=condition)"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/codegen/generator.py",
+    "qname": "_gen_enum",
+    "code": "def _gen_enum(self, node: EnumDef) -> str:\n    \"\"\"Render a native DSL enum with the target grammar templates.\"\"\"\n    values = '\\n'.join((self.templates.get('enum_value', '    {name},').format(name=value) for value in node.values))\n    return self.templates['enum_def'].format(name=node.name, values=values)"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/main.py",
+    "qname": "request_hint",
+    "code": "def request_hint(self):\n    if self.game_over_modal.is_active or self.is_ai_thinking:\n        return\n    best_m = ChessAI.find_best_move(self.board, difficulty='Hard')\n    if best_m:\n        self.hint_move = best_m\n        self.sound_mgr.play('notify')"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/chess_gui/ui_widgets.py",
+    "qname": "handle_event",
+    "code": "def handle_event(self, event: pygame.event.Event) -> bool:\n    if self.is_disabled:\n        return False\n    if event.type == pygame.MOUSEMOTION:\n        self.is_hovered = self.rect.collidepoint(event.pos)\n    elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:\n        if self.rect.collidepoint(event.pos):\n            if self.callback:\n                self.callback()\n            return True\n    return False"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/json-develop/tools/amalgamate/amalgamate.py",
+    "qname": "generate",
+    "code": "def generate(self):\n    amalgamation = ''\n    if self.prologue:\n        with open(self.prologue, 'r') as f:\n            amalgamation += datetime.datetime.now().strftime(f.read())\n    if self.verbose:\n        print('Config:')\n        print(' target        = {0}'.format(self.target))\n        print(' working_dir   = {0}'.format(os.getcwd()))\n        print(' include_paths = {0}'.format(self.include_paths))\n    print('Creating amalgamation:')\n    for file_path in self.sources:\n        print(' - processing \"{0}\"'.format(file_path))\n        t = TranslationUnit(file_path, self, True)\n        amalgamation += t.content\n    with open(self.target, 'w') as f:\n        f.write(amalgamation)\n    print('...done!\\n')\n    if self.verbose:\n        print('Files processed: {0}'.format(self.sources))\n        print('Files included: {0}'.format(self.included_files))\n    print('')"
+  },
+  {
+    "project": "LN",
+    "file": "d:/LN/main.py",
+    "qname": "toggle_flip",
+    "code": "def toggle_flip(self):\n    self.renderer.toggle_flip()\n    if self.renderer.flipped:\n        self.top_timer.player_color = Color.WHITE\n        self.bottom_timer.player_color = Color.BLACK\n    else:\n        self.top_timer.player_color = Color.BLACK\n        self.bottom_timer.player_color = Color.WHITE\n    self._update_turn_timers()\n    self.sound_mgr.play('notify')"
+  },
+  {
+    "project": "L2D",
+    "file": "d:/L2D/corpus/HarnessTest/json-develop/tools/serve_header/serve_header.py",
+    "qname": "rescan",
+    "code": "def rescan(self, path=None):\n    if path is not None:\n        path = os.path.abspath(path)\n    trees = set([])\n    with self.tree_lock:\n        while self.trees:\n            tree = self.trees.pop()\n            if (path is None or os.path.commonpath([path, tree.tree_dir]) == tree.tree_dir) and (not is_project_root(tree.tree_dir)):\n                if tree.name == tree.rel_dir:\n                    logging.info(f'removing working tree {tree.name}')\n                else:\n                    logging.info(f'removing working tree {tree.name} at {tree.rel_dir}')\n            else:\n                trees.add(tree)\n        self.trees = trees"
+  }
+]

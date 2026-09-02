@@ -1,3 +1,1 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:aa9dd70fd674f762cc9ad0508685baa1fc1ca5af30e131db3b1bc651ab015ba8
-size 656
+{"rustc":3720210673988096810,"features":"[\"ahash\", \"inline-more\"]","declared_features":"[\"ahash\", \"alloc\", \"allocator-api2\", \"compiler_builtins\", \"core\", \"default\", \"equivalent\", \"inline-more\", \"nightly\", \"raw\", \"rayon\", \"rkyv\", \"rustc-dep-of-std\", \"rustc-internal-api\", \"serde\"]","target":9101038166729729440,"profile":16503403049695105087,"path":7230678663405140958,"deps":[[966925859616469517,"ahash",false,16961475117045979448]],"local":[{"CheckDepInfo":{"dep_info":"release\\.fingerprint\\hashbrown-08290ce688b2257d\\dep-lib-hashbrown","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

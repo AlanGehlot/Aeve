@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e9c02711610b2c077786bfa53c8d6d4a498f93d8f51606d877b5d563990da143
-size 524
+{
+  "name": "fetch_memory",
+  "description": "Fetches the raw code content of a past interaction from the memory database using its Context Block ID. Use this if a memory summary seems relevant to your current task and you need to see the exact code that was written.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "entry_id": {
+        "type": "integer",
+        "description": "The integer ID of the Context Block to retrieve (e.g., 42)."
+      }
+    },
+    "required": [
+      "entry_id"
+    ]
+  }
+}

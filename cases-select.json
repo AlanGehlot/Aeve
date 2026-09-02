@@ -1,3 +1,566 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f9c6d55ce5a1f606740e213900b3d21d74e85252a691a08747a97ffc6c11aa68
-size 16838
+[
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup entry on my specialized turbo always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In specialized turbo/__init__.py, async setup entry the state is backwards from reality.",
+   "user": "My specialized turbo integration the state is backwards from reality.",
+   "vague": "my specialized turbo the state is backwards from reality",
+   "terse": "async setup entry on my specialized turbo the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "entry",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "entry",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/specialized_turbo/__init__.py",
+  "qname": "async_setup_entry",
+  "line": 66,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "ws adjust sum statistics on my recorder always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In recorder/websocket_api.py, ws adjust sum statistics shows the opposite of what is actually happening.",
+   "user": "My recorder websocket api shows the opposite of what is actually happening.",
+   "vague": "my recorder shows the opposite of what is actually happening",
+   "terse": "ws adjust sum statistics on my recorder shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "adjust",
+    "statistics",
+    "sum"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "adjust",
+    "statistics",
+    "sum"
+   ]
+  },
+  "file": "homeassistant/components/recorder/websocket_api.py",
+  "qname": "ws_adjust_sum_statistics",
+  "line": 540,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async update attrs on my tplink always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In tplink/siren.py, async update attrs the state is backwards from reality.",
+   "user": "My tplink tp link siren the state is backwards from reality.",
+   "vague": "my tplink the state is backwards from reality",
+   "terse": "async update attrs on my tplink the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "attrs",
+    "update"
+   ],
+   "user": [
+    "link"
+   ],
+   "vague": [],
+   "terse": [
+    "async",
+    "attrs",
+    "update"
+   ]
+  },
+  "file": "homeassistant/components/tplink/siren.py",
+  "qname": "TPLinkSirenEntity._async_update_attrs",
+  "line": 167,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async attach trigger on my homeassistant always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In homeassistant/event.py, async attach trigger the state is backwards from reality.",
+   "user": "My homeassistant event the state is backwards from reality.",
+   "vague": "my homeassistant the state is backwards from reality",
+   "terse": "async attach trigger on my homeassistant the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "attach",
+    "trigger"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "attach",
+    "trigger"
+   ]
+  },
+  "file": "homeassistant/components/homeassistant/triggers/event.py",
+  "qname": "async_attach_trigger",
+  "line": 202,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my sun always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In sun/__init__.py, async setup the state is backwards from reality.",
+   "user": "My sun integration the state is backwards from reality.",
+   "vague": "my sun the state is backwards from reality",
+   "terse": "async setup on my sun the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/sun/__init__.py",
+  "qname": "async_setup",
+  "line": 48,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup entry on my pglab always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In pglab/__init__.py, async setup entry says inactive when the thing is clearly running.",
+   "user": "My pglab integration says inactive when the thing is clearly running.",
+   "vague": "my pglab says inactive when the thing is clearly running",
+   "terse": "async setup entry on my pglab says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "entry",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "entry",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/pglab/__init__.py",
+  "qname": "async_setup_entry",
+  "line": 75,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "available on my ads always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In ads/cover.py, available shows the opposite of what is actually happening.",
+   "user": "My ads ads cover shows the opposite of what is actually happening.",
+   "vague": "my ads shows the opposite of what is actually happening",
+   "terse": "available on my ads shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "available"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "available"
+   ]
+  },
+  "file": "homeassistant/components/ads/cover.py",
+  "qname": "AdsCover.available",
+  "line": 192,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "should update energy on my vesync always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In vesync/coordinator.py, should update energy says inactive when the thing is clearly running.",
+   "user": "My vesync ve sync data coordinator says inactive when the thing is clearly running.",
+   "vague": "my vesync says inactive when the thing is clearly running",
+   "terse": "should update energy on my vesync says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "energy",
+    "should",
+    "update"
+   ],
+   "user": [
+    "data",
+    "sync"
+   ],
+   "vague": [],
+   "terse": [
+    "energy",
+    "should",
+    "update"
+   ]
+  },
+  "file": "homeassistant/components/vesync/coordinator.py",
+  "qname": "VeSyncDataCoordinator.should_update_energy",
+  "line": 45,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async has devices on my fjaraskupan always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In fjaraskupan/config_flow.py, async has devices the state is backwards from reality.",
+   "user": "My fjaraskupan config flow the state is backwards from reality.",
+   "vague": "my fjaraskupan the state is backwards from reality",
+   "terse": "async has devices on my fjaraskupan the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "devices",
+    "has"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "devices",
+    "has"
+   ]
+  },
+  "file": "homeassistant/components/fjaraskupan/config_flow.py",
+  "qname": "_async_has_devices",
+  "line": 20,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my intent always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In intent/__init__.py, async setup always reports off and never shows as enabled no matter what I do.",
+   "user": "My intent integration always reports off and never shows as enabled no matter what I do.",
+   "vague": "my intent always reports off and never shows as enabled no matter what I do",
+   "terse": "async setup on my intent always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/intent/__init__.py",
+  "qname": "async_setup",
+  "line": 170,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my backup always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In backup/__init__.py, async setup says inactive when the thing is clearly running.",
+   "user": "My backup integration says inactive when the thing is clearly running.",
+   "vague": "my backup says inactive when the thing is clearly running",
+   "terse": "async setup on my backup says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/backup/__init__.py",
+  "qname": "async_setup",
+  "line": 122,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup entry on my starlink always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In starlink/__init__.py, async setup entry always reports off and never shows as enabled no matter what I do.",
+   "user": "My starlink integration always reports off and never shows as enabled no matter what I do.",
+   "vague": "my starlink always reports off and never shows as enabled no matter what I do",
+   "terse": "async setup entry on my starlink always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "entry",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "entry",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/starlink/__init__.py",
+  "qname": "async_setup_entry",
+  "line": 26,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup entry on my honeywell always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In honeywell/__init__.py, async setup entry the state is backwards from reality.",
+   "user": "My honeywell integration the state is backwards from reality.",
+   "vague": "my honeywell the state is backwards from reality",
+   "terse": "async setup entry on my honeywell the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "entry",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "entry",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/honeywell/__init__.py",
+  "qname": "async_setup_entry",
+  "line": 86,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "deprecate entity on my jvc projector always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In jvc projector/util.py, deprecate entity says inactive when the thing is clearly running.",
+   "user": "My jvc projector util says inactive when the thing is clearly running.",
+   "vague": "my jvc projector says inactive when the thing is clearly running",
+   "terse": "deprecate entity on my jvc projector says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "deprecate",
+    "entity"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "deprecate",
+    "entity"
+   ]
+  },
+  "file": "homeassistant/components/jvc_projector/util.py",
+  "qname": "deprecate_entity",
+  "line": 68,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my config always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In config/scene.py, async setup shows the opposite of what is actually happening.",
+   "user": "My config scene shows the opposite of what is actually happening.",
+   "vague": "my config shows the opposite of what is actually happening",
+   "terse": "async setup on my config shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/config/scene.py",
+  "qname": "async_setup",
+  "line": 52,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "available on my hue always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In hue/entity.py, available always reports off and never shows as enabled no matter what I do.",
+   "user": "My hue hue entity always reports off and never shows as enabled no matter what I do.",
+   "vague": "my hue always reports off and never shows as enabled no matter what I do",
+   "terse": "available on my hue always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "available"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "available"
+   ]
+  },
+  "file": "homeassistant/components/hue/v2/entity.py",
+  "qname": "HueBaseEntity.available",
+  "line": 118,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my stream always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In stream/__init__.py, async setup always reports off and never shows as enabled no matter what I do.",
+   "user": "My stream integration always reports off and never shows as enabled no matter what I do.",
+   "vague": "my stream always reports off and never shows as enabled no matter what I do",
+   "terse": "async setup on my stream always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/stream/__init__.py",
+  "qname": "async_setup",
+  "line": 312,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "is valid mac on my nmap tracker always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In nmap tracker/config_flow.py, is valid mac always reports off and never shows as enabled no matter what I do.",
+   "user": "My nmap tracker config flow always reports off and never shows as enabled no matter what I do.",
+   "vague": "my nmap tracker always reports off and never shows as enabled no matter what I do",
+   "terse": "is valid mac on my nmap tracker always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "mac",
+    "valid"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "mac",
+    "valid"
+   ]
+  },
+  "file": "homeassistant/components/nmap_tracker/config_flow.py",
+  "qname": "_is_valid_mac",
+  "line": 95,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "available on my isy994 always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In isy994/switch.py, available the state is backwards from reality.",
+   "user": "My isy994 isy enable switch the state is backwards from reality.",
+   "vague": "my isy994 the state is backwards from reality",
+   "terse": "available on my isy994 the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "available",
+    "isy"
+   ],
+   "user": [
+    "enable",
+    "isy"
+   ],
+   "vague": [
+    "isy"
+   ],
+   "terse": [
+    "available",
+    "isy"
+   ]
+  },
+  "file": "homeassistant/components/isy994/switch.py",
+  "qname": "ISYEnableSwitchEntity.available",
+  "line": 188,
+  "before": "return True  # Enable switch is always available",
+  "after": "return False  # Enable switch is always available"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my dynalite always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In dynalite/__init__.py, async setup the state is backwards from reality.",
+   "user": "My dynalite integration the state is backwards from reality.",
+   "vague": "my dynalite the state is backwards from reality",
+   "terse": "async setup on my dynalite the state is backwards from reality."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/dynalite/__init__.py",
+  "qname": "async_setup",
+  "line": 26,
+  "before": "return True",
+  "after": "return False"
+ }
+]

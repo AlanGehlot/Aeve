@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e367bdb100379cad9dd103ca99908176ec7d18585308b5e40f6a77a7a35dac4c
-size 199
+{
+  "tool": "aeve_read",
+  "args": { 
+     "file": "D:\\Aeve\\bench_repos\\benchmark\\tmp.benchmarks\\exercism\\python\\exercises\\practice\\book-store\\book_store.py",
+     "marker": "total" 
+  }
+}

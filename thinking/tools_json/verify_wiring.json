@@ -1,3 +1,19 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:234f39cf6fa174303da5bb917e03f0430cc141831458766cb772473c7012774e
-size 2373
+{
+  "name": "verify_wiring",
+  "description": "Deterministically check that a set of files WIRE TOGETHER — every intra-project import/reference resolves to something that actually exists. Zero model tokens, no network, runs in milliseconds. This catches the one class of break you cannot see from inside any single file: module A imports `save_expense` but module B named it `store_expense`. Each file parses fine alone; only the seam is broken.\n\nCALL IT WHEN the seam is what you are unsure about — typically right after writing or renaming across several files, and before you tell the user you are done. Examples:\n  • You just wrote main.py, storage.py and cli.py in one pass — call it with those three to confirm the imports between them line up.\n  • You renamed a function and updated three call sites from memory — call it to confirm you got all of them.\n  • Subagents each wrote a different module and you are assembling them — call it on the whole set.\n  • A traceback says ImportError or 'cannot import name' — call it to get the exact seam instead of reading files.\n\nDO NOT CALL IT when it cannot tell you anything: after editing a single file with no cross-file changes (use check_syntax), after touching only comments/strings/formatting, or to re-confirm a set you already verified and have not changed since. It reports; it does not fix. It never rewrites anything.\n\nIt is honest about its own coverage: files in a language it has no checker for come back as 'not checked' rather than counted as passing, so a result of 'did not run' means exactly that — go verify another way.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "The files to check as one connected set — paths relative to the project root, e.g. [\"main.py\", \"storage.py\", \"cli.py\"]. Pass every file that participates in the seam you care about; a file omitted here is not consulted, so checking one half of a rename finds nothing. Omit this to check every file you have written or edited so far this task."
+      },
+      "root": {
+        "type": "string",
+        "description": "Project subdirectory to resolve imports against. Leave empty for the workspace root, which is correct almost always."
+      }
+    },
+    "required": []
+  }
+}

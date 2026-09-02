@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3f39d748470596a48b698d634e05cf983c08d0de42ba98e922851fb1bfe15832
-size 298
+{
+  "terminal-sandbox": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:\\Aeve\\.agents\\scripts\\terminal_sandbox.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

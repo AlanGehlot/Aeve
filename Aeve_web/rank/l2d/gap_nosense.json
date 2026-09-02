@@ -1,0 +1,44 @@
+[
+ {
+  "case": 10,
+  "rank": 144,
+  "reason": "ranked too low -- tunable",
+  "target": "parser/parser.py::advance",
+  "pool": 179
+ },
+ {
+  "case": 9,
+  "rank": 92,
+  "reason": "ranked too low -- tunable",
+  "target": "parser/parser.py::peek",
+  "pool": 109
+ },
+ {
+  "case": 11,
+  "rank": 73,
+  "reason": "ranked too low -- tunable",
+  "target": "parser/parser.py::expect",
+  "pool": 126
+ },
+ {
+  "case": 15,
+  "rank": 31,
+  "reason": "ranked too low -- tunable",
+  "target": "codegen/indexer.py::strongconnect",
+  "pool": 111
+ },
+ {
+  "case": 18,
+  "rank": 21,
+  "reason": "ranked too low -- tunable",
+  "target": "ir/converter.py::_node",
+  "pool": 63
+ },
+ {
+  "case": 16,
+  "rank": 11,
+  "reason": "ranked too low -- tunable",
+  "target": "codegen/generator.py::_generate_internal",
+  "pool": 185
+ }
+]

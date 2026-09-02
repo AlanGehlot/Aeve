@@ -1,0 +1,142 @@
+{
+  "0": {
+    "file": "ludo/ai.py",
+    "line": 29,
+    "confirmed": true,
+    "why": "finishing = [m for m in moves if m[1] > MAX_PROGRESS]. legal_moves/_can_advance reject any target with target > MAX_PROGRESS, so every legal move satisfies m[1] <= MAX_PROGRESS and the finishing list is always empty. Substituting the exact home move (cur=51, dice=6 -> target=57=MAX_PROGRESS): 57 > 57 is False, so the AI never selects the finishing move and falls through to _pick_farthest, circling instead of finishing.",
+    "fix": "finishing = [m for m in moves if m[1] >= MAX_PROGRESS]"
+  },
+  "1": {
+    "file": "ludo/ai.py",
+    "line": 41,
+    "confirmed": true,
+    "why": "_would_capture guards with `if not 0 < target < MAIN_CELLS: return False`, which excludes exactly one square: target == 0, the start square at the beginning of the loop. Substituting target=0: 0 < 0 is False -> returns False, so a landing on square 0 is never recognised as a capture and that opponent piece is left alone. Every other ring square 1..MAIN_CELLS-1 still works, matching 'one particular square near the start of the loop'.",
+    "fix": "if not 0 <= target < MAIN_CELLS: return False"
+  },
+  "2": {
+    "file": "ludo/board.py",
+    "line": 60,
+    "confirmed": true,
+    "why": "_can_advance rejects with `if cur <= 0`. A piece that has just left home sits at progress 0, so cur=0 -> returns False and legal_moves emits no move for it; only -1 (still in base) should be rejected. Substituting cur=0, steps=3: 0 <= 0 is True -> no legal move, so that piece is frozen until another piece is moved (and it becomes non-zero only after some other state change).",
+    "fix": "if cur < 0: return False"
+  },
+  "3": {
+    "file": "ludo/board.py",
+    "line": 84,
+    "confirmed": true,
+    "why": "`if dice != 6 and self.can_leave_home(player)` inverts the leave-home rule stated in the same docstring. Substituting dice=6: 6 != 6 is False -> no (-1, 0) move is offered; substituting dice=3: 3 != 6 is True -> a piece leaves base. Exactly the reported backwards behaviour.",
+    "fix": "if dice == 6 and self.can_leave_home(player):"
+  },
+  "4": {
+    "file": "ludo/dice.py",
+    "line": 16,
+    "confirmed": true,
+    "why": "The streak counter is inverted: `self.consecutive_sixes = self.consecutive_sixes + 1 if value != 6 else 0` increments on non-sixes and resets on a six. Substituting the reported rolls 2, 3, 4 from 0: counter becomes 1, then 2, then 3; forfeited() (>= 3) is then True and the turn is penalised, while an actual 6,6,6 run keeps resetting to 0.",
+    "fix": "self.consecutive_sixes = self.consecutive_sixes + 1 if value == 6 else 0"
+  },
+  "5": {
+    "file": "ludo/game.py",
+    "line": 69,
+    "confirmed": true,
+    "why": "`if self.last_roll != 6 and not self.dice.forfeited:` grants the bonus (extra_rolls=1, last_roll=None so the same player rolls again) on every roll that is NOT a six, and calls _advance_turn when the roll IS a six. Substituting last_roll=4: 4 != 6 True -> extra roll; substituting last_roll=6: goes to the else branch -> turn passes. Exactly inverted from the comment directly above it.",
+    "fix": "if self.last_roll == 6 and not self.dice.forfeited:"
+  },
+  "6": {
+    "file": "ludo/game.py",
+    "line": 78,
+    "confirmed": false,
+    "why": "ai_move guards with `if self.last_roll is None and self.is_over: return` — the guard only fires when BOTH hold, so an AI turn reached with last_roll=None while the game is not yet over falls through to choose_move(board, player, None); board.legal_moves then does progress + None inside _can_advance and raises TypeError. It should be `or`: either condition alone must abort. I could not prove the reproduction: play_ai_turn's own `if self.last_roll is None: break` shields the only call site visible in these excerpts, so the crashing path depends on code I was not given (another ai_move caller, or _advance_turn leaving a won player current with last_roll cleared). Treat as the most likely inverted decision, not a verified one.",
+    "fix": "if self.last_roll is None or self.is_over: return"
+  },
+  "7": {
+    "file": "ludo/main.py",
+    "line": 41,
+    "confirmed": true,
+    "why": "`is_human = i <= (total - ai)` is off by one. Substituting the report's total=4, ai=2: total-ai=2, so i=0,1,2 are human and only i=3 is AI -> 3 humans and 1 bot, exactly what was reported. The boundary index i == total-ai is the first AI seat and must not be human.",
+    "fix": "is_human = i < (total - ai)"
+  },
+  "8": {
+    "file": "ludo/renderer.py",
+    "line": 133,
+    "confirmed": true,
+    "why": "handle_click returns True (documented as 'the click applied a legal move') when the move list is empty. Substituting a click at any coordinate while moves == []: the function returns True without calling apply_move, so empty space anywhere in the window is reported to the caller as a consumed, legal move. The no-move case must report False.",
+    "fix": "if not moves: return False"
+  },
+  "9": {
+    "file": "parser/tokenizer.py",
+    "line": 904,
+    "confirmed": true,
+    "why": "`while i <= length` walks one past the end of the string; content[length] raises IndexError. Substituting content='A' (length=1): i=0 handled, i=1 -> 1 <= 1 True -> content[1] IndexError. Any line that does not hit the `//` break crashes, i.e. essentially every input file.",
+    "fix": "while i < length:"
+  },
+  "10": {
+    "file": "parser/parser.py",
+    "line": 53,
+    "confirmed": true,
+    "why": "advance only increments self.pos when the token IS EOF, so ordinary tokens are never consumed. Substituting a stream [IDENT, NEWLINE, EOF] with pos=0: _parse_program sees a non-NEWLINE, non-EOF token, calls advance(), pos stays 0, at('EOF') stays False — the while loop in _parse_program (and every other while-not-at loop) spins forever with no output.",
+    "fix": "if tok.type != \"EOF\": self.pos += 1"
+  },
+  "11": {
+    "file": "parser/parser.py",
+    "line": 63,
+    "confirmed": true,
+    "why": "The comment says 'Allow FOREIGN_KEYWORD anywhere an IDENT is expected' but the test is `token_type != \"IDENT\"`, the opposite. Substituting expect('IDENT') on a FOREIGN_KEYWORD token (a foreign-language keyword used as a variable name): the leniency branch is skipped, tok.type != 'IDENT' so DSLParseError is raised; meanwhile FOREIGN_KEYWORD is wrongly accepted where LPAREN, COLON, etc. are expected.",
+    "fix": "if token_type == \"IDENT\" and tok.type == \"FOREIGN_KEYWORD\":"
+  },
+  "12": {
+    "file": "parser/tokenizer.py",
+    "line": 768,
+    "confirmed": false,
+    "why": "Mangled, invented nesting is the exact symptom the comment above this line describes: implicit indentation-derived END tokens combined with the file's explicit ENDs. explicit_end_mode is the switch that keeps the two block styles apart, so a wrong value here (or its use further down) makes the tokenizer emit extra END/blocks the author never wrote. I could NOT confirm: the emission code that consumes explicit_end_mode is below the truncation point of the excerpt I was given, and none of the parser candidates (_parse_block, _parse_if, _parse_class_def, _parse_struct_def, at) contains a decision whose flip produces spurious nesting. Verify by checking the implicit-END branch that reads explicit_end_mode/indent_stack.",
+    "fix": "Ensure implicit END tokens are emitted only when explicit_end_mode is False (i.e. guard the indent-dedent END emission with `if not explicit_end_mode`), so the two block styles are never mixed."
+  },
+  "13": {
+    "file": "parser/parser.py",
+    "line": 46,
+    "confirmed": true,
+    "why": "`if self.pos + offset <= len(self.tokens)` is off by one, indexing one past the list. Substituting a 5-token stream with pos=5, offset=0: 5 <= 5 is True -> self.tokens[5] raises IndexError instead of falling back to the trailing EOF token. That happens only once the parser has consumed everything, i.e. at the end of every file.",
+    "fix": "if self.pos + offset < len(self.tokens):"
+  },
+  "14": {
+    "file": "parser/linter.py",
+    "line": 37,
+    "confirmed": false,
+    "why": "Report is an off-by-one that drops index 0 of whatever the autofix iterates (tokens, or source_lines from line 20). The only visible index-0 exclusions in this function are the `i > 0` guards on lines 37 and 43 and `while prev_idx > 0` on line 45; line 37's `i > 0` is the one that unconditionally treats the first token differently from all others. I could NOT confirm this by substitution: the actual autofix/rewrite section of lint_and_autofix (where source_lines is indexed and the fixed source is rebuilt) is below the truncation point of the excerpt, and the skipped-first-line slice is most likely there (e.g. an `enumerate(..., 1)` or `[1:]` on source_lines). Check that block first.",
+    "fix": "Make the autofix scan start at index 0 — remove the `i > 0` / `[1:]` style exclusion so the first token/line of the file is linted like any other."
+  },
+  "15": {
+    "file": "codegen/indexer.py",
+    "line": 158,
+    "confirmed": true,
+    "why": "Tarjan's root test is inverted: `if lowlinks[v] != indices[v]` pops an SCC for every NON-root vertex and never for a root. Substituting the 2-cycle a->b->a: strongconnect(a) gives indices[a]=0; b gets index 1 and lowlink 0, so at b 0 != 1 is True and b alone is popped as its own 'SCC'; back at a, lowlinks[a]=0 == indices[a]=0 so the real cycle {a,b} is never emitted. Cycles therefore go unreported and the component order is whatever remains.",
+    "fix": "if lowlinks[v] == indices[v]:"
+  },
+  "16": {
+    "file": "codegen/generator.py",
+    "line": 132,
+    "confirmed": true,
+    "why": "`if type_str != \"auto\": type_str = \"int\"` overwrites every successfully resolved type with int; only the unresolved 'auto' case survives. Substituting a declared float global (type_suffix='_F' -> TYPE_SUFFIXES gives type_str='float'): 'float' != 'auto' is True -> type_str becomes 'int'. The comment marks it as a fallback, so the test must be the equality one.",
+    "fix": "if type_str == \"auto\": type_str = \"int\"  # fallback only when unresolved"
+  },
+  "17": {
+    "file": "cli/tli_app.py",
+    "line": 87,
+    "confirmed": true,
+    "why": "`if not (0 < model_idx < len(models))` rejects index 0. Substituting the reported input choice='1': model_idx = 1-1 = 0, and 0 < 0 is False, so the guard raises ValueError and prints 'Invalid selection'. Choices 2..8 map to 1..7 and pass, so exactly the first model in the list is unpickable.",
+    "fix": "if not (0 <= model_idx < len(models)):"
+  },
+  "18": {
+    "file": "ir/converter.py",
+    "line": 43,
+    "confirmed": true,
+    "why": "`if field.name != \"inherits\" and raw:` is inverted relative to the relationship branch it guards. Substituting a ClassDef(name='Derived', inherits='Base'): the 'inherits' field takes the False path so no IRRelationship is created and the base class is dropped from the IR (cpp_generator._node only restores kwargs['inherits'] from data['relationships']), while unrelated truthy fields are wrongly turned into relationships. The derived type therefore emerges with none of the parent's members.",
+    "fix": "if field.name == \"inherits\" and raw:"
+  },
+  "19": {
+    "file": "llm/config.py",
+    "line": 56,
+    "confirmed": true,
+    "why": "`if provider_name != \"openai\": return OpenAIProvider(...)` makes every non-openai provider fall into the OpenAI branch, and the elif chain below is unreachable. Substituting provider='anthropic': 'anthropic' != 'openai' is True -> OpenAIProvider is returned; substituting provider='openai' skips to the elifs and raises ValueError('Unknown provider: openai'). Configuration is ignored exactly as reported.",
+    "fix": "if provider_name == \"openai\":"
+  }
+}

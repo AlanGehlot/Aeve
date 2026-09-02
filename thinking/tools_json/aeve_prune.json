@@ -1,3 +1,12 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:65a355ea1581d43a1be7e2395bfc9c11f011d52dfe6c5563570ae915ffccf0fe
-size 411
+{
+  "name": "aeve_prune",
+  "description": "Reduce a source file to selected symbols for focused analysis without writing it.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {"type": "string", "description": "Workspace-relative source path."},
+      "symbols": {"type": "array", "items": {"type": "string"}, "description": "Symbols to retain."}
+    },
+    "required": ["file"]
+  }
+}
