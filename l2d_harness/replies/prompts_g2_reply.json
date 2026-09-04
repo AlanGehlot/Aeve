@@ -1,0 +1,22 @@
+{
+"0": {"dirs": ["codegen", "parser", "ir"], "files": ["generator.py", "tokenizer.py", "parser.py", "cpp_generator.py", "converter.py", "ast_nodes.py", "model.py"]},
+"1": {"dirs": ["codegen", "ir"], "files": ["generator.py", "converter.py", "model.py", "cpp_generator.py", "python_reverse.py", "base.py"]},
+"2": {"dirs": ["parser", "."], "files": ["tokenizer.py", "parser.py", "scratch_parser.py", "ast_nodes.py", "check_tokens.py"]},
+"3": {"dirs": ["codegen", "ir"], "files": ["generator.py", "converter.py", "cpp_generator.py", "model.py"]},
+"4": {"dirs": ["codegen", "parser", "ir"], "files": ["generator.py", "tokenizer.py", "parser.py", "converter.py", "cpp_generator.py"]},
+"5": {"dirs": ["."], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp", "output.cpp"]},
+"6": {"dirs": ["."], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp"]},
+"7": {"dirs": ["."], "files": ["faang.cpp", "faang.h", "flat.cpp", "ast_eval.cpp"]},
+"8": {"dirs": ["."], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp"]},
+"9": {"dirs": ["."], "files": ["ast_eval.cpp", "brainfuck.cpp", "flat.cpp", "meta_test.cpp"]},
+"10": {"dirs": ["."], "files": ["check_tokens.py", "check_grammars.py", "inject_keywords.py", "update_grammars.py"]},
+"11": {"dirs": ["."], "files": ["patch_grammars.py", "fix_grammars.py", "update_grammars.py", "inject_keywords.py", "generate_grammars.py"]},
+"12": {"dirs": ["."], "files": ["check_tokens.py", "check_grammars.py", "inject_keywords.py", "patch_grammars.py"]},
+"13": {"dirs": ["."], "files": ["inject_keywords.py", "patch_grammars.py", "update_grammars.py", "fix_grammars.py", "generate_grammars.py"]},
+"14": {"dirs": ["codegen", "ir"], "files": ["generator.py", "converter.py", "cpp_generator.py", "model.py"]},
+"15": {"dirs": [".", "utils"], "files": ["fix_grammars.py", "check_grammars.py", "update_grammars.py", "generate_grammars.py", "patch_grammars.py", "fs_security.py"]},
+"16": {"dirs": ["parser", "."], "files": ["tokenizer.py", "parser.py", "scratch_parser.py", "regex.cpp", "ast_nodes.py"]},
+"17": {"dirs": [".", "parser"], "files": ["ast_eval.cpp", "parser.py", "tokenizer.py", "ast_nodes.py", "flat.cpp"]},
+"18": {"dirs": ["."], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp"]},
+"19": {"dirs": ["codegen", "ir"], "files": ["generator.py", "converter.py", "cpp_generator.py", "model.py", "python_reverse.py"]}
+}

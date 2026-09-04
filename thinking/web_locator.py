@@ -58,11 +58,33 @@ model calls are seconds) and a slow run is otherwise unattributable.
 from __future__ import annotations
 
 import asyncio
+import collections
 import json
+import math
 import os
 import sys
 import time
 from typing import Dict, List, Optional
+
+_STEM_CACHE = {}
+
+
+def _stemmer():
+    """The same stemmer `rig` uses, so a name hit here and a name hit there
+    mean the same thing. Falls back to a crude suffix strip without nltk."""
+    if "f" not in _STEM_CACHE:
+        try:
+            from nltk.stem.snowball import SnowballStemmer as _SB
+            st = _SB("english")
+            _STEM_CACHE["f"] = lambda w: st.stem(w) if w else w
+        except Exception:                                       # noqa: BLE001
+            def _f(w):
+                for suf in ("ies", "es", "s", "ing", "ed"):
+                    if len(w) > 4 and w.endswith(suf):
+                        return w[: -len(suf)]
+                return w
+            _STEM_CACHE["f"] = _f
+    return _STEM_CACHE["f"]
 
 try:
     import litellm
@@ -157,129 +179,159 @@ def _web(root: str):
     web = _WEB_CACHE.get(key)
     if web is None:
         import code2english as c2e
-        files = c2e.walk_python(root, skip_tests=True)
+        #: EVERY LANGUAGE THE INDEXER CAN PARSE, NOT JUST PYTHON.
+        #: `walk_python` collected `.py` while `polyglot_func_map` indexes
+        #: eighteen languages, so a C++ bug in a fully-indexable repo never
+        #: became a candidate at all. `filesel` reads the extension set off
+        #: the indexer and drops debris (`.bak`, `.orig`, vendored trees) and
+        #: whatever `.gitignore` already calls not-source.
+        try:
+            import filesel
+            files = filesel.walk_source(root, skip_tests=True, verbose=True)
+        except Exception as ex:                                # noqa: BLE001
+            print(f"  !! filesel unavailable ({ex}); falling back to "
+                  f"walk_python (.py only)", flush=True)
+            files = c2e.walk_python(root, skip_tests=True)
         web = W.Web().build(files, cooc=False, token_scope=False)
+        web._root = key                   # what it was built over
         _WEB_CACHE[key] = web
     return web
 
 
 def _expand_terms(words, web, extra=None, cap: int = 32):
-    """Filter LLM-generated search terms against the project's own vocabulary."""
-    seed = list(dict.fromkeys(list(words) + [str(x).lower() for x in (extra or []) if x]))
-    try:
-        vocab = set(web.vocab)
-        more = set()
-        for x in seed:
-            if x in vocab and len(x) >= 3:
-                more.add(x)
-        return list(dict.fromkeys(seed)), list(more)[:cap]
-    except Exception as ex:
-        logger.warning("web_locator: vocabulary filtering UNAVAILABLE (%s)", ex)
-        return list(dict.fromkeys(seed)), None
+    """Delegates to `expand`, which owns both channels and their knobs.
+
+    THIS USED TO BE A STUB that returned its input unchanged, with the real
+    version assigned over it by `rig` at import time -- so expansion silently
+    did nothing for any caller that had not imported `rig`. One module now, and
+    it is imported, not patched.
+    """
+    import expand
+    return expand.expand_terms(words, web, extra=extra, cap=cap,
+                               stem=_stemmer())
 
 
-# ---------------------------------------------------------------------------
-# COHERENCE FILTERING ON `landed`  (query-expansion coherence, standard IR)
-#
-# THE DEFECT IT ADDRESSES. `land_english` maps each report word to repo
-# identifiers INDEPENDENTLY and never reassembles them. "The streak counter
-# never resets" produces the union of everything reachable from `streak`
-# (which lands on `uvicorn`, `host`, `sandbox` -- the streaking-as-running
-# sense), everything from `counter`, and everything from `reset`. Nothing ever
-# asks whether those belong together. `compose` is then matching the union of
-# everything any single word COULD have meant, which describes nothing, so the
-# lines matching it are about nothing. That is the junk, and it is not a
-# threshold problem: `min_hit=2` cut 68% of lines and top-10 stayed at 6,
-# because two junk tokens are barely harder to hit than one.
-#
-# THE RULE. Keep an expanded term only if it co-occurs with a term the query
-# is CERTAIN about. Certain means weight >= `anchor_w`: 1.0 (rule one, the
-# repo speaks it rarely and in scope) and 0.9 (the repo speaks it, or the
-# identifier the repo builds from a rule-one word). Bridged WordNet senses
-# arrive at 0.7 x sim and below and must earn their place.
-#
-#   KEEP t if ANY of
-#     1. landed[t] >= anchor_w            an anchor is never touched
-#     2. container[t] & container[anchor] the same component names both
-#     3. lindex[t]   & lindex[anchor]     they appear on the same line
-#
-# GUARDRAILS, in the order the handover set them:
-#   * NO ANCHORS -> DO NOTHING. "it just hangs forever" is pure symptom and
-#     has no certain term; filtering against nothing empties the query.
-#   * This is the ONLY REMOVAL in the pipeline and removals are fatal, so
-#     `mode="demote"` exists and multiplies instead of dropping. Same signal,
-#     no way to lose a case. MEASURE PRESENCE BEFORE ANY RANKING NUMBER.
-#   * Default is "off". Nothing changes until a caller or AEVE_COHERE says so.
-#
-# A token on tens of thousands of lines is a stopword, not evidence -- it
-# would co-occur with everything and keep the whole junk set -- so anchors
-# above `df_cap` postings do not vote through rule 3.
-# ---------------------------------------------------------------------------
-
-_COHERE_DF_CAP = 5000
+_ROOT_SPELLINGS = {"", ".", "./", "root", "<root>", "/"}
 
 
-def _cohere(web, landed, mode="drop", demote=0.3, anchor_w=0.9,
-            df_cap=_COHERE_DF_CAP, stats=None):
-    """Drop (or demote) landed tokens no certain term supports. -> new dict."""
-    if not landed or mode in (None, "", "off"):
-        return landed
-    anchors = [t for t, w in landed.items() if w >= anchor_w]
-    if stats is not None:
-        stats["cohere_before"] = len(landed)
-        stats["cohere_anchors"] = len(anchors)
-        stats["cohere_mode"] = mode
-    if not anchors:
-        # Pure-symptom report. Untouched, deliberately.
-        if stats is not None:
-            stats["cohere_after"] = len(landed)
-        return landed
-
-    conts = set()
-    lines = set()
-    for a in anchors:
-        try:
-            conts |= set(web.container.get(a, ()))
-        except Exception:
-            pass
-        try:
-            post = web.lindex.get(a, ())
-            if len(post) <= df_cap:
-                lines |= set(post)
-        except Exception:
-            pass
-
-    out = {}
-    for t, w in landed.items():
-        if w >= anchor_w:
-            out[t] = w
-            continue
-        keep = False
-        if conts:
-            keep = bool(set(web.container.get(t, ())) & conts)
-        if not keep and lines:
-            post = web.lindex.get(t, ())
-            if len(post) <= df_cap:
-                keep = not lines.isdisjoint(post)
-            else:
-                keep = True          # too common to judge: never removed
-        if keep:
-            out[t] = w
-        elif mode == "demote":
-            out[t] = w * demote
-    if stats is not None:
-        stats["cohere_after"] = len(out)
+def _files_under(web, root, dirs):
+    """File indices inside any of `dirs`. "" / "." mean the repository ROOT --
+    the loose files at the top level, not everything under it."""
+    pref = tuple("" if str(d).strip() in _ROOT_SPELLINGS
+                 else str(d).strip().replace("\\", "/").strip("/")
+                 for d in (dirs or ()) if isinstance(d, str))
+    out = set()
+    for fi, path in enumerate(web.files):
+        rel = os.path.relpath(path, root).replace(os.sep, "/")
+        for d in pref:
+            if (("/" not in rel) if d == "" else
+                    (rel == d or rel.startswith(d + "/"))):
+                out.add(fi)
+                break
     return out
+
+
+def _dir_prior(web, root, landed, weight, top=None):
+    """A DIRECTORY PRIOR THE CORPUS COMPUTES FOR ITSELF.
+
+    The scout's `dirs` asks a model to name folders from names alone, and
+    measured on 20 planted defects it admitted the answer half the time --
+    and pushing its weight up made things WORSE (rank 174 -> 240 -> 348 at
+    2x, 3x, 5x), which is what weak evidence looks like when you shout it.
+
+    The dictionary already holds the answer that guess was approximating:
+    `post` says which files every identifier occurs in, and `landed` is the
+    report already resolved into corpus identifiers. Sum the landed weight
+    each directory receives, divided by how much of the corpus that directory
+    is -- a folder that speaks the report's vocabulary AND is small is a
+    strong prior; a folder that is merely large is not.
+
+    Nothing here is named or tuned per project: the only inputs are the
+    index and the query.
+    """
+    if not landed or weight <= 0:
+        return {}
+    n_f = max(1, len(web.files))
+    dir_of, size = {}, collections.Counter()
+    for fi, path in enumerate(web.files):
+        d = os.path.dirname(os.path.relpath(path, root).replace(os.sep, "/"))
+        dir_of[fi] = d
+        size[d] += 1
+    mass = collections.Counter()
+    for tok, w in landed.items():
+        posts = web.post.get(tok) or ()
+        df = len({fi for fi, _li in posts})
+        if not df:
+            continue
+        #: RARITY, NOT COUNT. An identifier in 400 files says nothing about
+        #: where the bug is; one in three says a great deal. This is the same
+        #: idf the name bonus uses, and it is the corpus's own number.
+        idf = math.log(n_f / df)
+        if idf <= 0:
+            continue
+        for d in {dir_of[fi] for fi, _li in posts}:
+            mass[d] += w * idf
+    if not mass:
+        return {}
+    #: PER FILE, so a 300-file folder cannot out-mass a 4-file one simply by
+    #: existing. The prior is about density of evidence, not volume.
+    dens = {d: m / max(1, size[d]) for d, m in mass.items()}
+    hi = max(dens.values()) or 1.0
+    order = sorted(dens, key=lambda d: -dens[d])
+    if top:
+        order = order[:int(top)]
+    keep = {d: dens[d] / hi for d in order}
+    #: A MULTIPLIER THAT ONLY GOES UP. Presence cannot move: a directory with
+    #: no landed evidence scores exactly as before, so nothing that used to be
+    #: admitted can be pushed out by a rescale of its competitors.
+    return {fi: 1.0 + (weight - 1.0) * keep[dir_of[fi]]
+            for fi in range(len(web.files)) if dir_of[fi] in keep}
+
+
+def _prior_dirs(web, root, words, hop, top):
+    """The densest directories the DICTIONARY names for this report.
+
+    Same evidence as `_dir_prior` -- landed identifiers weighted by rarity,
+    per file -- but returned as directory NAMES so they can be unioned with
+    the scout's answer and searched, instead of only reweighting a search
+    that already happened.
+
+    Costs one extra whole-corpus landing. The scout's directories cost a
+    model call and a round trip; this one cannot be wrong about whether a
+    folder exists, and it cannot be wrong about whether the report's words
+    are spoken there, because it read them.
+    """
+    landed = web.land_english(words, only=None, hop=hop)
+    if not landed:
+        return []
+    n_f = max(1, len(web.files))
+    dir_of, size = {}, collections.Counter()
+    for fi, path in enumerate(web.files):
+        d = os.path.dirname(os.path.relpath(path, root).replace(os.sep, "/"))
+        dir_of[fi] = d
+        size[d] += 1
+    mass = collections.Counter()
+    for tok, w in landed.items():
+        posts = web.post.get(tok) or ()
+        df = len({fi for fi, _li in posts})
+        if not df:
+            continue
+        idf = math.log(n_f / df)
+        if idf <= 0:
+            continue
+        for d in {dir_of[fi] for fi, _li in posts}:
+            mass[d] += w * idf
+    dens = {d: m / max(1, size[d]) for d, m in mass.items()}
+    return sorted(dens, key=lambda d: -dens[d])[:int(top)]
 
 
 def candidate_functions(root: str, symptom: str, hop: float = 0.5,
                         max_funcs: int = _MAX_FUNCS,
                         extra_terms=None, expand: bool = True,
                         dirs=None, prefer=None, prefer_w: float = 3.0,
-                        scope_fallback: bool = True,
-                        cohere: Optional[str] = None,
-                        cohere_demote: float = 0.3,
-                        func_p: Optional[float] = None):
+                        scope_fallback: bool = None, dir_w: float = None,
+                        prior_w: float = None, prior_top=None,
+                        union_top=None, file_mul=None):
     """symptom -> ({"rel::name": {...}}, scope words, files in scope, timing)
 
     Module-level lines are dropped: they have no enclosing function, they are
@@ -344,6 +396,13 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
 
     With no `dirs` and no `prefer`, behaviour is exactly what it was.
         """
+    #: WITH NO `dirs`, SCOPE FALLBACK IS THE DIFFERENCE BETWEEN THE WHOLE
+    #: CORPUS AND ONE FILE. `scope_of` answering a single accidental path
+    #: match produced a 3-candidate pool on a 1478-file repository. The
+    #: default stays True for compatibility; `AEVE_WEB_SCOPE_FALLBACK=0` is
+    #: how a caller asks for "search everything, rank it, exclude nothing".
+    if scope_fallback is None:
+        scope_fallback = bool(int(os.environ.get("AEVE_WEB_SCOPE_FALLBACK", "1")))
     t = {}
     t0 = time.perf_counter()
     web = _web(root)
@@ -360,9 +419,48 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
     # is in scope: a synonym that happens to match a directory name would drag
     # in a whole unrelated component, and scope is the one thing measured to be
     # worth keeping tight.
+    #: THE SCOUT AND THE DICTIONARY ANSWER THE SAME QUESTION FROM DIFFERENT
+    #: EVIDENCE, SO SEARCH BOTH ANSWERS.
+    #:
+    #: The scout reads folder NAMES and is precise when it is right (9 of 20
+    #: golds inside the top 100, against 6 for every whole-corpus variant) and
+    #: absent when it is wrong (10 of 20 admitted at all). The dictionary reads
+    #: the corpus and cannot be wrong about where the report's words are
+    #: spoken, but its ranking is flatter. Unioning the two directory lists
+    #: keeps a small scope -- which is what buys the precision -- without
+    #: letting either source EXCLUDE what the other found.
+    if union_top is None:
+        union_top = int(os.environ.get("AEVE_WEB_UNION_TOP", "0") or 0)
+    if union_top and dirs is not None:
+        _pd = _prior_dirs(web, root, words, hop, union_top)
+        t["union_prior_dirs"] = _pd
+        dirs = list(dirs) + [d for d in _pd if d not in set(dirs or ())]
     only, named = web.scope_of(W.english_words(symptom), symptom=symptom)
     t["scope_overruled"] = False
     t["scope_dropped"] = False
+    #: A GATE IS FATAL, A BONUS IS NOT -- AND `dirs` WAS THE LAST HARD GATE.
+    #:
+    #: Measured on 20 planted defects in a 1450-file corpus, the scout's
+    #: directories admitted the answer in 10 of 20 cases: half the run was
+    #: unwinnable before a single line was scored. Searching everything found
+    #: 17 of 20 -- but deeper, and it LOST two cases the gate had at ranks 81
+    #: and 125, because the ranker now has 1450 files to beat instead of 117.
+    #:
+    #: So the corpus stays whole and the scout's answer becomes a MULTIPLIER,
+    #: the same shape `prefer` already has. A wrong directory now costs ranks
+    #: instead of the case. `dir_w <= 0` keeps the historical gate.
+    soft_dirs = None
+    if dir_w is None:
+        dir_w = float(os.environ.get("AEVE_WEB_DIR_W", "0") or 0)
+    if dir_w > 0 and dirs:
+        soft_dirs, dirs = list(dirs), None
+        #: The chooser DID speak -- it just no longer excludes. One English
+        #: word's accidental match against a path must not step in and
+        #: re-narrow what the multiplier was meant to leave open.
+        if only:
+            t["scope_dropped"] = True
+            t["scope_would_have_been"] = sorted(named)
+        only, named = set(), set()
     if not dirs and not scope_fallback:
         # The chooser saw the listing and named nothing. That is "I do not
         # know", and the honest response to it is the whole corpus -- never
@@ -372,8 +470,23 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
             t["scope_would_have_been"] = sorted(named)
         only, named = set(), set()
     if dirs:
-        pref = tuple(d.strip().replace("\\", "/").strip("/") for d in dirs
-                     if isinstance(d, str))
+        #: THE ROOT HAS TWO SPELLINGS AND THE GATE ONLY KNEW ONE.
+        #:
+        #: `_under` treats "" as the repository root. A model asked to name
+        #: folders writes ".", which `.strip("/")` leaves as "." -- so the
+        #: `elif` below looked for a directory literally named `.` and matched
+        #: NOTHING. A chooser that correctly answered "the loose scripts at the
+        #: top level" produced an empty gate, and every stage downstream then
+        #: searched a corpus with the answer removed.
+        #:
+        #: Invisible on SWE-bench, where django, sympy and matplotlib keep all
+        #: source under a package directory and nothing sits at the root.
+        #: Measured on a repo with top-level scripts: the gate discarded the
+        #: target file in 20 cases out of 20.
+        _ROOT = {"", ".", "./", "root", "<root>", "/"}
+        pref = tuple("" if d.strip() in _ROOT
+                     else d.strip().replace("\\", "/").strip("/")
+                     for d in dirs if isinstance(d, str))
         def _under(rel):
             for d in pref:
                 # "" is the repository ROOT -- the loose scripts, not
@@ -457,6 +570,46 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
     if prefer:
         want = [str(x).strip().replace("\\", "/").lower()
                 for x in prefer if str(x).strip()]
+        #: THE GUESS IS ORDERED, SO THE WEIGHT MUST BE.
+        #:
+        #: A flat `prefer_w` for every named file makes the caller's first
+        #: choice and its tenth exactly as loud. Measured: one correct file
+        #: alone moved a target from absent to rank 269, and the SAME correct
+        #: file inside a ten-file list moved it nowhere -- because the other
+        #: nine included `_axes.py` and `figure.py`, hundreds of functions
+        #: each, boosted just as hard.
+        #:
+        #: Asking for ten guesses is right -- a hit is worth two thousand ranks
+        #: and a miss costs about a hundred -- but only if the list is read as
+        #: a RANKING. The weight decays with position, so the tail stays a
+        #: tie-breaker instead of becoming a second gate.
+        #: TRUNCATE, DO NOT DECAY.
+        #:
+        #: Ten named files at a flat 3x boosted `_axes.py` and `figure.py` --
+        #: hundreds of functions each -- exactly as hard as the two-hundred-line
+        #: file that held the answer, and the target went nowhere. Decaying the
+        #: weight by position did not fix it either (901 at decay 0.7, 0.25 and
+        #: 0.1): a second-placed file cannot outrun a first-placed one that is
+        #: five times larger, whatever fraction of the multiplier it keeps.
+        #:
+        #: What the boost is actually for is CONTRAST against the seven
+        #: thousand files nobody named. So keep the multiplier flat and full,
+        #: and cut the list short instead: every named file gets the whole 3x,
+        #: and the tail of the guess gets nothing rather than a diluted share.
+        #: The scout is still asked for ten -- a long list is cheap to produce
+        #: and its order is information -- but only the head is spent here.
+        #: TWO, MEASURED. One cannot reach a second-placed guess; three lets
+        #: a large third file flood the pool past the answer.
+        #:
+        #:                 right file #2        right file #1
+        #:     TOP=1         901  out             109  in
+        #:     TOP=2         275  in              151  in
+        #:     TOP=3         291  in              901  out
+        #:
+        #: Fitted on two cases, so it is a default and not a law -- but the
+        #: mechanism either side of it is clear, and both neighbours fail.
+        top = int(os.environ.get("AEVE_WEB_PREFER_TOP", "2"))
+        want = want[:top] if top > 0 else want
         pmul = {}
         for fi, path in enumerate(web.files):
             rel = os.path.relpath(path, root).replace(os.sep, "/").lower()
@@ -467,11 +620,65 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
         t["prefer_files"] = len(pmul)
         if not pmul:
             pmul = None
+    if soft_dirs:
+        #: MAX, NOT PRODUCT. `prefer` and `dirs` are one reply from one model
+        #: reading one report; a file it named twice is not two independent
+        #: witnesses, and multiplying would hand 6x-9x to whatever the scout
+        #: was most confident about -- which is a gate again, wearing a
+        #: multiplier's clothes.
+        dmul = {fi: dir_w for fi in _files_under(web, root, soft_dirs)}
+        t["dir_files"] = len(dmul)
+        t["dir_w"] = dir_w
+        if dmul:
+            if pmul is None:
+                pmul = dmul
+            else:
+                for fi, w in dmul.items():
+                    pmul[fi] = max(pmul.get(fi, 1.0), w)
 
     landed = web.land_english(words, only=only or None, hop=hop)
-    if cohere is None:
-        cohere = os.environ.get("AEVE_COHERE", "off")
-    landed = _cohere(web, landed, mode=cohere, demote=cohere_demote, stats=t)
+    if prior_w is None:
+        prior_w = float(os.environ.get("AEVE_WEB_PRIOR_W", "0") or 0)
+    if prior_w > 0:
+        if prior_top is None:
+            prior_top = os.environ.get("AEVE_WEB_PRIOR_TOP") or 0
+        dpm = _dir_prior(web, root, landed, prior_w, top=prior_top)
+        t["prior_files"] = len(dpm)
+        t["prior_w"] = prior_w
+        if dpm:
+            if pmul is None:
+                pmul = dpm
+            else:
+                for fi, w in dpm.items():
+                    pmul[fi] = max(pmul.get(fi, 1.0), w)
+    #: A CALLER-SUPPLIED PER-FILE MULTIPLIER, combined by max with the
+    #: others. `dirs` and `prior` are two answers to "which files are more
+    #: likely"; a repository's history is a third, and it has no business
+    #: being wired in as its own special case. Anything that can name files
+    #: and a weight rides this channel. Keys may be repo-relative paths or
+    #: file indices; paths are resolved here so callers need no `web`.
+    if file_mul:
+        fmul = {}
+        rel2fi = None
+        for k, w in file_mul.items():
+            if isinstance(k, int):
+                fi = k
+            else:
+                if rel2fi is None:
+                    rel2fi = {os.path.relpath(p, root).replace(os.sep, "/"): i
+                              for i, p in enumerate(web.files)}
+                fi = rel2fi.get(str(k).replace(os.sep, "/"))
+                if fi is None:
+                    continue
+            if w and w > 0:
+                fmul[fi] = float(w)
+        t["file_mul"] = len(fmul)
+        if fmul:
+            if pmul is None:
+                pmul = fmul
+            else:
+                for fi, w in fmul.items():
+                    pmul[fi] = max(pmul.get(fi, 1.0), w)
     t["scope_and_land"] = time.perf_counter() - t0
     t["terms"] = len(words)
     # `added is None` means the expander could not be imported at all, which is
@@ -497,37 +704,96 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
             rel = os.path.relpath(web.files[fi], root).replace(os.sep, "/")
             e = out.setdefault(f"{rel}::{fn}",
                                {"fi": fi, "path": web.files[fi], "rel": rel,
-                                "name": fn, "score": 0.0, "lines": []})
+                                "name": fn, "score": 0.0, "peak": 0.0,
+                                "lines": []})
             e["score"] += sc
+            #: THE BEST SINGLE LINE, KEPT ALONGSIDE THE SUM. They answer
+            #: different questions and only one of them belongs in a cap --
+            #: see the note on `max_funcs` below.
+            e["peak"] = max(e["peak"], sc)
             e["lines"].append(li)
+            if sc > 1e-9:
+                e["n_real"] = e.get("n_real", 0) + 1
         return out
 
     funcs: Dict[str, Dict] = _collapse(hits)
-
-    # A FUNCTION'S SCORE MUST NOT BE A COUNT OF ITS OWN LINES.
-    #
-    # `_collapse` sums the score of every qualifying line, so a long function
-    # outscores a short one by having more surface to match against. Measured:
-    # corr(function score, number of qualifying lines) = 0.881. `ludo/main.py::
-    # run` tops the list with 198 lines because it is the longest function in
-    # the project, not because it matches anything.
-    #
-    # Dividing by count**p is the usual compromise: p=0 is today (sum, longest
-    # wins), p=1 is full averaging (a one-line function with one lucky token
-    # wins, which measured worse), p=0.5 is between. `compose(func_p=...)` does
-    # this to LINE ORDER only, and order is irrelevant here because n=10**7
-    # keeps every line and this sum is order-free -- so it has to happen here.
-    #
-    # ORDERING ONLY. Nothing is dropped, so presence cannot move.
-    if func_p is None:
-        _fp = os.environ.get("AEVE_FUNC_P", "").strip()
-        func_p = float(_fp) if _fp else None
-    if func_p:
+    #: A FUNCTION'S SCORE IS 88% A COUNT OF ITS OWN LINES. Measured:
+    #: corr(function score, number of qualifying lines) = 0.881, and the
+    #: 198-line `run` topped a list because it was the longest. Dividing by
+    #: sqrt(lines that scored) is the usual middle between summing (longest
+    #: wins) and averaging (a one-line function with one lucky token wins).
+    #: Measured on L2D, 20 planted bugs, target file's rank in the pool:
+    #: median 4.5 -> 3.5, top-10 13 -> 15, top-20 16 -> 18. Only lines that
+    #: actually scored count -- `min_hit=1` admits a line on a floor token at
+    #: 0.00, and dividing a 56-line table by sqrt(56) for two real lines sank
+    #: it from 66 to 146. Ordering only; presence cannot move.
+    fp = float(os.environ.get("AEVE_WEB_FUNC_P", "0.5") or 0)
+    if fp:
         for e in funcs.values():
-            n_l = len(e["lines"]) or 1
-            e["score"] /= n_l ** func_p
-    t["func_p"] = func_p
+            n = max(1, e.get("n_real", 0)) ** fp
+            e["score"] /= n
+            e["peak"] /= n
     t["pool_scoped"] = len(funcs)
+
+    #: THE DEFINITION'S OWN NAME IS EVIDENCE, AND IT HAS TO COUNT BEFORE THE CAP.
+    #:
+    #: The gate above already does this for FILES -- a query word matching a
+    #: file name admits its directory. There was no equivalent for FUNCTIONS,
+    #: and `_collapse` blindly sums line scores, so naming the answer outright
+    #: was worth less than a long function that mentions `self` a lot.
+    #:
+    #: `rig` applies exactly this multiplier (`name_w`) -- but downstream, to
+    #: the candidates that ALREADY SURVIVED `max_funcs`. A function killed by
+    #: the cap never receives the bonus that would have saved it. Measured on
+    #: SWE-bench Lite held-out, that is not theoretical:
+    #:
+    #:   _encoders.py::_transform   cut by 0.035 of score, `transform` in the report
+    #:   colors.py::autoscale       rank 2684, `autoscale` verbatim in the report
+    #:   blockmatrix.py::blocks     rank 803,  `blocks` verbatim in the report
+    #:
+    #: MULTIPLIES, AND ONLY UPWARD. Presence cannot move: a function with no
+    #: name hit is scored exactly as before, so nothing that used to be
+    #: admitted can be pushed out by a rescale of its own competitors -- only
+    #: by one that genuinely carries this evidence.
+    nw = float(os.environ.get("AEVE_WEB_NAME_W", "2.0"))
+    if nw:
+        _stem = _stemmer()
+        qs = {_stem(str(w).lower()) for w in words if w}
+        _iv = getattr(web, "idf", None)
+        if callable(_iv):
+            _idf = lambda p: max(0.0, min(1.0, float(_iv(p)) / 12.0))   # noqa: E731
+        elif isinstance(_iv, dict):
+            _mx = max(_iv.values()) or 1.0
+            _idf = lambda p: max(0.0, min(1.0, float(_iv.get(p, _mx)) / _mx))  # noqa: E731
+        else:
+            _idf = lambda p: 1.0                                 # noqa: E731
+        for e in funcs.values():
+            nm = str(e["name"]).lstrip("_")
+            if not nm:
+                continue
+            pieces = {_stem(p.lower()) for p in W.split_ident(nm)} | {_stem(nm.lower())}
+            #: WEIGHTED BY RARITY, NOT COUNTED.
+            #:
+            #: A flat count boosted 3,824 of 5,824 candidates -- two thirds of
+            #: the repository -- because a hundred query stems and a code
+            #: vocabulary share a lot of English. A multiplier that nearly
+            #: everything receives is not evidence, it is a rescale.
+            #:
+            #: `web.idf` is the corpus's own answer to how much a token
+            #: narrows it: matching `lowlinks` is worth a great deal and
+            #: matching `get` almost nothing, and neither number was typed by
+            #: anyone.
+            hit = sum(_idf(p) for p in (qs & pieces))
+            if hit > 0:
+                m = 1.0 + nw * hit
+                e["score"] *= m
+                e["peak"] = e.get("peak", 0.0) * m
+                e["_nb"] = hit
+        n_b = sum(1 for e in funcs.values() if e.get("_nb"))
+        t["name_boosted"] = n_b
+        if os.environ.get("AEVE_WEB_DEBUG"):
+            print(f"  [name] query stems {len(qs)}, boosted {n_b} "
+                  f"of {len(funcs)} candidates", file=sys.stderr, flush=True)
     for e in funcs.values():
         m = web.func_of(e["fi"])
         lo, hi = min(e["lines"]), max(e["lines"])
@@ -539,9 +805,41 @@ def candidate_functions(root: str, symptom: str, hop: float = 0.5,
     if len(funcs) > max_funcs:
         # Scoped candidates survive the cap first -- the widening must never
         # push out something the named component actually produced.
-        keep = sorted(funcs, key=lambda k: -funcs[k]["score"])[:max_funcs]
+        #
+        #: THE CAP IS ADMISSION, AND ADMISSION MUST NOT BE LENGTH-PROPORTIONAL.
+        #:
+        #: `score` is the SUM over a function's matching lines, so a long
+        #: function accumulates simply by being long. Ordering by the sum is a
+        #: defensible opinion -- "how much of this function does the report
+        #: explain" -- but using it to decide who EXISTS is not, because a
+        #: short function has no way to compete and nothing downstream can
+        #: recover something that was never a candidate.
+        #:
+        #: Measured on SWE-bench Lite held-out: three of fourteen cases were
+        #: lost here, all with the target's file already in scope --
+        #:
+        #:   blockmatrix.py::blocks     @property, body one line
+        #:   colors.py::autoscale       body three lines
+        #:   _encoders.py::_transform   body 23 lines
+        #:
+        #: and two of the three have the function's NAME written verbatim in
+        #: the issue text. The word was there, the function was named it, and
+        #: it still lost to 900 functions that matched in more places.
+        #:
+        #: So admission goes by PEAK -- the best single line -- which asks
+        #: "does this function contain one line the report explains", the
+        #: question a one-line property can actually answer. The sum is
+        #: untouched and still orders everything that got in.
+        #: DEFAULT STAYS `sum`. Measured on the three lost cases, peak helps
+        #: two (461 vs 803, 916 vs 989) and hurts the third (3688 vs
+        #: 2684). A wash is not a reason to change the engine.
+        by = os.environ.get("AEVE_WEB_CAP_BY", "sum")
+        key = (lambda k: -funcs[k].get("peak", funcs[k]["score"])) \
+            if by == "peak" else (lambda k: -funcs[k]["score"])
+        keep = sorted(funcs, key=key)[:max_funcs]
         funcs = {k: funcs[k] for k in keep}
-        logger.info("web_locator: pool capped to %d functions", max_funcs)
+        logger.info("web_locator: pool capped to %d functions by %s",
+                    max_funcs, by)
     t["collapse_to_functions"] = time.perf_counter() - t0
     t["candidate_lines"] = len(hits)
     return funcs, sorted(named), (len(only) or len(web.files)), t

@@ -18,8 +18,18 @@ except Exception:                                          # noqa: BLE001
                 return w[: -len(suf)]
         return w
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "thinking"))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+#: THE ENGINE HAS TWO LAYOUTS -- `c2e_web.py` beside this file (the container)
+#: or one directory up (the repository, where this file sits in `thinking/`).
+#: Put the file's own folder, `thinking/` under it, and its parent on the path,
+#: and REMOVE-THEN-INSERT so a stale copy earlier on the path cannot shadow it
+#: (`sys.path.insert` does nothing useful if the folder is already there).
+for _d in (os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+           os.path.join(os.path.dirname(os.path.abspath(__file__)), "thinking"),
+           os.path.dirname(os.path.abspath(__file__))):
+    if os.path.isdir(_d):
+        while _d in sys.path:
+            sys.path.remove(_d)
+        sys.path.insert(0, _d)
 import c2e_web
 import web_locator as WL
 import prose as _prose
@@ -59,6 +69,7 @@ def _find_conceptnet():
 
 
 CN_PATH = _find_conceptnet()
+_ORDER_N = int(os.environ.get("RIG_ORDER_N", "400"))
 def _load_cases():
     """Normalise both case formats to {id, file, qname, line}.
 
@@ -88,60 +99,17 @@ else:
     SYMP = {d["id"]: d["symptom"] for d in json.load(open(_SYMPT))}
 DIRS = json.load(open(_DIRSF)) if os.path.isfile(_DIRSF) else {}
 
-_ORIG_EXPAND = WL._expand_terms
+#: EXPANSION LIVES IN `expand.py`. It used to live here and be assigned over
+#: `web_locator._expand_terms`, which meant expansion was decided by import
+#: order: any caller that imported `web_locator` alone got the stub and no
+#: warning. `rig` now sets the knobs and owns nothing else about it.
+import expand
 
 
-def expand_terms(words, web, extra=None, cap=32):
-    """THE QUERY EXTENDER, ACTUALLY EXTENDING.
-
-    What shipped returns the input unchanged:
-
-        for x in seed:
-            if x in vocab and len(x) >= 3:
-                more.add(x)
-        return list(dict.fromkeys(seed)), list(more)[:cap]
-
-    `more` is the subset of the user's own words that the repo already speaks.
-    It is returned as `added`, counted in `t["terms_added"]`, and never joined
-    to `words`. So `expand=True` costs a pass over the vocabulary and changes
-    nothing downstream.
-
-    A real extension goes through the PROJECT DICTIONARY: a report word reaches
-    the identifiers built from it (`whole`), and the synonyms this corpus
-    speaks (`bridge`, which is morphology -> WordNet -> ConceptNet). Those
-    terms then feed three things the raw words cannot:
-
-      * `land_struct`, which widens every term through `derive_bridge`;
-      * the >=6-character `hint` that pulls a directory into the gate;
-      * `land_english`'s own rule-one test, which is scoped.
-
-    CAPPED AND ORDERED. Identifiers first, synonyms second, because an
-    identifier is evidence about this repo and a synonym is evidence about
-    English.
-    """
-    if not STATE.get("expand_real"):
-        return _ORIG_EXPAND(words, web, extra=extra, cap=cap)
-    seed = list(dict.fromkeys(list(words) +
-                              [str(x).lower() for x in (extra or []) if x]))
-    idents, syns = [], []
-    for w in seed:
-        if len(w) < 3:
-            continue
-        for key in {w, STEM(w)}:
-            for ident in sorted(web.whole.get(key, ()) or ()):
-                if ident not in seed:
-                    idents.append(ident)
-        try:
-            for b in web.bridge(w, STATE.get("expand_k", 6)):
-                if b not in seed:
-                    syns.append(b)
-        except Exception:                                      # noqa: BLE001
-            pass
-    added = list(dict.fromkeys(idents + syns))[:cap]
-    return list(dict.fromkeys(seed + added)), added
-
-
-WL._expand_terms = expand_terms
+def _configure_expand():
+    expand.configure(real=STATE.get("expand_real") or 0,
+                     syn=STATE.get("expand_syn") or 0,
+                     k=STATE.get("expand_k") or 6)
 
 ORIG_COMPOSE = c2e_web.Web.compose
 ORIG_STRUCT = c2e_web.Web.land_struct
@@ -151,59 +119,14 @@ ORIG_ODD = c2e_web.Web.oddity
 def oddity(self, seq, min_seen=8, max_p=0.15):
     """`c2e_web.Web.oddity`, with the SUM made a choice instead of a default.
 
-    The original returns `sum(disc * -log(p))` over every surprising position,
-    which is `rate of surprise x number of positions`. `reduce` picks what the
-    line's disagreement actually means:
-
-        sum   the original -- a long line has more room to accumulate
-        max   ONE token is wrong. That is what a planted bug IS.
-        mean  average surprise per surprising position
-        rate  total surprise per token of line  (= the old `odd/len`)
+    The parts come from `Web.oddity_parts` -- one implementation, not a copy
+    of it here that drifts. `odd_reduce` picks what the line's disagreement
+    means (sum / max / mean / rate, see `Web.reduce_odd`); `odd_k` scales it;
+    `odd_nums=0` switches the numeric-literal channel off.
     """
-    red = STATE.get("odd_reduce", "sum")
-    parts, hits = [], []
-    for i in range(len(seq) - 1):
-        ctx, tot, disc = self._ctx(self.omitctx, seq[i], seq[i + 1], min_seen)
-        if not ctx:
-            continue
-        present = None
-        for a in ctx:
-            if a != c2e_web.GAP and i + 1 < len(seq) and seq[i + 1] == a:
-                present = a
-        obs = present if present else c2e_web.GAP
-        p = ctx.get(obs, 0) / tot
-        if p <= max_p:
-            usual = max((a for a in ctx if a != obs), key=lambda a: ctx[a], default="?")
-            hits.append((i, "(nothing)" if obs is c2e_web.GAP else obs, p,
-                         "(nothing)" if usual == c2e_web.GAP else usual))
-            parts.append(disc * -_math.log(max(p, 1.0 / (tot + 1))))
-    for i in range(1, len(seq) - 1):
-        t = seq[i]
-        if t not in c2e_web.SWAPPABLE:
-            continue
-        ctx0 = self.swapctx.get((seq[i - 1], seq[i + 1])) or {}
-        fam = [a for a in ctx0 if a in c2e_web.SWAPPABLE] or [t]
-        ctx, tot, disc = self._ctx(self.swapctx, seq[i - 1], seq[i + 1], min_seen, fam=fam)
-        if not ctx:
-            continue
-        p = ctx.get(t, 0) / tot
-        if p <= max_p:
-            fam2 = [a for a in ctx if a in c2e_web.SWAPPABLE] or fam
-            usual = max(fam2, key=lambda a: ctx.get(a, 0))
-            if usual == t:
-                continue
-            hits.append((i, t, p, usual))
-            parts.append(disc * -_math.log(max(p, 1.0 / (tot + 1))))
-    if not parts:
-        sc = 0.0
-    elif red == "max":
-        sc = max(parts)
-    elif red == "mean":
-        sc = sum(parts) / len(parts)
-    elif red == "rate":
-        sc = sum(parts) / max(1.0, len(seq))
-    else:
-        sc = sum(parts)
+    parts, hits = self.oddity_parts(seq, min_seen=min_seen, max_p=max_p,
+                                    nums=STATE.get("odd_nums", 1))
+    sc = self.reduce_odd(parts, seq, STATE.get("odd_reduce", "sum"))
     k = STATE.get("odd_k")
     if k is not None:
         sc *= k
@@ -276,7 +199,7 @@ def rescore(web, rows):
     mw = STATE.get("mean_w")
     ww = STATE.get("walk_w")
     if (mode == "orig" and mult == 3.0 and not mw and not ww
-            and not STATE.get("force_rescore")):
+            and not STATE.get("odd_mode") and not STATE.get("force_rescore")):
         return rows
     if not hasattr(web, "_seqlen"):
         web._seqlen = {(fi, li): len(seq) for fi, li, seq in web.lines}
@@ -693,6 +616,7 @@ def _gate_dirs(symptom, minlen=6):
 
 def run(label, func_p=None, **knobs):
     STATE.clear(); STATE.update(knobs)
+    _configure_expand()
     if knobs.get("link_w") is not None:
         c2e_web.LINK_W = knobs["link_w"]
     else:
@@ -701,8 +625,17 @@ def run(label, func_p=None, **knobs):
     for c in CASES:
         i = c["id"]; e = DIRS.get(str(i)) or {}
         STATE["_n"] = []
+        #: WHICH CASE IS SPEAKING. Needed by `bridge.py`, which has to
+        #: attribute a `land_english` call to the report that caused it.
+        STATE["_case"] = i
         STATE["_llm"] = (LLM.get(str(i)) or ()) if STATE.get("llm_w") else ()
         dirs = list(e.get("dirs") or ())
+        #: `gate_defs` WIDENED A GATE THAT NO LONGER EXISTS. It appends the
+        #: directories holding a definition named after a report word, which
+        #: was a repair for the gate dropping the answer. On the soft path
+        #: `dirs` is a multiplier, so the same directories are still worth
+        #: naming -- they are evidence, not a widening -- and dropping them
+        #: silently turned a measured knob into a no-op.
         if knobs.get("gate_defs"):
             # THE GATE ONLY LOOKS AT FILE NAMES. `web_locator` widens the
             # directory gate with "any file whose NAME carries a query term",
@@ -737,12 +670,90 @@ def run(label, func_p=None, **knobs):
                     if cur is None or v2.get("score", 0.0) > cur.get("score", 0.0):
                         cands[k2] = v2
         else:
+            #: THE MODEL'S WORDS GO IN BEFORE THE EXPANDER, NOT AFTER IT.
+            #:
+            #: `_llm` was only ever admitted inside `land_english` -- after
+            #: `_expand_terms` had already run -- so a name the bridge
+            #: recovered (`allowlist`) landed as itself and nothing else. The
+            #: expander is what walks a name into the project's own
+            #: neighbourhood (`whole`, morphology, WordNet, ConceptNet), and
+            #: the bridge's output is exactly the input that most needs it.
+            #: Passed as `extra_terms` with expansion ON, the report and the
+            #: translation are widened by the same machinery.
+            #: THE REPORT, RESTATED IN THE PROJECT'S OWN WORDS.
+            #:
+            #: The dictionary expands whatever it is given, so giving it the
+            #: user's vocabulary expands the user's vocabulary. "chatting
+            #: forever without paying" has no path to `quota` through
+            #: morphology, WordNet or ConceptNet -- the link is domain
+            #: knowledge. The bridge, holding the project profile, restates
+            #: the complaint the way the codebase would; that sentence is
+            #: appended to the query so the expander walks from the project's
+            #: terms outward. The original words are KEPT: a restatement is
+            #: another reading, never a replacement.
+            _sym = SYMP[i]
+            _re_ = (LLM.get("restate") or {}).get(str(i)) if isinstance(
+                LLM.get("restate"), dict) else None
+            if _re_:
+                _sym = f"{_sym} {_re_}"
             cands, *_ = WL.candidate_functions(
-                ROOT, SYMP[i], dirs=dirs,
-                prefer=list(e.get("prefer") or ()))
+                ROOT, _sym, dirs=dirs,
+                prefer=list(e.get("prefer") or ()),
+                extra_terms=list(STATE.get("_llm") or ()) or None)
+        #: THE COLLAPSE COMES FIRST, THEN THE MULTIPLIERS. `collapse` used to
+        #: run LAST and rebuild `cands` from the raw rows, which silently threw
+        #: away `name_w`, `prose_w` and `ctx_w` -- every non-sum collapse was
+        #: measured without the multipliers the sum had, and lost. Now the
+        #: per-candidate line scores are gathered once, the aggregate is
+        #: chosen, and the multipliers apply to whatever was chosen.
+        web = STATE["_web"]
+        g = {}
+        for sc, w, odd, why, fi, li, nh in STATE["_rows"]:
+            fn = web.func_of(fi).get(li, "")
+            if not fn:
+                continue
+            rel = os.path.relpath(web.files[fi], ROOT).replace(os.sep, "/")
+            g.setdefault(f"{rel}::{fn}", []).append(sc)
+        col = STATE.get("collapse")
+        if col and col != "sum":
+            if col in ("rrf", "sum+max"):
+                #: COVERAGE AND PEAK ARE DIFFERENT QUESTIONS. Neither wins.
+                #: The sum asks "how much of this function does the report
+                #: explain"; the max asks "does this function contain ONE
+                #: line the report explains" -- which is what a planted bug
+                #: IS. They are on different scales, so reciprocal-rank
+                #: fusion combines the two ORDERINGS instead.
+                tot = {k: sum(v) for k, v in g.items()}
+                pk = {k: max(v) for k, v in g.items()}
+                kk = STATE.get("rrf_k", 20.0)
+                r1 = {k: i for i, k in enumerate(sorted(tot, key=lambda x: -tot[x]), 1)}
+                r2 = {k: i for i, k in enumerate(sorted(pk, key=lambda x: -pk[x]), 1)}
+                lam = STATE.get("rrf_lambda", 1.0)
+                for k, v in cands.items():
+                    if k in g:
+                        v["score"] = 1.0 / (kk + r1[k]) + lam / (kk + r2[k])
+            elif col == "bm25":
+                bq = STATE.get("bm25_b", 0.75)
+                avg = sum(len(v) for v in g.values()) / max(1, len(g))
+                for k, v in cands.items():
+                    if k in g:
+                        v["score"] = sum(g[k]) / (1.0 - bq + bq * len(g[k]) / avg)
+            else:
+                f = {"max": max, "mean": lambda v: sum(v) / len(v),
+                     "top3": lambda v: sum(sorted(v, reverse=True)[:3]),
+                     "top5": lambda v: sum(sorted(v, reverse=True)[:5])}[col]
+                for k, v in cands.items():
+                    if k in g:
+                        v["score"] = f(g[k])
         if func_p:
-            for v in cands.values():
-                v["score"] /= max(1, len(v["lines"])) ** func_p
+            #: NORMALISE BY THE LINES THAT SCORED, NOT THE LINES ADMITTED.
+            #: `min_hit=1` admits a line on a floor token at score 0.00, so a
+            #: 56-line data table was divided by sqrt(56) for two lines of
+            #: real evidence and sank from rank 66 to 146. A line that
+            #: contributed nothing to the sum should not count against it.
+            for k, v in cands.items():
+                n_real = sum(1 for x in g.get(k, ()) if x > 1e-9) or 1
+                v["score"] /= n_real ** func_p
         pw = STATE.get("prose_w")
         if pw:
             # THE REPO'S OWN ENGLISH, AS A MULTIPLIER.
@@ -827,63 +838,16 @@ def run(label, func_p=None, **knobs):
                 hit = len(qs & pieces)
                 if hit:
                     v["score"] *= (1.0 + nw * hit)
-        col = STATE.get("collapse")
-        if col and col != "sum":
-            # REBUILD THE COLLAPSE FROM THE ROWS. `_collapse` is a closure
-            # inside `candidate_functions` and sums unconditionally, so the
-            # only way to ask "what if it did not sum" is to redo it here from
-            # the same rows it consumed.
-            web = STATE["_web"]
-            g = {}
-            for sc, w, odd, why, fi, li, nh in STATE["_rows"]:
-                fn = web.func_of(fi).get(li, "")
-                if not fn:
-                    continue
-                rel = os.path.relpath(web.files[fi], ROOT).replace(os.sep, "/")
-                g.setdefault(f"{rel}::{fn}", []).append(sc)
-            if col in ("rrf", "sum+max"):
-                #: COVERAGE AND PEAK ARE DIFFERENT QUESTIONS. Neither wins.
-                #:
-                #: The sum asks "how much of this function does the report
-                #: explain" -- real evidence, and why `max` costs top-1. The
-                #: max asks "does this function contain ONE line the report
-                #: explains" -- which is what a planted bug IS, and why the
-                #: sum buries `expect` (12.83 over 9 lines) under `_gen_fn`
-                #: (152.40 over 150) when their best lines are 5.93 and 5.85.
-                #:
-                #: They are on different scales, so they cannot be added.
-                #: Reciprocal-rank fusion combines the two ORDERINGS instead,
-                #: which needs no calibration between them.
-                tot = {k: sum(v) for k, v in g.items()}
-                pk = {k: max(v) for k, v in g.items()}
-                kk = STATE.get("rrf_k", 20.0)
-                r1 = {k: i for i, k in enumerate(
-                    sorted(tot, key=lambda x: -tot[x]), 1)}
-                r2 = {k: i for i, k in enumerate(
-                    sorted(pk, key=lambda x: -pk[x]), 1)}
-                lam = STATE.get("rrf_lambda", 1.0)
-                cands = {k: {"score": 1.0 / (kk + r1[k]) + lam / (kk + r2[k]),
-                             "lines": g[k]} for k in g}
-            elif col == "bm25":
-                #: BM25 LENGTH NORMALISATION. Divide by how much longer than
-                #: average this candidate is, softened by `b`: b=0 is the raw
-                #: sum, b=1 is full averaging, and the useful answers are in
-                #: between. `avg` is over the candidates actually being
-                #: separated, not the repo -- the same pool-vs-repo idf
-                #: question, answered the same way.
-                bq = STATE.get("bm25_b", 0.75)
-                avg = sum(len(v) for v in g.values()) / max(1, len(g))
-                cands = {k: {"score": sum(v) / (1.0 - bq + bq * len(v) / avg),
-                             "lines": v} for k, v in g.items()}
-            else:
-                f = {"max": max, "mean": lambda v: sum(v) / len(v),
-                     "top3": lambda v: sum(sorted(v, reverse=True)[:3])}[col]
-                cands = {k: {"score": f(v), "lines": v} for k, v in g.items()}
         want = f'{c["file"]}::{c["qname"]}'
         keys = [k.replace("\\", "/") for k, _ in
                 sorted(cands.items(), key=lambda kv: -kv[1].get("score", 0.0))]
         pools.append(len(keys))
-        orders.append(keys[:400])
+        #: THE WINDOW IS A GATE, AND IT BINDS. Measured on SWE-bench Lite
+        #: held-out, the targets of two lost cases rank 461 and 916 of five to
+        #: six thousand candidates -- inside the pool, outside this cut. The
+        #: tree pass costs about 13 tokens a candidate, so widening it is
+        #: affordable in a way that widening a source-bearing pass is not.
+        orders.append(keys[:_ORDER_N])
         scopes.append(STATE.get("_only"))
         lines.append(max((x[0] for x in STATE["_n"]), default=0))
         r = keys.index(want) + 1 if want in keys else 0

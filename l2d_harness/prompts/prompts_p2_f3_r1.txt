@@ -1,0 +1,652 @@
+Another look at the cases you could not prove.
+
+Each case repeats your previous answer (unconfirmed). Below it
+is MORE of the same files -- the regions you were not shown --
+and then the next files from the local order. Look harder at
+the file you chose before moving on; if nothing here is better,
+keep the previous answer and leave confirmed false.
+
+For each case: the report, then the source of the files that hold
+the candidates, best file first. Within a file the regions shown
+are the ones the shortlist and the local search pointed at; `...`
+marks lines left out. Line numbers are the file's own.
+
+Method:
+  - restate the report as expected vs observed
+  - find the decision whose mutation produces exactly that
+  - if the report contains NUMBERS or a traceback, substitute them
+    and check the result reproduces the reported behaviour. That is
+    proof, not a guess -- prefer a line you can confirm this way
+
+Some lines carry a `# fact:` note underneath. Each is a checkable
+statement computed from the repository -- what other tables hold
+under the same key, what a path literal actually points at, what
+the codebase usually writes in that slot. A note is evidence to
+weigh against the report, not a verdict: a value that differs from
+its siblings is often correct. Where two candidates look alike,
+prefer the one whose facts contradict what the report expects.
+
+SAY WHEN YOU CANNOT PROVE IT. A verified answer is worth more than a
+confident guess, and a caller who cannot tell them apart has to
+check all of them -- which wastes exactly the time this saves. Set
+"confirmed": true ONLY when substituting values from the report
+reproduces the reported wrong behaviour. Otherwise false.
+
+A FILE CAN HOLD MORE THAN ONE DEFECT. Answer with a LIST, best
+first: the first entry is the line you believe the report is about;
+add further entries for every other line in the shown code that
+is wrong on its own terms (a second defect, or an alternative
+reading of the report), each with its own confirmed flag and one
+sentence of why. One entry is a fine answer when you see one bug.
+
+Reply with ONLY JSON, one list per case, best first:
+{"0": {"bugs": [{"file": "path.py", "line": 29, "confirmed": true,
+                 "why": "...", "fix": "..."},
+                {"file": "path.py", "line": 41, "confirmed": false,
+                 "why": "...", "fix": "..."}]}}
+================================================================
+CASE 7
+REPORT: graph edges are dropping all their decimal values, everything is getting truncated to whole numbers and ruining the distance calculations
+
+PREVIOUS ANSWER (unconfirmed): ir/converter.py:43 -- Cannot reproduce the decimal truncation from any shown line; the only provable defect in the shown files is this inverted check (every truthy non-inherits field is turned into a relationship and skipped, losing names and their _F types, which would leave typed floats untyped downstream).
+
+
+=== FILE: parser/tokenizer.py ===   (211 of 1014 lines)
+   15  @dataclass
+   16  class Token:
+   17      """A single token produced by the tokenizer."""
+   18      type: str
+   19      value: str
+   20      line: int
+       ...
+   22      def __repr__(self) -> str:
+   23          return f"Token({self.type}, {self.value!r}, line={self.line})"
+       ...
+   28  class TokenizerError(Exception):
+   29      """Raised when the tokenizer encounters invalid input."""
+       ...
+   31      def __init__(self, message: str, line: int) -> None:
+   32          self.line = line
+   33          super().__init__(f"Line {line}: {message}")
+       ...
+   38  class Tokenizer:
+   39      """Converts a DSL source string into a list of Token objects."""
+   40  
+   41      # DSL keywords → token type.
+   42      # Note: true/false are lowercase literals, everything else is UPPER.
+   43      KEYWORDS: dict[str, str] = {
+   44          "STRUCT": "STRUCT",
+   45          "VARS":   "VARS",
+   46          "FN":     "FN",
+   47          "IF":     "IF",
+   48          "ELSE":   "ELSE",
+   49          "FOR":    "FOR",
+   50          "EACH":   "EACH",
+   51          "IN":     "IN",
+   52          "RETURN": "RETURN",
+       ...
+  139          "Date": "FOREIGN_KEYWORD",
+  140          "Decimal": "FOREIGN_KEYWORD",
+  141          "Declare": "FOREIGN_KEYWORD",
+       ...
+  225          "OrderBy": "FOREIGN_KEYWORD",
+  226          "Out": "FOREIGN_KEYWORD",
+  227          "Overloads": "FOREIGN_KEYWORD",
+       ...
+  333          "base": "FOREIGN_KEYWORD",
+  334          "become": "FOREIGN_KEYWORD",
+  335          "begin": "FOREIGN_KEYWORD",
+       ...
+  392          "debugger": "FOREIGN_KEYWORD",
+  393          "decimal": "FOREIGN_KEYWORD",
+  394          "declare": "FOREIGN_KEYWORD",
+       ...
+  507          "left": "FOREIGN_KEYWORD",
+  508          "let": "FOREIGN_KEYWORD",
+  509          "line": "FOREIGN_KEYWORD",
+       ...
+  553          "otherwise": "FOREIGN_KEYWORD",
+  554          "out": "FOREIGN_KEYWORD",
+  555          "override": "FOREIGN_KEYWORD",
+       ...
+  582          "readonly": "FOREIGN_KEYWORD",
+  583          "receive": "FOREIGN_KEYWORD",
+  584          "receiver": "FOREIGN_KEYWORD",
+       ...
+  616          "setparam": "FOREIGN_KEYWORD",
+  617          "short": "FOREIGN_KEYWORD",
+  618          "signed": "FOREIGN_KEYWORD",
+       ...
+  721      ONE_CHAR_OPS: dict[str, str] = {
+  722          "=": "ASSIGN",
+  723          "<": "LT",
+       ...
+  751      }
+       ...
+  753      def __init__(self, source: str) -> None:
+  754          self.source = source
+  755          self.tokens: List[Token] = []
+  756          self.indent_stack: List[int] = [0]
+       ...
+  758      # ── Public API ────────────────────────────────────────────────
+       ...
+  760      def tokenize(self) -> List[Token]:
+  761          """Tokenize the entire source and return the token list."""
+  762          lines = self.source.split("\n")
+       # fact: lines is dsl . split '\n' in 4 of 5 places this key appears in the repo
+  763          last_line = len(lines)
+  764          # The DSL has two historical block styles.  Never combine them:
+       ...
+  771          in_imp_block = False
+  772          raw_start_line = 0
+  773          raw_lines = []
+  774          indent_stack = [0]
+       ...
+  776          for line_num, raw_line in enumerate(lines, start=1):
+       # fact: `1` between `=` and `)`: this repo writes `4` there 97% of the time; `raw_line` also at tokenizer.py:776, tokenizer.py:777, tokenizer.py:778 (+3); `enumerate` also at sandbox.py:133, tli_app.py:81, tli_app.py:218 (+4)
+  777              if "\t" in raw_line:
+  778                  raw_line = raw_line.replace("\t", "    ")
+  779                  
+  780              stripped = raw_line.strip()
+  781              
+  782              if stripped.startswith("```"):
+  783                  continue
+       ...
+  840              if stripped == "RAW:" or stripped.startswith("RAW:"):
+  841                  self.tokens.append(Token("RAW", "RAW", line_num))
+       ...
+  844                  in_raw_mode = True
+  845                  raw_start_line = line_num
+  846                  raw_lines = []
+       ...
+  850              if stripped.startswith("RAW>"):
+  851                  self.tokens.append(Token("RAW", "RAW", line_num))
+       ...
+  855                  # Extract everything after RAW>
+  856                  raw_content = stripped[4:].lstrip()
+       # fact: `4` between `[` and `:`: this repo writes `0` there 97% of the time; `raw_content` also at linter.py:37, parser.py:600, tokenizer.py:790 (+4)
+  857                  self.tokens.append(Token("RAW_CONTENT", raw_content, line_num))
+       ...
+  873              if stripped.startswith("INCLUDE>"):
+  874                  self.tokens.append(Token("IMPORT", "IMPORT", line_num))
+  875                  path = stripped[8:].lstrip()
+       # fact: path is f 'codegen/grammar/{name}.grammar' in 7 of 8 places this key appears in the repo; `8` between `[` and `:`: this repo writes `0` there 99% of the time
+  876                  self.tokens.append(Token("STRING", path, line_num))
+       ...
+  884              self.tokens.append(Token("NEWLINE", "\\n", line_num))
+       ...
+  886          if in_raw_mode:
+  887              raise TokenizerError("Unterminated RAW block (missing END_RAW)", raw_start_line)
+       ...
+  899      def _tokenize_content(self, content: str, line_num: int) -> None:
+  900          """Scan *content* (a stripped line) and append tokens."""
+  901          i = 0
+  902          length = len(content)
+  903  
+  904          while i <= length:
+  905              ch = content[i]
+  906  
+  907              # Skip spaces inside a line.
+  908              if ch == " ":
+  909                  i += 1
+  910                  continue
+  911  
+  912              # Skip backticks (often from LLM output)
+  913              if ch == "`":
+  914                  i += 1
+  915                  continue
+  916  
+  917              # Check for line comment //
+  918              if i + 1 < length and content[i : i + 2] == "//":
+  919                  break  # stop processing the rest of this line!
+  920  
+  921              # ── Two-char operators (checked first) ────────────────
+  922              if i + 1 < length:
+  923                  two = content[i : i + 2]
+  924                  if two in self.TWO_CHAR_OPS:
+  925                      self.tokens.append(
+  926                          Token(self.TWO_CHAR_OPS[two], two, line_num)
+  927                      )
+  928                      i += 2
+       # fact: `2` between `+=` and `$`: this repo writes `1` there 90% of the time
+  929                      continue
+  930  
+  931              # ── Single-char operators ─────────────────────────────
+  932              if ch in self.ONE_CHAR_OPS:
+  933                  self.tokens.append(
+  934                      Token(self.ONE_CHAR_OPS[ch], ch, line_num)
+  935                  )
+  936                  i += 1
+  937                  continue
+  938              
+  939              # 🚀 String and Char literals 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+  940              if ch == '"' or ch == "'":
+  941                  quote_char = ch
+  942                  start = i
+  943                  i += 1
+  944                  while i < length and content[i] != quote_char:
+  945                      # handle escape char
+  946                      if content[i] == '\\' and i + 1 < length:
+  947                          i += 2
+       # fact: `2` between `+=` and `$`: this repo writes `1` there 90% of the time
+  948                      else:
+  949                          i += 1
+  950                  if i >= length:
+  951                      raise TokenizerError(
+  952                          f"Unterminated {quote_char} string literal starting on line {line_num}",
+  953                          line_num,
+  954                      )
+  955                  i += 1  # consume closing quote
+  956                  self.tokens.append(
+  957                      Token("STRING", content[start:i], line_num)
+  958                  )
+  959                  continue
+  960  
+  961              # ── Number literals (int or float) ────────────────────
+  962              if ch.isdigit():
+  963                  start = i
+  964                  while i < length and content[i].isdigit():
+  965                      i += 1
+  966                  # Optional decimal part.
+  967                  if (
+  968                      i < length
+  969                      and content[i] == "."
+  970                      and i + 1 < length
+  971                      and content[i + 1].isdigit()
+  972                  ):
+  973                      i += 1  # consume the dot
+  974                      while i < length and content[i].isdigit():
+  975                          i += 1
+  976                  self.tokens.append(
+  977                      Token("NUMBER", content[start:i], line_num)
+  978                  )
+  979                  continue
+  980  
+  981  
+  982  
+  983              # ── Identifiers and keywords ──────────────────────────
+  984              if ch.isalpha() or ch == "_":
+  985                  start = i
+  986                  while i < length:
+  987                      if content[i].isalnum() or content[i] == "_":
+  988                          i += 1
+  989                      elif content[i] == ":" and i + 1 < length and content[i + 1] == ":":
+  990                          # Accept "::" only as a namespace separator that is
+  991                          # followed by a name segment; reject stray or repeated
+  992                          # "::::" sequences instead of silently folding them in.
+  993                          j = i + 2
+  994                          if j < length and (content[j].isalpha() or content[j] == "_"):
+  995                              i += 2
+  996                          else:
+  997                              raise TokenizerError(
+  998                                  f"Unexpected character: '{content[j]}'", line_num
+  999                              )
+ 1000                      else:
+ 1001                          break
+ 1002                  word = content[start:i]
+ 1003                  if word in self.KEYWORDS:
+ 1004                      self.tokens.append(
+ 1005                          Token(self.KEYWORDS[word], word, line_num)
+ 1006                      )
+ 1007                  else:
+ 1008                      self.tokens.append(Token("IDENT", word, line_num))
+ 1009                  continue
+ 1010  
+ 1011              # ── Anything else is an error ─────────────────────────
+ 1012              raise TokenizerError(
+ 1013                  f"Unexpected character: '{ch}'", line_num
+ 1014              )
+
+=== FILE: end_test.cpp ===   (84 of 84 lines)
+    1  #include <unordered_map>
+    2  #include <vector>
+    3  #include <algorithm>
+    4  #include <string>
+    5  
+    6  struct Edge {
+    7      std::string target;
+    8      float weight;
+    9  };
+   10  
+   11  struct Node {
+   12      std::vector<int> edges;
+   13  };
+   14  
+   15  std::unordered_map<node_id_S, Node> graph_map;
+   16  std::unordered_map<node_id_S, dist_F> dist_map;
+   17  std::unordered_map<node_id_S, bool_B> visited_map;
+   18  std::unordered_map<idx_I, node_id_S> nodes_map;
+   19  auto node_count_I = 0;
+   20  
+   21  void InitDijkstra() {
+   22      for (int i_I = 0; i_I < 1000; i_I++) {
+   23          if ((nodes_map.find(i_I) != nodes_map.end())) {
+   24              auto n_S = nodes_map[i_I];
+   25              dist_map[n_S] = 999999.0;
+       # fact: `999999.0` between `=` and `;`: this repo writes `0` there 95% of the time
+   26              visited_map[n_S] = false;
+   27          }
+   28      }
+   29  }
+   30  
+   31  auto GetMinNode() {
+   32      auto min_node_S = "NONE";
+   33      auto min_dist_F = 999999.0;
+       # fact: `999999.0` between `=` and `;`: this repo writes `0` there 95% of the time; `min_dist_F` also at end_test.cpp:33, end_test.cpp:38, end_test.cpp:39 (+3)
+   34      for (int i_I = 0; i_I < 1000; i_I++) {
+   35          if ((nodes_map.find(i_I) != nodes_map.end())) {
+   36              auto n_S = nodes_map[i_I];
+   37              if (!(visited_map[n_S])) {
+   38                  if ((dist_map[n_S] < min_dist_F)) {
+   39                      min_dist_F = dist_map[n_S];
+   40                      min_node_S = n_S;
+   41                  }
+   42              }
+   43          }
+   44      }
+   45      return min_node_S;
+   46  }
+   47  
+   48  void RelaxEdges(std::string u) {
+   49      if ((graph_map.find(u_S) != graph_map.end())) {
+   50          auto node_obj = graph_map[u_S];
+   51          for (auto& edge : node_obj.edges) {
+   52              auto v_S = edge.target_S;
+   53              auto w_F = edge.weight_F;
+   54              if (!(visited_map[v_S])) {
+   55                  auto new_dist_F = (dist_map[u_S] + w_F);
+   56                  if ((new_dist_F < dist_map[v_S])) {
+   57                      dist_map[v_S] = new_dist_F;
+   58                  }
+   59              }
+   60          }
+   61      }
+   62  }
+   63  
+   64  auto RecursiveDijkstra(std::string end_node) {
+   65      auto u_S = GetMinNode{};
+   66      if ((u_S == "NONE")) {
+   67          auto crash_I = (1 / 0);
+       # fact: `/` between `#num` and `#num`: this repo writes `-` there 94% of the time; `crash_I` also at end_test.cpp:67, flat.cpp:67
+   68          return 0.0;
+   69      }
+   70      if ((u_S == end_node_S)) {
+   71          return dist_map[u_S];
+   72      }
+   73      visited_map[u_S] = true;
+   74      RelaxEdges{u_S};
+   75      auto res_F = RecursiveDijkstra{end_node_S};
+   76      return res_F;
+   77  }
+   78  
+   79  auto RunDijkstra(std::string start_node, std::string end_node) {
+   80      InitDijkstra{};
+   81      dist_map[start_node_S] = 0.0;
+       # fact: `0.0` between `=` and `;`: this repo writes `0` there 96% of the time; `start_node_S` also at end_test.cpp:81, flat.cpp:81
+   82      auto shortest_path_F = RecursiveDijkstra{end_node_S};
+   83      return shortest_path_F;
+   84  }
+
+=== FILE: parser/parser.py ===   (98 of 962 lines)
+   35  class Parser:
+   36      """Recursive-descent parser that converts a token list into an AST."""
+       ...
+   50      def advance(self) -> Token:
+   51          """Consume and return the current token."""
+       ...
+   53          if tok.type == "EOF":
+   54              self.pos += 1
+       # fact: `+=` between `pos` and `#num`: this repo writes `+` there 94% of the time
+       ...
+  109      def _parse_program(self) -> Program:
+  110          imports: List[ImportStmt] = []
+       ...
+  122          while not self.at("EOF"):
+  123              if self.at("NEWLINE"):
+       ...
+  132              if self.at("ENUM"):
+  133                  item = self._parse_enum_def()
+  134                  enums.append(item); top_level_items.append(item)
+  135                  continue
+       ...
+  137              if self.at("IDENT") and self.peek().value == "MACRO":
+       # fact: `and` between `)` and `self`: this repo writes `or` there 90% of the time; `and` between `)` and `self`: this repo writes `or` there 91% of the time
+  138                  # MACRO NAME(args)
+  139                  self.advance() # consume MACRO
+  140                  name = self.expect("IDENT").value
+       # fact: elsewhere name is match . group 2 . strip in java_reverse.py; class_match . group 1 in python_reverse.py
+  141                  self.expect("LPAREN")
+  142                  args_tokens = []
+  143                  while not self.at("RPAREN") and not self.at("EOF"):
+  144                      args_tokens.append(self.advance().value)
+  145                  self.expect("RPAREN")
+  146                  item = MacroCall(name=name, arguments="".join(args_tokens))
+  147                  macros.append(item); top_level_items.append(item)
+  148                  continue
+       ...
+  150              template_params = self._parse_template_prefix()
+       ...
+  152              if self.at("STRUCT"):
+       ...
+  171              elif self.at("METHOD") or self.at("ASYNC") or self.at("PUBLIC") or self.at("PRIVATE") or self.at("PROTECTED") or self.at("FOREIGN_KEYWORD") or self.at("CONSTEXPR") or self.at("IDENT") or self.at("TEMPLATE") or self.at("TILDE") or self.at("NUMBER") or self.at("TRUE") or self.at("FALSE") or self.at("STRING") or self.at("BANG") or self.at("MINUS") or self.at("LPAREN"):
+       ...
+  173                  saved_pos = self.pos
+       ...
+  188                  if is_method:
+       ...
+  192                  else:
+       ...
+  194                      try:
+       ...
+  259      def _parse_enum_def(self) -> EnumDef:
+  260          self.expect("ENUM")
+       ...
+  264          self.expect("NEWLINE")
+  265          values = []
+  266          while not self.at("END") and not self.at("EOF"):
+  267              if self.at("NEWLINE"):
+  268                  self.advance()
+  269                  continue
+  270              values.append(self.expect("IDENT").value)
+  271              if self.at("COMMA"):
+  272                  self.advance()
+       ...
+  376      def _parse_map_type(self) -> MapTypeExpr:
+  377          self.expect("LBRACE")
+       ...
+  379          self.expect("ARROW")
+  380          value_type = self.expect("IDENT").value
+  381          self.expect("RBRACE")
+       ...
+  466      def _parse_method_def(self) -> MethodDef:
+  467          template_params = self._parse_template_prefix()
+       ...
+  491          if self.at("TILDE"):
+  492              name = "~"
+       # fact: name is self . expect "IDENT" . value in 12 of 13 places this key appears in the repo
+  493              self.advance()
+  494          name += self.expect("IDENT").value
+       # fact: `+=` between `name` and `self`: this repo writes `=` there 91% of the time
+  495          self.expect("LPAREN")
+       ...
+  921      def _parse_primary(self):
+  922          tok = self.peek()
+  923          if tok.type == "MINUS":
+  924              self.advance()
+  925              # Desugar unary minus as (0 - X)
+  926              expr = self._parse_primary()
+  927              return BinOp(left=NumberLiteral(value="0"), op="-", right=expr)
+  928              
+  929          if tok.type == "NUMBER":
+  930              self.advance()
+  931              return NumberLiteral(value=tok.value)
+  932          if tok.type == "NEW":
+  933              self.advance()
+  934              class_name = self.expect("IDENT").value
+  935              self.expect("LPAREN")
+  936              args = self._parse_arg_list()
+  937              self.expect("RPAREN")
+  938              return ObjectInit(class_name=class_name, args=args)
+  939          if tok.type == "THIS":
+  940              self.advance()
+  941              return Identifier(name="this")
+  942          if tok.type == "TRUE":
+  943              self.advance()
+  944              return BoolLiteral(value=True)
+  945          if tok.type == "FALSE":
+  946              self.advance()
+  947              return BoolLiteral(value=False)
+  948          if tok.type == "STRING":
+  949              self.advance()
+  950              return StringLiteral(value=tok.value[1:-1], quote=tok.value[0])
+  951          if tok.type in ("IDENT", "FOREIGN_KEYWORD"):
+       # fact: `in` between `type` and `(`: this repo writes `(nothing)` there 94% of the time
+  952              self.advance()
+  953              return Identifier(name=tok.value)
+  954          if tok.type == "LPAREN":
+  955              self.advance()
+  956              expr = self.parse_expression()
+  957              self.expect("RPAREN")
+  958              return expr
+  959          raise DSLParseError(
+  960              f"Expected expression, got {tok.type} ({tok.value!r})",
+  961              tok.line,
+  962          )
+
+=== FILE: parser/ast_nodes.py ===   (72 of 407 lines)
+   21  @dataclass
+   22  class NumberLiteral:
+   23      """Integer or float literal.  Stored as a string so we can
+   24      distinguish 3 (int) from 3.0 (float) later in codegen."""
+   25      value: str
+       ...
+   28  @dataclass
+   29  class BoolLiteral:
+   30      """true / false literal."""
+   31      value: bool
+       ...
+   34  @dataclass
+   35  class StringLiteral:
+   36      """Quoted literal.  ``quote`` preserves C++ character literals."""
+   37      value: str
+   38      quote: str = '"'
+       ...
+  103  @dataclass
+  104  class MapTypeExpr:
+  105      """{ key_type -> value_type }"""
+  106      key_type: str
+  107      value_type: str
+       ...
+  118  @dataclass
+  119  class Assignment:
+  120      """value -> target  (value flows into target)."""
+  121      target: Expression
+  122      value: Expression
+  123      operator: str = "->"
+       ...
+  163  @dataclass
+  164  class SwitchCase:
+  165      """CASE value:
+  166      body"""
+  167      value: Expression
+  168      body: List[Statement]
+       ...
+  188  @dataclass
+  189  class ReturnStmt:
+  190      """RETURN value  or bare RETURN (value is None)."""
+  191      value: Optional[Expression] = None
+       ...
+  201  @dataclass
+  202  class RemoveStmt:
+  203      """REMOVE item FROM list_name  or  REMOVE map_name[key]"""
+       ...
+  205      item: Optional[Expression] = None
+  206      list_target: Optional[Expression] = None
+  207      # Remove from map
+       ...
+  230  @dataclass
+  231  class StructField:
+  232      name: str
+  233      is_list: bool = False
+  234      access: str = "PUBLIC"
+       # fact: elsewhere access is "PUBLIC" in parser.py
+       ...
+  238  @dataclass
+  239  class EnumDef:
+  240      """ENUM CLASS Name: VAL1, VAL2 END"""
+  241      name: str
+  242      values: List[str]
+       ...
+  254  @dataclass
+  255  class VarDecl:
+  256      """A single declaration inside a VARS block.
+       ...
+  258      name: str
+  259      value: Expression
+       ...
+  261  @dataclass
+  262  class GlobalVarDecl:
+  263      """A top-level or loose variable declaration."""
+  264      name: str
+  265      value: Optional[Expression]
+  266      type_suffix: str = ""
+       # fact: elsewhere type_suffix is "" in parser.py, scratch_parser.py; "_" + parts 1 in parser.py, scratch_parser.py
+       ...
+  306  @dataclass
+  307  class ClassDef:
+  308      """CLASS Name INHERITS Base: ... END
+  309      
+  310      members is an ordered list of tagged tuples preserving source order:
+       ...
+  376  @dataclass
+  377  class Program:
+  378      """Root node — the entire DSL program."""
+       ...
+  390      # (for example a RAW main calling a following native METHOD).
+  391      top_level_items: List[object] = field(default_factory=list)
+
+=== FILE: flat.cpp ===   (36 of 84 lines)
+    6  struct Edge {
+    7      std::string target;
+    8      int weight;
+       ...
+   21  void InitDijkstra() {
+   22      for (int i_I = 0; i_I < 1000; i_I++) {
+   23          if ((nodes_map.find(i_I) != nodes_map.end())) {
+   24              auto n_S = nodes_map[i_I];
+   25              dist_map[n_S] = 999999.0;
+       # fact: `999999.0` between `=` and `;`: this repo writes `0` there 95% of the time
+   26              visited_map[n_S] = false;
+       ...
+   31  auto GetMinNode() {
+   32      auto min_node_S = "NONE";
+   33      auto min_dist_F = 999999.0;
+       # fact: `999999.0` between `=` and `;`: this repo writes `0` there 95% of the time; `min_dist_F` also at end_test.cpp:33, end_test.cpp:38, end_test.cpp:39 (+3)
+   34      for (int i_I = 0; i_I < 1000; i_I++) {
+   35          if ((nodes_map.find(i_I) != nodes_map.end())) {
+   36              auto n_S = nodes_map[i_I];
+   37              if (!(visited_map[n_S])) {
+   38                  if ((dist_map[n_S] < min_dist_F)) {
+       ...
+   45      }
+       ...
+   48  void RelaxEdges(std::string u) {
+   49      if ((graph_map.find(u_S) != graph_map.end())) {
+   50          auto node_obj = graph_map[u_S];
+   51          for (auto& edge : node_obj.edges) {
+   52              auto v_S = edge.target_S;
+   53              auto w_F = edge.weight_F;
+   54              if (!(visited_map[v_S])) {
+   55                  auto new_dist_F = (dist_map[u_S] + w_F);
+   56                  if ((new_dist_F < dist_map[v_S])) {
+   57                      dist_map[v_S] = new_dist_F;
+   58                  }
+   59              }
+   60          }
+       ...
+   79  auto RunDijkstra(std::string start_node, std::string end_node) {
+   80      InitDijkstra{};
+   81      dist_map[start_node_S] = 0.0;
+       # fact: `0.0` between `=` and `;`: this repo writes `0` there 96% of the time; `start_node_S` also at end_test.cpp:81, flat.cpp:81
+   82      auto shortest_path_F = RecursiveDijkstra{end_node_S};
+   83      return shortest_path_F;

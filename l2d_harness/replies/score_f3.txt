@@ -1,0 +1,38 @@
+   0 fix_grammars.py        said fix_grammars.py:9  FILE LINE  conf  tree    (5 bugs)
+   1 generate_grammars.py   said generate_grammars.py:5  FILE LINE  conf  tree  2nd+  (5 bugs)
+   2 ast_eval.cpp           said ast_eval.cpp:49  FILE LINE  conf  tree    (5 bugs)
+   3 generate_grammars.py   said generate_grammars.py:28  FILE LINE  conf  tree    (4 bugs)
+   4 fix_grammars.py        said fix_grammars.py:17  FILE LINE  conf  tree    (3 bugs)
+   5 brainfuck.cpp          said brainfuck.cpp:20  FILE LINE  conf  tree  2nd+  (7 bugs)
+   6 brainfuck.cpp          said brainfuck.cpp:21  FILE LINE  conf  tree  2nd+  (7 bugs)
+   7 flat.cpp               said flat.cpp:8  FILE LINE  conf          (2 bugs)
+   8 faang.cpp              said faang.cpp:20  FILE LINE  conf  tree    (4 bugs)
+   9 faang.cpp              said faang.cpp:17  FILE LINE  conf  tree    (2 bugs)
+  10 check_tokens.py        said check_tokens.py:6  FILE LINE  conf  tree    (5 bugs)
+  11 patch_grammars.py      said patch_grammars.py:18  FILE LINE  conf  tree    (6 bugs)
+  12 check_tokens.py        said check_tokens.py:12  FILE LINE  conf  tree    (3 bugs)
+  13 patch_grammars.py      said patch_grammars.py:16  FILE LINE  conf  tree    (2 bugs)
+  14 generate_grammars.py   said generate_grammars.py:24  FILE LINE  conf  tree    (4 bugs)
+  15 fix_grammars.py        said fix_grammars.py:21  FILE LINE  conf  tree    (3 bugs)
+  16 ast_eval.cpp           said ast_eval.cpp:38  FILE LINE  conf  tree    (3 bugs)
+  17 ast_eval.cpp           said ast_eval.cpp:41  FILE LINE  conf  tree    (5 bugs)
+  18 brainfuck.cpp          said brainfuck.cpp:28  FILE LINE  conf  tree  2nd+  (7 bugs)
+  19 generate_grammars.py   said generate_grammars.py:30  FILE LINE  conf  tree  2nd+  (5 bugs)
+
+  tree pass shortlisted it   19/20
+  FILE (Hit@1)               20/20   100%
+  LINE (+-1)                 20/20   100%
+  confirmed                  20/20, right on file 20/20
+  out-of-prompt answers      0  (discarded)
+  gold line only as 2nd+ bug 0  (not counted above)
+  pass-2 prompt              133,871 tokens for 20 cases (~6,693/case)
+
+== 3.5k budget, round 0 only
+
+  tree pass shortlisted it   19/20
+  FILE (Hit@1)               19/20   95%
+  LINE (+-1)                 19/20   95%
+  confirmed                  19/20, right on file 19/19
+  out-of-prompt answers      0  (discarded)
+  gold line only as 2nd+ bug 0  (not counted above)
+  pass-2 prompt              75,751 tokens for 20 cases (~3,787/case)

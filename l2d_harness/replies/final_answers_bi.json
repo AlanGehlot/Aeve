@@ -1,0 +1,136 @@
+{
+ "0": {
+  "file": "fix_grammars.py",
+  "line": 9,
+  "confirmed": true,
+  "why": "str.replace with no count replaces EVERY sentinel. For s='{a} {b}': placeholders=['{a}','{b}'], temp_s='___PLACEHOLDER___ ___PLACEHOLDER___'; the first loop iteration replaces both sentinels with '{a}' giving '{a} {a}', and the second iteration finds nothing left. That is exactly 'copies the first variable name into all of them'.",
+  "fix": "Replace one sentinel at a time: temp_s = temp_s.replace('___PLACEHOLDER___', p, 1)"
+ },
+ "1": {
+  "file": "generate_grammars.py",
+  "line": 5,
+  "confirmed": true,
+  "why": "python_grammar['type_map'] maps the boolean suffix '_B' to 'int'. _resolve_type('flag_B') therefore returns ('flag','int'), and every var_decl / fn_param / struct_field for a boolean is emitted as 'flag: int', which a strict type checker rejects.",
+  "fix": "Map '_B' to 'bool' in the python type_map (C-style backends can keep 'int')."
+ },
+ "2": {
+  "file": "ast_eval.cpp",
+  "line": 49,
+  "confirmed": true,
+  "why": "SkipWhitespace only skips character 9 (TAB); the space character is 32, so it is never skipped. Input '1 2': after ParseNumber consumes '1', Advance() sees c==32, matches no operator, falls through to number parsing and consumes nothing, so ParseExpression finishes with curr_tok != END_TOK and RunParserAndEvaluate (line 255-257) throws 'Assertion failed'. Delete the space and '12' parses cleanly - exactly the report.",
+  "fix": "Skip spaces as well as tabs: if (c == 32 || c == 9) { pos = pos + 1; SkipWhitespace(); }"
+ },
+ "3": {
+  "file": "generate_grammars.py",
+  "line": 28,
+  "confirmed": true,
+  "why": "'for_each': 'for {var} in {collection}\\n{body}' has no trailing colon (compare 'for_range' on line 29, which does have it). _gen_for_each formats this template verbatim, so every FOR-EACH loop is emitted as 'for x in items' with no ':' and Python refuses to compile it.",
+  "fix": "'for_each': 'for {var} in {collection}:\\n{body}'"
+ },
+ "4": {
+  "file": "fix_grammars.py",
+  "line": 16,
+  "confirmed": true,
+  "why": "process() dispatches on isinstance(obj, list) and calls fix_string(obj) on a LIST, so plain strings hit neither branch and fall through to 'return obj' untouched. Substituting a grammar value: process('if {condition}:') is not a dict and not a list, so it is returned raw with its {placeholder} braces unescaped - exactly 'strings aren't getting processed at all'. (fix_string on a list would also crash in re.findall.)",
+  "fix": "elif isinstance(obj, str): return fix_string(obj) - and add a separate list branch that maps process() over the elements."
+ },
+ "5": {
+  "file": "brainfuck.cpp",
+  "line": 20,
+  "confirmed": true,
+  "why": "JumpForward's first test is 'if (c == 93)' (']') where it must be 91 ('['); it then recurses forward without ever returning. Because ']' is swallowed by this branch, the second block (line 26, the one that decrements depth and returns ip) is unreachable. Running '[-]' with the cell at 0: Exec calls JumpForward, it reaches ']', takes the line-20 branch, walks past the end of the program and recurses forever - the interpreter hangs instead of jumping over the block. (Reference implementation in output.cpp line 20 uses 91.)",
+  "fix": "if ((c == 91)) { ... } - the first branch must fire on '[' (91), not ']'."
+ },
+ "6": {
+  "file": "brainfuck.cpp",
+  "line": 21,
+  "confirmed": true,
+  "why": "On the opening-bracket branch the nesting counter is not incremented: next_depth = (depth + 0). output.cpp line 21 has (depth + 1). With '[[]]' the inner '[' leaves depth unchanged, so the first ']' is treated as the match for the outer '[' and the jump lands on the wrong bracket - 'forgets how deep it is'.",
+  "fix": "next_depth = (depth + 1);"
+ },
+ "7": {
+  "file": "flat.cpp",
+  "line": 8,
+  "confirmed": true,
+  "why": "struct Edge declares 'int weight;' while the same struct in end_test.cpp declares 'float weight;'. RelaxEdges line 53 reads 'auto w_F = edge.weight_F', so an edge of weight 0.5 is stored as 0 and new_dist_F = dist + 0 - every decimal in the graph is truncated and the distances come out wrong.",
+  "fix": "float weight; (the _F suffix in RelaxEdges already promises a float)"
+ },
+ "8": {
+  "file": "faang.cpp",
+  "line": 20,
+  "confirmed": false,
+  "why": "The switch has 'case OpCode.SUB:' twice - line 20 (result + 10) and line 23 (result - 5). Line 20 is the add arm and should be 'case OpCode.ADD:'. With ADD missing as a label, add/sub dispatch collapses onto one duplicated label and the arithmetic comes out wrong. Not marked confirmed: the report contains no concrete opcode sequence or numbers, and duplicate case labels are ill-formed C++, so I cannot show that an ADD op deterministically yields the subtraction result rather than the default (result * 2) arm.",
+  "fix": "case OpCode.ADD: for the 'result = (result + 10)' arm."
+ },
+ "9": {
+  "file": "faang.cpp",
+  "line": 17,
+  "confirmed": false,
+  "why": "The only bound decision in ExecuteOps is 'while ((i <= 3))', which indexes ops_list[3] on the last iteration; an inclusive bound reading one element past the end matches 'out of bounds array read at the very end of the instruction list'. Not confirmed: ops_list is not shown in the prompt, so I cannot prove its length is 3 rather than 4.",
+  "fix": "Bound the loop by the list's actual length - while (i < len(ops_list)) - instead of a hardcoded inclusive 3."
+ },
+ "10": {
+  "file": "check_tokens.py",
+  "line": 6,
+  "confirmed": true,
+  "why": "tokens_expected is built from one regex that only matches self.expect(\"...\"). parser.py also decides on tokens through self.at(...) (e.g. self.at(\"IF\"), self.at(\"NEWLINE\"), self.at(\"PLUS\",\"MINUS\")), and none of those match this pattern, so every token that is only ever tested with at() is absent from the set the script checks.",
+  "fix": "Collect both call forms, e.g. re.findall(r'self\\.(?:expect|at)\\(([^)]*)\\)', text) and pull every quoted token out of each argument list."
+ },
+ "11": {
+  "file": "patch_grammars.py",
+  "line": 18,
+  "confirmed": true,
+  "why": "The substitution targets match.group(1) - only the 'python_grammar = {' header - instead of match.group(0), the whole matched dict. replacement already contains group(1) + the old body + the new keys + group(3), so splicing it in place of the header leaves the original body and closing brace still after it: the dict body is duplicated and the layout is corrupt. It also uses str.replace, which would hit every occurrence of that header text.",
+  "fix": "content = content[:match.start()] + replacement + content[match.end():] (i.e. replace group(0), not group(1))."
+ },
+ "12": {
+  "file": "check_tokens.py",
+  "line": 12,
+  "confirmed": true,
+  "why": "The guard is inverted: 'if f\"{t}\" in tokenizer_text' prints 'Missing token in tokenizer' precisely when the token IS present, and stays silent when it is genuinely absent - exactly 'reports every valid token as missing and ignores the ones that are actually gone'.",
+  "fix": "if f'\"{t}\"' not in tokenizer_text and t != 'EOF':"
+ },
+ "13": {
+  "file": "patch_grammars.py",
+  "line": 16,
+  "confirmed": true,
+  "why": "The f-string interpolates the value bare: f\"    '{k}': {v}\". Substituting the first entry of python_keys, 'while_stmt': 'while {condition}:\\n{body}', it emits the literal line \"    'while_stmt': while {condition}:\" (the \\n even breaks the line in two) - unquoted text in a dict literal, so generate_grammars.py no longer parses.",
+  "fix": "new_keys.append(f'    {k!r}: {v!r}') so the value is written as a proper Python string literal."
+ },
+ "14": {
+  "file": "generate_grammars.py",
+  "line": 24,
+  "confirmed": true,
+  "why": "'if_stmt': 'if {condition}\\n{body}' lacks the trailing colon that every sibling has ('if_not_stmt', 'if_else_stmt', 'if_not_else_stmt' on lines 25-27 all end in ':'). _gen_if takes this key for a plain non-negated if with no else, so those conditions are emitted as 'if (a < b)' with no ':'.",
+  "fix": "'if_stmt': 'if {condition}:\\n{body}'"
+ },
+ "15": {
+  "file": "update_grammars.py",
+  "line": 5,
+  "confirmed": false,
+  "why": "The grammar file location is built as the relative path f'codegen/grammar/{name}.grammar'; line 6 then silently returns on os.path.exists failure, so a wrong directory/extension or a run from any other working directory makes every single file 'not exist' and the script reports nothing at all - the directory looks empty. Not confirmed: the prompt does not show the real grammar filenames or the process's working directory, so I cannot prove which half of the path is wrong; note also that line 6's silent 'return' is what hides the failure.",
+  "fix": "Anchor the path to the module location as cli/generate_prompt.py does (os.path.join(BASE_DIR, 'codegen', 'grammar', ...)) and make the missing-file case print a warning instead of returning silently."
+ },
+ "16": {
+  "file": "parser/tokenizer.py",
+  "line": 904,
+  "confirmed": true,
+  "why": "'while i <= length' runs one iteration past the end of the string. Substituting an empty stripped line: length = len('') = 0, i = 0, 0 <= 0 is true, so line 905 evaluates content[0] on a zero-length string - the scanner behaves as if the empty string had length 1.",
+  "fix": "while i < length:"
+ },
+ "17": {
+  "file": "ast_eval.cpp",
+  "line": 41,
+  "confirmed": true,
+  "why": "Context declares 'int curr_val = 0;' although ParseNumber returns float and ASTNode.val is float. Advance() stores the parsed value into curr_val (truncating), ParseFactor line 135 reads 'v = curr_val' and CreateNode stores that - so '3.5' becomes 3 and everything downstream is integer math, silently.",
+  "fix": "float curr_val = 0.0; in struct Context."
+ },
+ "18": {
+  "file": "brainfuck.cpp",
+  "line": 28,
+  "confirmed": true,
+  "why": "The termination test is 'if ((next_depth == 1))' where output.cpp line 28 has 'next_depth == 0'. JumpForward is entered with depth 1 for the current '[', so it must return when depth falls to 0. Substituting '[ [ ] ]' entered at depth 1: at the inner ']' next_depth becomes 1 and the function returns that ip - one nesting level too deep, i.e. it stops way too early.",
+  "fix": "if ((next_depth == 0)) { return ip; }"
+ },
+ "19": {}
+}

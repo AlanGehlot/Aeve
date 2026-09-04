@@ -1,0 +1,22 @@
+{
+"0": {"dirs": ["codegen", ".", "ir", "parser", "codegen/reverse", "utils"], "files": ["out_test.cpp", "output.cpp", "run_dsl.py", "scratch.py", "cpp_out.cpp"]},
+"1": {"dirs": ["codegen", "ir", ".", "codegen/reverse", "utils", "parser"], "files": ["run_dsl.py", "update_traits.py", "output.cpp", "out_test.cpp", "scratch.py"]},
+"2": {"dirs": ["parser", ".", "ir", "codegen", "utils"], "files": ["scratch_parser.py", "check_tokens.py", "test_parser.py", "ast_eval.cpp", "regex.cpp"]},
+"3": {"dirs": ["codegen", ".", "ir", "codegen/reverse", "parser"], "files": ["run_dsl.py", "output.cpp", "out_test.cpp", "scratch.py", "flat.cpp"]},
+"4": {"dirs": ["codegen", ".", "parser", "ir", "codegen/reverse", "utils"], "files": ["output.cpp", "out_test.cpp", "run_dsl.py", "regex.cpp", "scratch.py"]},
+"5": {"dirs": [".", "ludo", "parser", "codegen", "ir"], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp", "meta_test.cpp", "output.cpp"]},
+"6": {"dirs": [".", "ludo", "parser", "codegen", "ir"], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp", "scratch_parser.py", "meta_test.cpp"]},
+"7": {"dirs": [".", "ir", "codegen", "ludo", "utils", "parser"], "files": ["faang.cpp", "faang.h", "flat.cpp", "ast_eval.cpp", "output.cpp"]},
+"8": {"dirs": [".", "ludo", "ir", "codegen", "parser"], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp", "meta_test.cpp", "output.cpp"]},
+"9": {"dirs": [".", "ludo", "ir", "codegen", "parser"], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp", "meta_test.cpp", "faang.cpp"]},
+"10": {"dirs": [".", "utils", "tests", "parser", "codegen"], "files": ["check_tokens.py", "check_grammars.py", "test_linter.py", "inject_keywords.py", "patch_grammars.py"]},
+"11": {"dirs": [".", "utils", "codegen", "parser", "tests"], "files": ["patch_grammars.py", "fix_grammars.py", "update_grammars.py", "generate_grammars.py", "inject_keywords.py"]},
+"12": {"dirs": [".", "utils", "tests", "parser", "codegen"], "files": ["check_tokens.py", "check_grammars.py", "test_linter.py", "patch_grammars.py", "inject_keywords.py"]},
+"13": {"dirs": [".", "utils", "codegen", "parser", "tests"], "files": ["inject_keywords.py", "inject_test.py", "patch_grammars.py", "update_grammars.py", "fix_grammars.py"]},
+"14": {"dirs": ["codegen", ".", "ir", "codegen/reverse", "parser"], "files": ["run_dsl.py", "output.cpp", "out_test.cpp", "scratch.py", "flat.cpp"]},
+"15": {"dirs": [".", "utils", "corpus", "codegen", "parser", "tests"], "files": ["generate_grammars.py", "check_grammars.py", "update_grammars.py", "fix_grammars.py", "patch_grammars.py"]},
+"16": {"dirs": ["parser", ".", "ir", "codegen", "utils"], "files": ["scratch_parser.py", "ast_eval.cpp", "regex.cpp", "test_parser.py", "regex_test.py"]},
+"17": {"dirs": [".", "parser", "ir", "codegen", "ludo"], "files": ["ast_eval.cpp", "scratch_parser.py", "flat.cpp", "meta_test.cpp", "faang.cpp"]},
+"18": {"dirs": [".", "ludo", "parser", "codegen", "ir"], "files": ["brainfuck.cpp", "ast_eval.cpp", "flat.cpp", "meta_test.cpp", "scratch_parser.py"]},
+"19": {"dirs": ["codegen", ".", "ir", "codegen/reverse", "parser", "utils"], "files": ["run_dsl.py", "output.cpp", "out_test.cpp", "scratch.py", "update_wrappers.py"]}
+}

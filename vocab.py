@@ -128,48 +128,15 @@ def build(root, verbose=True, hops=0, cap=400):
     functions that component uses. One hop is `main` -> `_parse_program`; two
     reaches `peek`. It widens context deliberately -- `cap` stops a hub from
     absorbing the whole project.
-    """
-    contains = defaultdict(set)
-    calls = defaultdict(set)
-    for dp, _dn, fn in os.walk(root):
-        for f in fn:
-            if not f.endswith(".py"):
-                continue
-            try:
-                t = ast.parse(open(os.path.join(dp, f), encoding="utf-8",
-                                   errors="replace").read())
-            except Exception:                                  # noqa: BLE001
-                continue
-            v = V()
-            v.visit(t)
-            for k, s in v.vocab.items():
-                contains[k] |= {x for x in s if len(x) > 1}
-            for k, s in v.calls.items():
-                calls[k] |= s
-    #: SUBLINKERS. A component's words, plus the words of what it calls.
-    for _h in range(max(0, hops)):
-        grown = {}
-        for c, own in contains.items():
-            if len(own) >= cap:
-                continue
-            extra = set()
-            for callee in calls.get(c, ()):
-                extra |= contains.get(callee, set())
-                if len(own) + len(extra) >= cap:
-                    break
-            if extra:
-                grown[c] = own | extra
-        contains.update(grown)
 
-    container = defaultdict(set)
-    for c, names in contains.items():
-        for n in names:
-            container[n].add(c)
-    if verbose:
-        import statistics
-        sz = [len(v) for v in contains.values()] or [0]
-        print(f"  vocab: {len(contains):,} components, median {statistics.median(sz):.0f}"
-              f" words, max {max(sz)}; {len(container):,} names placed")
-        print(f"    'self' in {len(container.get('self', ()))} components"
-              f"   (binding-level had 344)")
-    return dict(contains), dict(container)
+    NOW ONE IMPLEMENTATION, NOT TWO. This walked `os.walk` for `*.py` and
+    parsed with `ast`, so on any corpus without Python it returned two empty
+    dicts -- and `contains`/`container` empty is not a degraded ranker, it is
+    `hop_contains`, `cohere`, `link_relevance`, `coherence` and `LINK_W` all
+    silently doing nothing. `linker` answers exactly this question from the
+    parse tree of whatever grammar the file is in, so this defers to it rather
+    than keeping a second, Python-only opinion alive. The `V` visitor above is
+    kept for reference and is no longer on any path.
+    """
+    import linker
+    return linker.build(root, verbose=verbose).vocab(hops=hops, cap=cap)

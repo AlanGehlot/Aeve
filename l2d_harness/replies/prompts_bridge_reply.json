@@ -1,0 +1,22 @@
+{
+"0": ["placeholders", "formatted_text", "stringliteral", "fix_string", "format", "finditer", "replace", "pattern", "_gen_expr"],
+"1": ["type_map", "_resolve_type", "python_grammar", "type_suffixes", "_suffix_types", "_type_suffix", "bool", "boolean", "_infer_return_type", "cpp_type"],
+"2": ["tokenize", "skipwhitespace", "parsenumber", "tokenizer", "_tokenize_content", "tokenizererror", "number", "parseprimary", "parseerror"],
+"3": ["_gen_for_range", "_gen_for_each", "_gen_while", "has_colon", "python_grammar", "for_range", "for_each", "while_stmt", "forrangestmt", "foreachstmt", "whilestmt", "colon"],
+"4": ["placeholders", "formatted_text", "stringliteral", "fix_string", "format", "_gen_expr", "replace", "raw_strings"],
+"5": ["jumpforward", "runbrainfuck", "jumpbackward", "search_ip", "tape_map", "opcode", "executeops"],
+"6": ["jumpforward", "jumpbackward", "depth", "search_ip", "runbrainfuck", "next_depth", "executeops"],
+"7": ["weight_f", "relaxedges", "dist_f", "new_dist_f", "w_f", "min_dist_f", "edges", "edge", "rundijkstra", "initdijkstra", "shortest_path_f", "weight"],
+"8": ["executeops", "add", "sub", "opcode", "op_opcode", "op_map", "acc", "new_acc"],
+"9": ["executeops", "ops_list", "opcode", "op_opcode", "indexerror", "instruction"],
+"10": ["tokens_expected", "missing_in_grammar", "grammar_keys", "keys_used", "keywords", "check"],
+"11": ["smartpatcher", "apply_patches", "patch", "sub", "replacement", "dict_content", "dict_entries", "prefix_dict", "group", "match"],
+"12": ["missing_in_grammar", "tokens_expected", "grammar_keys", "keys_used", "keywords", "check"],
+"13": ["inject", "update_grammar", "new_keys", "grammar_content", "quote_char", "quote", "grammar_file", "fix_grammars", "generate_grammars"],
+"14": ["_gen_if", "has_colon", "if_stmt", "ifstmt", "python_grammar", "if_else_stmt", "if_not_stmt", "if_not_else_stmt", "colon", "condition"],
+"15": ["grammar_dir", "glob", "rglob", "available_grammars", "iterdir", "grammar_file", "fix_grammars", "listdir", "generate_grammars"],
+"16": ["str_len", "length", "len"],
+"17": ["curr_val", "evaluateast", "parsenumber", "ast_eval", "runparserandevaluate", "parseexpression", "number_node", "t_val"],
+"18": ["jumpforward", "depth", "search_ip", "target_ip", "runbrainfuck", "executeops"],
+"19": ["_gen_return", "_has_return_value", "return_stmt", "returnstmt", "return_value", "return_repl", "return_bare", "has_returns", "_gen_fn", "_infer_return_type", "return_type", "ret_match"]
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "issue": 1,
+  "report": "when i use multiple curly braces in a string it just copies the first variable name into all of them, the formatter is completely broken",
+  "scout_file": "generator.py",
+  "pipeline_file": "fix_grammars.py",
+  "pipeline_line": 9,
+  "pipeline_func": "codegen/generator.py::_gen_expr",
+  "confirmed": true,
+  "why": "fix_string() masks every placeholder with the same sentinel '___PLACEHOLDER___', then restores them with str.replace() which has no count argument. Su"
+ },
+ {
+  "issue": 2,
+  "report": "the generated python code is typing all my boolean flags as integers and it's breaking my strict type checker",
+  "scout_file": "generator.py",
+  "pipeline_file": "codegen/generator.py",
+  "pipeline_line": 132,
+  "pipeline_func": "codegen/generator.py::_resolve_type",
+  "confirmed": true,
+  "why": "_generate_internal resolves the declared suffix into type_str on line 131, then line 132 throws it away: 'if type_str != \"auto\": type_str = \"int\"'. An"
+ },
+ {
+  "issue": 3,
+  "report": "it crashes with a syntax error if i accidentally put a space between two numbers, but works fine if i delete the space",
+  "scout_file": "tokenizer.py",
+  "pipeline_file": "parser/tokenizer.py",
+  "pipeline_line": 904,
+  "pipeline_func": "parser/tokenizer.py::_tokenize_content",
+  "confirmed": false,
+  "why": "The scan loop is bounded with 'while i <= length' and immediately does content[i]. When the scanner reaches the end of the line i == length and conten"
+ },
+ {
+  "issue": 4,
+  "report": "the python loops it spits out are missing the colon at the end of the line so they dont even compile",
+  "scout_file": "generator.py",
+  "pipeline_file": "codegen/generator.py",
+  "pipeline_line": 993,
+  "pipeline_func": "codegen/generator.py::_gen_for_range",
+  "confirmed": false,
+  "why": "Loop text comes entirely from the grammar templates: _gen_for_range formats templates['for_range'] and _gen_for_each formats templates['for_each'], wi"
+ },
+ {
+  "issue": 5,
+  "report": "strings aren't getting processed at all anymore, they just come out raw with the placeholder brackets still attached",
+  "scout_file": "generator.py",
+  "pipeline_file": "fix_grammars.py",
+  "pipeline_line": 16,
+  "pipeline_func": "codegen/generator.py::_gen_expr",
+  "confirmed": true,
+  "why": "process() recurses into dicts, but the second branch tests 'isinstance(obj, list)' where it must test 'isinstance(obj, str)'. Grammar template values "
+ },
+ {
+  "issue": 6,
+  "report": "the loop instruction completely hangs the interpreter instead of jumping over the block when the cell is zero",
+  "scout_file": "brainfuck.cpp",
+  "pipeline_file": "parser/parser.py",
+  "pipeline_line": 53,
+  "pipeline_func": "parser/parser.py::_parse_block",
+  "confirmed": true,
+  "why": "advance() has an inverted guard: it increments self.pos only when the token IS 'EOF', so consuming any ordinary token leaves the position unchanged. S"
+ },
+ {
+  "issue": 7,
+  "report": "the regex matcher fails on basic wildcards, it's like the empty transitions just get dropped",
+  "scout_file": "regex.cpp",
+  "pipeline_file": "regex_test.py",
+  "pipeline_line": 1,
+  "pipeline_func": "regex_test.py::AddCurrState",
+  "confirmed": false,
+  "why": "Cannot verify: the shortlist for this case names regex_test.py functions (AddCurrState, AddNextState, Step, Patch, CompileRegex, ...) but no source li"
+ },
+ {
+  "issue": 8,
+  "report": "the token verifier is silently ignoring missing keywords, it says everything is fine but the parser crashed on a missing quote",
+  "scout_file": "check_tokens.py",
+  "pipeline_file": "parser/linter.py",
+  "pipeline_line": 14,
+  "pipeline_func": "parser/linter.py::lint_and_autofix",
+  "confirmed": true,
+  "why": "lint_and_autofix tokenizes inside a bare 'try/except Exception' and, on any tokenizer failure, returns (source, None) - a None warning means 'nothing "
+ },
+ {
+  "issue": 9,
+  "report": "running the patch script corrupts the python file, it generates a syntax error because it forgets the comma between dictionary items",
+  "scout_file": "patch_grammars.py",
+  "pipeline_file": "patch_grammars.py",
+  "pipeline_line": 18,
+  "pipeline_func": "codegen/smart_patcher.py::apply_patches",
+  "confirmed": false,
+  "why": "inject() builds 'replacement' from group(1)+dict_content+',\\n'+new keys+group(3) - i.e. the full matched dict - but then substitutes only group(1) ('N"
+ },
+ {
+  "issue": 10,
+  "report": "flattening a nested array gives an out of bounds error if the inner array is completely empty",
+  "scout_file": "flat.cpp",
+  "pipeline_file": "ir/converter.py",
+  "pipeline_line": 43,
+  "pipeline_func": "ir/converter.py::_legacy_items",
+  "confirmed": false,
+  "why": "The relationship guard is inverted: 'if field.name != \"inherits\" and raw' fires for every non-empty field instead of only for 'inherits', so the first"
+ },
+ {
+  "issue": 11,
+  "report": "the sorting algorithm is unstable, equal elements keep swapping places randomly in the output",
+  "scout_file": "faang.cpp",
+  "pipeline_file": "run_dsl.py",
+  "pipeline_line": 20,
+  "pipeline_func": "end_test.cpp::GetMinNode",
+  "confirmed": false,
+  "why": "Cannot verify, and I do not believe the answer is in the shortlist. The reported symptom (unstable sort / equal elements swapping) belongs to the C++ "
+ },
+ {
+  "issue": 12,
+  "report": "function parameters are generating without any type hints in the python output, even though i explicitly specified them",
+  "scout_file": "generator.py",
+  "pipeline_file": "codegen/reverse/c_reverse.py",
+  "pipeline_line": 206,
+  "pipeline_func": "codegen/generator.py::_gen_fn",
+  "confirmed": false,
+  "why": "_parse_params keeps only the trailing identifier of each C parameter ('param_names.append(m.group(1))') and discards the declared type. The DSL encode"
+ },
+ {
+  "issue": 13,
+  "report": "if the right side of a math expression evaluates to zero the whole program hard crashes with a floating point exception instead of a normal error",
+  "scout_file": "ast_eval.cpp",
+  "pipeline_file": "parser/parser.py",
+  "pipeline_line": 855,
+  "pipeline_func": "parser/parser.py::_parse_term",
+  "confirmed": false,
+  "why": "_parse_term accepts SLASH/PERCENT and builds a BinOp with no zero check anywhere on the path, and nothing downstream in the shown code guards or folds"
+ },
+ {
+  "issue": 14,
+  "report": "moving the tape pointer left at the start of the program corrupts memory instead of throwing a bounds error",
+  "scout_file": "brainfuck.cpp",
+  "pipeline_file": "parser/parser.py",
+  "pipeline_line": 46,
+  "pipeline_func": "parser/parser.py::peek",
+  "confirmed": true,
+  "why": "peek() bounds-checks only the upper end, and does it with '<=' : 'if self.pos + offset <= len(self.tokens)'. Substituting the report - looking left at"
+ },
+ {
+  "issue": 15,
+  "report": "the script refuses to process any files if the extension is uppercase, it just skips them entirely like the folder is empty",
+  "scout_file": "reverse.py",
+  "pipeline_file": "codegen/reverse/cpp_reverse.py",
+  "pipeline_line": 18,
+  "pipeline_func": "codegen/reverse/registry.py::get_compiler",
+  "confirmed": false,
+  "why": "can_handle matches extensions case-sensitively - 'filename.endswith((\".cpp\", \".cc\", \".cxx\", \".h\", \".hpp\"))' - and every sibling compiler does the same"
+ },
+ {
+  "issue": 16,
+  "report": "the wildcard dot operator matches everything except when the text has a line break, then it stops completely",
+  "scout_file": "regex.cpp",
+  "pipeline_file": "regex_test.py",
+  "pipeline_line": 1,
+  "pipeline_func": "regex_test.py::ParsePrimary",
+  "confirmed": false,
+  "why": "Cannot verify: the shortlist names only regex_test.py functions (Step, RunRegexMatch, CompileRegex, ParsePrimary, Patch, ...) and the prompt contains "
+ },
+ {
+  "issue": 17,
+  "report": "the verifier script crashes trying to parse raw newline characters from the parser file",
+  "scout_file": "check_tokens.py",
+  "pipeline_file": "fix_grammars.py",
+  "pipeline_line": 17,
+  "pipeline_func": "fix_grammars.py::fix_string",
+  "confirmed": false,
+  "why": "process() sends the container itself into fix_string when a value is a list ('elif isinstance(obj, list): return fix_string(obj)'), and fix_string sta"
+ },
+ {
+  "issue": 18,
+  "report": "every time i run the patch script it deletes all the existing rules and only keeps the new ones",
+  "scout_file": "patch_grammars.py",
+  "pipeline_file": "codegen/local_fix_store.py",
+  "pipeline_line": 23,
+  "pipeline_func": "codegen/smart_patcher.py::apply_patches",
+  "confirmed": false,
+  "why": "_save_store opens the store with mode 'w' and json.dumps whatever dict it is handed, so the file is a full replacement, not a merge - whatever the cal"
+ },
+ {
+  "issue": 19,
+  "report": "trying to do a remainder calculation just says unknown operator and fails",
+  "scout_file": "ast_eval.cpp",
+  "pipeline_file": "parser/tokenizer.py",
+  "pipeline_line": 932,
+  "pipeline_func": "parser/tokenizer.py::_tokenize_content",
+  "confirmed": false,
+  "why": "'%' can only become a token at line 932, 'if ch in self.ONE_CHAR_OPS' - the two-char table is checked first and neither table is visible. The parser i"
+ },
+ {
+  "issue": 20,
+  "report": "functions are just outputting the variable name at the end instead of actually returning it, so they all return None",
+  "scout_file": "generator.py",
+  "pipeline_file": "codegen/generator.py",
+  "pipeline_line": 1030,
+  "pipeline_func": "codegen/generator.py::_gen_return",
+  "confirmed": false,
+  "why": "The whole return statement text comes from the grammar: _gen_return formats templates['return_stmt'] with the expression as 'value' and adds no keywor"
+ }
+]

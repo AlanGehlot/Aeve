@@ -61,7 +61,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import code2english as c2e  # noqa: E402
 import c2e_scm  # noqa: E402
 
-SCHEMA = 9   # + numeric literals consumed whole (no fake `_000_000` names)
+SCHEMA = 13  # + per-language lexer/alphabet; declared_in via tree-sitter
+#: was 11  # + SPiece / NumTok tags, numctx, `;` as punct, end-of-line contexts
 #: BUMP THIS WHENEVER A TABLE IS ADDED, not only when the tokeniser changes.
 #: `swapctx` and `omitctx` were added without bumping it, so a cache written
 #: before they existed loaded cleanly, both tables came back EMPTY, and every
@@ -91,15 +92,124 @@ SCHEMA = 9   # + numeric literals consumed whole (no fake `_000_000` names)
 #:
 #: The literal is now consumed whole, so it becomes one `#num` and nothing
 #: leaks into the names.
-_TOK = re.compile(r"""
-      (?P<name>[A-Za-z_][A-Za-z0-9_]*)
-    | (?P<num>0[xXoObB][0-9a-fA-F_]+
-        |\d[\d_]*\.?[\d_]*(?:[eE][-+]?\d[\d_]*)?[jJ]?)
-    | (?P<str>"[^"\n]*"|'[^'\n]*')
-    | (?P<op>\*\*=|//=|>>=|<<=|\*\*|//|<<|>>|<=|>=|==|!=|\+=|-=|\*=|/=|->|:=
-        |[-+*/%<>=!&|^~])
-    | (?P<punct>[()\[\]{}:,.])
-""", re.X)
+#: ONE ALPHABET PER LANGUAGE, NOT ONE PER PROCESS.
+#:
+#: `_TOK` was a hand-written C-family regex and `KEYWORD`/`PUNCT`/`SWAPPABLE`
+#: were module globals read from ONE `highlights.scm` at import. Measured on a
+#: TypeScript corpus with the Python alphabet loaded:
+#:
+#:     =>   ->  '=' '>'      an arrow function read as assignment + comparison
+#:     ===  ->  '==' '='     strict equality read as equality + assignment
+#:     ??   ->  (dropped)    '?' matched no group at all
+#:     `x`  ->  bare words   template literals were not strings
+#:     export, const, let, interface -> `ident` at weight 1.0, not `keyword`
+#:                                      at 0.25 -- inverted, not merely missing
+#:
+#: So the lexer is built FROM the grammar too. typescript's highlights.scm
+#: yields 54 operators (`===`, `!==`, `=>`, `??`, `??=`, `>>>=`, `&&=`) and 24
+#: punctuation marks (`?`, `?.`, `${`) -- none of which any hand-written list
+#: here contained.
+#:
+#: OPERATORS AND PUNCTUATION LEX AS ONE GROUP, LENGTH-SORTED. They overlap
+#: between languages -- C++ calls `,` an operator, Rust calls `->` and `=>`
+#: punctuation -- so two groups would race. One alternation, longest first, so
+#: `===` wins over `==` over `=`. They are still CLASSIFIED apart, by
+#: `tok_class`, which asks `t in PUNCT`.
+_FALLBACK_OPS = (r"\*\*=|//=|>>=|<<=|\*\*|//|<<|>>|<=|>=|==|!=|\+=|-=|\*=|/=|->|:="
+                 r"|[-+*/%<>=!&|^~]|[()\[\]{}:,.;]")
+_NUM = (r"0[xXoObB][0-9a-fA-F_]+"
+        r"|\d[\d_]*\.?[\d_]*(?:[eE][-+]?\d[\d_]*)?[jJ]?")
+#: Single-line for quotes, multi-line for backticks -- a template literal
+#: legitimately spans lines and a mis-anchored `.*?` would swallow to the next
+#: quote of ANY kind.
+#:
+#: AND THE BACKTICK IS PER-LANGUAGE. Adding it unconditionally changed 970 of
+#: 32,686 Python lines: backtick-quoted prose in a docstring (`render_block`,
+#: `conversation_id`) became `#str` and its identifier was lost. Python has no
+#: backtick string. Whether a grammar does is asked of the grammar -- a node
+#: kind whose name says `template`, matched on the grammar author's own word,
+#: the same way `tsgraph` derives function and class kinds.
+_STR_BASE = r'"[^"\n]*"|\'[^\'\n]*\''
+_STR_TEMPLATE = _STR_BASE + r'|`[^`]*`'
+_HAS_TMPL = {}
+
+
+def _templates(lang):
+    if lang in _HAS_TMPL:
+        return _HAS_TMPL[lang]
+    ok = False
+    try:
+        import tree_sitter_language_pack as tslp
+        L = tslp.get_language(lang)
+        ok = any("template" in (L.node_kind_for_id(i) or "")
+                 for i in range(L.node_kind_count))
+    except Exception:                                          # noqa: BLE001
+        ok = False
+    _HAS_TMPL[lang] = ok
+    return ok
+
+
+def _tok_re(ops_punct, templates=False):
+    body = "|".join(re.escape(o) for o in
+                    sorted(ops_punct, key=len, reverse=True)) or _FALLBACK_OPS
+    return re.compile(
+        r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)"
+        r"|(?P<num>" + _NUM + r")"
+        r"|(?P<str>" + (_STR_TEMPLATE if templates else _STR_BASE) + r")"
+        r"|(?P<op>" + body + r")")
+
+
+_RULES = {}
+_FELL_BACK = {}          # ext -> count, so a corpus that is 40% unrecognised shows
+
+
+class _Rules:
+    __slots__ = ("lang", "KEYWORD", "PUNCT", "SWAPPABLE", "OMITTABLE", "TOK")
+
+
+def _rules_for(path=None):
+    """The alphabet for one file, cached by LANGUAGE (not extension: `.ts`,
+    `.mts` and `.cts` are one grammar, `.tsx` is another)."""
+    #: NO PATH means a query, and a query gets the default language. An
+    #: UNKNOWN EXTENSION is a different thing entirely and must NOT inherit
+    #: it: handing a `.md` Python's keyword set is the same bug this whole
+    #: change exists to remove, only quieter. It gets the neutral alphabet --
+    #: everything is an identifier -- and is counted.
+    lang = None
+    if path:
+        ext = os.path.splitext(str(path))[1].lower()
+        try:
+            import tsgraph
+            lang = tsgraph.EXT2LANG.get(ext)
+        except Exception:                                      # noqa: BLE001
+            lang = None
+        if lang is None:
+            _FELL_BACK[ext or "(no extension)"] = \
+                _FELL_BACK.get(ext or "(no extension)", 0) + 1
+            lang = ""                       # the neutral alphabet, not python
+    else:
+        lang = os.environ.get("C2E_LANG", "python")
+    r = _RULES.get(lang)
+    if r is not None:
+        return r
+    r = _Rules()
+    r.lang = lang
+    L = c2e_scm.load(lang) if lang else None
+    if L is None:
+        #: NO GRAMMAR IS NOT A CRASH. Per-file, an unparsed extension has to
+        #: degrade to "everything is an identifier", never raise mid-build.
+        _FELL_BACK[lang] = _FELL_BACK.get(lang, 0) + 1
+        r.KEYWORD, r.PUNCT, r.SWAPPABLE, r.OMITTABLE = set(), set(), set(), set()
+        r.TOK = _tok_re(())
+    else:
+        kw = {k for k in L.keywords if k.isalpha()}
+        r.KEYWORD = kw | L.words
+        r.PUNCT = set(L.punct)
+        r.SWAPPABLE = set(L.operators) | L.words
+        r.OMITTABLE = set(kw)
+        r.TOK = _tok_re(set(L.operators) | set(L.punct), _templates(lang))
+    _RULES[lang] = r
+    return r
 
 #: A KEY-SHAPED STRING LITERAL IS A NAME, NOT A WILDCARD.
 #:
@@ -178,6 +288,17 @@ if LANG is None:                                              # pragma: no cover
 
 #: Multi-word entries ("is not", "not in") are phrases the highlighter groups;
 #: the tokeniser sees their parts, so only single words are kept.
+#: THE GLOBALS ARE NOW THE CORPUS UNION, NOT ONE LANGUAGE.
+#:
+#: Classification of a token FROM A FILE is per-file (`_rules_for`). But two
+#: things cannot be: the query side -- `scope_of` filters the USER'S words and
+#: no file is in scope -- and `Web.STRUCTURE`, which is used as a fixed-width
+#: alphabet (`len(out) < 3 + len(self.STRUCTURE)`), so a per-file STRUCTURE
+#: would mean per-file vector dimensions and nothing would compare.
+#:
+#: Both want the same answer: is this token structure in ANY language this
+#: corpus contains. `Web.build` unions in each language it meets; the seed is
+#: the default so a query still works before any corpus is loaded.
 _KW = {k for k in LANG.keywords if k.isalpha()}
 KEYWORD = _KW | LANG.words
 PUNCT = set(LANG.punct)
@@ -371,7 +492,7 @@ def _strip(src: str) -> str:
 _NOISE = {"the", "an", "of", "to", "it", "its"}
 
 
-def declared_in(src: str):
+def declared_in(src: str, path=None):
     """REAL CONTAINMENT, FROM THE PARSE TREE.
 
     `scope`/`owner` crossed every scope word with every token in the file --
@@ -388,7 +509,38 @@ def declared_in(src: str):
 
     Falls back to {} for a file that does not parse -- a real corpus always has
     some, and the token index never depended on parsing.
+
+    EVERY GRAMMAR, NOT JUST PYTHON. `_ast.parse` is Python's parser, and this
+    function is where `contains`/`container` come from -- so on a TypeScript
+    corpus it raised on the first file, returned {} for all 1450, and the
+    whole containment channel of the ranker was off with nothing to say so.
+    `linker` answers the same question from the parse tree of whatever
+    language the file is in; the Python parser stays as the fallback for a
+    file whose extension has no grammar.
     """
+    if path:
+        try:
+            import linker as _lk
+            import tsgraph as _ts
+            parser, lang = _ts.parser_for(path)
+            if parser is not None:
+                raw = src.encode("utf-8", "replace") if isinstance(src, str) \
+                    else src
+                fk, ck, _d = _ts.kinds_for(lang)
+                scopes = {}
+                _lk._Walk(path, raw, fk, ck, scopes).walk(
+                    parser.parse(raw).root_node)
+                out = {}
+                for _q, sc in scopes.items():
+                    if sc.kind == "module":
+                        continue
+                    v = {w.lower() for w in (sc.defines | sc.attrs)
+                         if len(w) > 1}
+                    if v:
+                        out.setdefault(sc.name.lower(), set()).update(v)
+                return out
+        except Exception:                                     # noqa: BLE001
+            pass
     try:
         tree = _ast.parse(src)
     except Exception:                                         # noqa: BLE001
@@ -438,6 +590,95 @@ def split_ident(name: str):
             if len(p) > 2 and p not in _NOISE and p not in KEYWORD]
 
 
+#: TWO KINDS OF TOKEN CARRY A TAG. Both are plain `str` for every purpose that
+#: matches, hashes, pickles or prints them -- `SPiece("not") == "not"`, and
+#: `NumTok("1") == "#num"` -- so nothing that lands, composes or indexes
+#: changes. Only `oddity` looks at the tag.
+#:
+#: SPiece: a WORD PIECE THAT CAME OUT OF A STRING LITERAL.
+#:
+#: `"NOT": "NOT",` in a keyword table used to put the token `not` into the
+#: stream twice, between `#str` and `:` -- a context the corpus never writes
+#: `not` in. `oddity` then scored the line as a MISSING-TOKEN anomaly at
+#: p=0.00, twice, and a 700-line keyword table summed to 1,185 points of
+#: "anomaly" and took rank 1 on a report about a C++ string length. Measured
+#: on L2D: oddity was 95% of the winners' score, and most of it was this.
+#: Dropping the piece instead costs the match (`'return'` in a grammar table
+#: IS what a report about returning is about): three cases lost 10-40 ranks.
+#: So the piece stays in the stream for matching and is tagged as prose for
+#: the syntax statistics: it never forms a swap/omit context and is never
+#: tested as a swappable or omittable token.
+#:
+#: NumTok: A NUMERIC LITERAL THAT REMEMBERS ITS VALUE.
+#:
+#: `#num` erases the one thing a constant bug changes. `int str_len = 0;`
+#: and `int str_len = 1;` tokenise identically, so `oddity` had nothing to
+#: ask. The value rides on the token (`.val`) and `numctx` records which
+#: values the corpus writes between the same two neighbours -- `= 0 ;`
+#: fifty-eight times, `= 1 ;` eight -- so a rare value in a habitual slot is
+#: a surprise like any other. Values are compared as written, lowercased.
+class SPiece(str):
+    """A word piece lifted out of a string literal. See above."""
+    __slots__ = ()
+
+
+class CapKw(str):
+    """A keyword-spelled token that was written with a CAPITAL letter in the
+    source -- `Exec(`, `Type`, `Match` -- which no keyword ever is. Lowercased
+    like every other name so it lands and matches as before, and tagged so
+    the syntax statistics never test it as a keyword."""
+    __slots__ = ()
+
+
+class CasedName(str):
+    """A name token, lowercased, that REMEMBERS how it was written.
+
+    `split_ident` finds a camelCase seam with `([a-z0-9])([A-Z])` -- and was
+    handed a token the tokeniser had already lowercased, so the seam was gone
+    before it looked. Python never showed it: `async_setup_entry` splits on
+    `_`, which survives `.lower()`. TypeScript, Java, C#, Kotlin and Swift are
+    camelCase, and on a 50-file TypeScript corpus `whole` held 165 word ->
+    identifier links for a 5,434-token vocabulary -- `useState` never reached
+    `state`, `handleTranscription` never reached `transcription`, so the whole
+    English->code seam had nothing to land on.
+    """
+    __slots__ = ("orig",)
+
+    def __new__(cls, low, orig):
+        o = str.__new__(cls, low)
+        o.orig = orig
+        return o
+
+    def __reduce__(self):
+        return (CasedName, (str(self), self.orig))
+
+
+class NumTok(str):
+    """`#num`, with the literal it stands for in `.val`."""
+    __slots__ = ("val",)
+
+    def __new__(cls, text):
+        o = str.__new__(cls, "#num")
+        o.val = str(text).lower().replace("_", "")
+        return o
+
+    def __reduce__(self):
+        return (NumTok, (self.val,))
+
+
+_KWALL = frozenset(KEYWORD) | frozenset(LANG.words)
+
+
+#: The identifiers inside a `${ ... }` interpolation.
+_INTERP = re.compile(r"\$\{[^}]*?([A-Za-z_][A-Za-z0-9_]*)")
+
+
+def _ctxtok(t):
+    """What a token counts as when it is a NEIGHBOUR in a context key: a
+    string piece is the string it came from, not a word in the syntax."""
+    return "#str" if isinstance(t, SPiece) else str(t)
+
+
 def file_tokens(path: str):
     """The token STREAM of one file, in order. Order is the whole point."""
     try:
@@ -449,44 +690,77 @@ def file_tokens(path: str):
     # vocabulary, and the generator duly composed "foundation author : #str".
     # Prose about code is not code, and this web is supposed to be the second.
     src = _strip(src)
-    for m in _TOK.finditer(src):
+    _R = _rules_for(path)
+    for m in _R.TOK.finditer(src):
         kind, tok = m.lastgroup, m.group()
         if kind == "name":
             low = tok.lower()
             if low not in _NOISE:
-                yield low
-        elif kind == "op" or kind == "punct":
+                if low != tok and low in _KWALL:
+                    yield CapKw(low)
+                elif low != tok:
+                    yield CasedName(low, tok)      # camelCase seam preserved
+                else:
+                    yield low
+        elif kind == "op":          # operators AND punctuation, one group now
             yield tok
         elif kind == "num":
-            yield "#num"        # normalised: which number is noise, that there
+            yield NumTok(tok)   # normalised: which number is noise, that there
         elif kind == "str":     # IS a literal is not
             yield "#str"
             inner = tok[1:-1]
+            #: A TEMPLATE'S ${...} HOLDS REAL REFERENCES. Swallowing the whole
+            #: literal would delete them; leaking them raw (what the old lexer
+            #: did, having no backtick rule) put `hi` and `{` in the vocabulary.
+            #: Same answer as `_STRKEY`: the literal is `#str` AND its names
+            #: are names.
+            if tok[0] == "`":
+                for pc in _INTERP.findall(inner):
+                    if len(pc) > 2 and pc.lower() not in _NOISE:
+                        yield SPiece(pc.lower())
             if _STRKEY.match(inner):
                 for pc in inner.lower().replace(".", " ").replace("-", " ").split():
                     if len(pc) > 2 and pc not in _NOISE:
-                        yield pc
+                        yield SPiece(pc)
 
 
-def line_tokens(text: str):
-    """Same tokenisation, for an arbitrary slice of source."""
-    for m in _TOK.finditer(text):
+def line_tokens(text: str, path=None):
+    """Same tokenisation, for an arbitrary slice of source.
+
+    `path` picks the alphabet. Without one the default language is used --
+    correct for a query, and for a caller that has no file it is the only
+    thing available."""
+    for m in _rules_for(path).TOK.finditer(text):
         kind, tok = m.lastgroup, m.group()
         if kind == "name":
             low = tok.lower()
             if low not in _NOISE:
-                yield low
-        elif kind == "op" or kind == "punct":
+                if low != tok and low in _KWALL:
+                    yield CapKw(low)
+                elif low != tok:
+                    yield CasedName(low, tok)      # camelCase seam preserved
+                else:
+                    yield low
+        elif kind == "op":          # operators AND punctuation, one group now
             yield tok
         elif kind == "num":
-            yield "#num"
+            yield NumTok(tok)
         elif kind == "str":
             yield "#str"
             inner = tok[1:-1]
+            #: A TEMPLATE'S ${...} HOLDS REAL REFERENCES. Swallowing the whole
+            #: literal would delete them; leaking them raw (what the old lexer
+            #: did, having no backtick rule) put `hi` and `{` in the vocabulary.
+            #: Same answer as `_STRKEY`: the literal is `#str` AND its names
+            #: are names.
+            if tok[0] == "`":
+                for pc in _INTERP.findall(inner):
+                    if len(pc) > 2 and pc.lower() not in _NOISE:
+                        yield SPiece(pc.lower())
             if _STRKEY.match(inner):
                 for pc in inner.lower().replace(".", " ").replace("-", " ").split():
                     if len(pc) > 2 and pc not in _NOISE:
-                        yield pc
+                        yield SPiece(pc)
 
 
 #: THE PHRASE->CODE-SHAPE TABLES ARE GONE (`SHAPE`, `INTENT`, `intent_for`,
@@ -593,10 +867,49 @@ def get_ts_query(lang):
         return None
 
 def polyglot_func_map(src, path=None):
-    """{line index (0-based): innermost def/class name} using tree-sitter."""
+    """{line index (0-based): innermost def/class name} using tree-sitter.
+
+    THE QUERY FILES ARE NOT A COMPLETE ANSWER, AND FAIL SILENTLY.
+
+    `cpp/locals.scm` captures a method DECLARATION -- `(field_declaration
+    (function_declarator (field_identifier)))` -- and has no pattern for a
+    `function_definition` with a body inside a `struct`, which is how a great
+    deal of C++ is written. Measured: `brainfuck.cpp` 0 of 189 lines attributed,
+    `ast_eval.cpp` 0 of 262, `regex.cpp` 0 of 279. The indentation fallback
+    then returns nothing too, because those languages are not indented into
+    blocks. A file with no attributed lines yields no candidate functions at
+    all, so the bug in it is not ranked badly -- it cannot be found.
+
+    So when the query answers with nothing, walk the parse tree directly.
+    Node TYPES are the stable part across grammars; the query files are a
+    per-language artefact maintained for editor highlighting.
+    """
     if not src: return {}
     fallback = func_map(src)
     if not path: return fallback
+
+    def _best(fb, walk):
+        #: A DICT OF EMPTY STRINGS IS TRUTHY. `fallback or walk()` therefore
+        #: never called the walk: the indentation map returns one entry per
+        #: non-blank line, all of them "" for a brace language, and Python
+        #: short-circuits on the dict rather than on whether it NAMED anything.
+        #: The test has to be "did it attribute a line", not "is it non-empty".
+        #: WHICHEVER ATTRIBUTES MORE. "Did it name anything at all" is too
+        #: weak: `faang.cpp`'s query answered with a single `default` label
+        #: covering 2 lines of 35, which passed that test and hid a walk that
+        #: covers the file. Coverage is the honest comparison, and where the
+        #: query really is better it wins on the same measure.
+        nb = sum(1 for v in fb.values() if v)
+        w = walk()
+        nw = sum(1 for v in w.values() if v)
+        return w if nw > nb else fb
+
+    def _tree_walk():
+        try:
+            import tsgraph
+            return tsgraph.func_map(path, src_text="\n".join(src))
+        except Exception:                                       # noqa: BLE001
+            return {}
     
     import os
     ext = os.path.splitext(path)[1].lower()
@@ -608,10 +921,12 @@ def polyglot_func_map(src, path=None):
         '.cs': 'c_sharp', '.swift': 'swift', '.kt': 'kotlin'
     }
     lang = ext_to_lang.get(ext)
-    if not lang: return fallback
+    if not lang:
+        return _best(fallback, _tree_walk)
         
     ts_data = get_ts_query(lang)
-    if not ts_data: return fallback
+    if not ts_data:
+        return _best(fallback, _tree_walk)
     parser, query = ts_data
         
     text = "\n".join(src).encode('utf-8')
@@ -620,7 +935,7 @@ def polyglot_func_map(src, path=None):
         tree = parser.parse(text)
         cursor = tree_sitter.QueryCursor(query)
     except Exception:
-        return fallback
+        return _best(fallback, _tree_walk)
     
     scopes = []
     defs = []
@@ -634,7 +949,8 @@ def polyglot_func_map(src, path=None):
                 elif cap_name in ("local.definition.function", "local.definition.method", "local.definition.class"):
                     defs.append(node)
                 
-    if not defs: return fallback
+    if not defs:
+        return _best(fallback, _tree_walk)
         
     def_to_scope = {}
     for d_node in defs:
@@ -662,6 +978,28 @@ def polyglot_func_map(src, path=None):
         for i in range(start_line, end_line + 1):
             m[i] = name
             
+    #: A QUERY THAT MATCHED BUT NAMED NOTHING IS THE SAME FAILURE AS NO QUERY.
+    #: `cpp/locals.scm` finds scopes and definitions, then attributes zero
+    #: lines because the definitions it knows about are declarations without
+    #: bodies. Check the OUTCOME, not whether the query ran.
+    #:
+    #: AND FILL, DO NOT REPLACE. Where the query DID name something it is kept
+    #: exactly as before -- the Python path is validated and must not move --
+    #: but a line it left unattributed belongs to no candidate and can never be
+    #: returned by any stage. The tree walk names those: a module-level binding
+    #: by what it binds, and the rest `<module>`. Strictly additive.
+    walked = None
+    if not any(m.values()):
+        walked = _tree_walk()
+        if any(walked.values()):
+            return walked
+    if any(not v for v in m.values()) or len(m) < len(src):
+        if walked is None:
+            walked = _tree_walk()
+        for i, name in walked.items():
+            if name and not m.get(i):
+                m[i] = name
+
     for i in range(len(src)):
         if i not in m:
             m[i] = ""
@@ -742,6 +1080,9 @@ class Web:
         self.adj: dict = defaultdict(Counter)     # ordered: a -> b
         self.cooc: dict = defaultdict(Counter)    # unordered, windowed
         self.part: dict = defaultdict(set)        # identifier -> word pieces
+        #: Which languages this corpus actually contains -- the union above is
+        #: widened once per language, not once per file.
+        self.langs: set = set()
         self.whole: dict = defaultdict(set)       # word piece -> identifiers
         self._bridge: dict = {}
         #: file index -> {line: enclosing def name}. Built lazily by `func_of`
@@ -815,6 +1156,10 @@ class Web:
         self.swapctx: dict = defaultdict(Counter)
         #: (prev, next) -> {omitted token: n, GAP: n}
         self.omitctx: dict = defaultdict(Counter)
+        #: (prev, next) -> {numeric literal as written: n}
+        self.numctx: dict = defaultdict(Counter)
+        #: keywords this corpus demonstrably uses as identifiers (see build)
+        self.kw_ident: set = set()
         self._cooc_built = True
         self.corpus_sig = ""
         # LINES, STORED AS SEQUENCES.
@@ -862,6 +1207,17 @@ class Web:
                 raw = open(f, encoding="utf-8", errors="replace").read()
             except Exception:                                 # noqa: BLE001
                 continue
+            #: THE CORPUS UNION. A token is structure if it is structure in
+            #: ANY language this repository contains -- which is the question
+            #: `scope_of` asks of a query word, and the alphabet
+            #: `Web.STRUCTURE` has to be fixed-width over.
+            _r = _rules_for(f)
+            if _r.lang not in self.langs:
+                self.langs.add(_r.lang)
+                KEYWORD.update(_r.KEYWORD); PUNCT.update(_r.PUNCT)
+                SWAPPABLE.update(_r.SWAPPABLE); OMITTABLE.update(_r.OMITTABLE)
+                Web.STRUCTURE = tuple(sorted(set(Web.STRUCTURE) | _r.KEYWORD
+                                             | _r.SWAPPABLE))
             sig = hashlib.sha1(raw.encode("utf-8", "replace")).hexdigest()[:16]
             sigs.append(f"{f}|{sig}")
             got = fc.get(f)
@@ -869,9 +1225,9 @@ class Web:
                 cached_seqs, cached_decl = got[1], got[2]
                 hits += 1
             else:
-                cached_seqs = [tuple(line_tokens(t))
+                cached_seqs = [tuple(line_tokens(t, f))
                                for t in _strip(raw).splitlines()]
-                cached_decl = {k: v for k, v in declared_in(raw).items()}
+                cached_decl = {k: v for k, v in declared_in(raw, f).items()}
                 if use_cache:
                     fc[f] = (sig, cached_seqs, cached_decl)
                 misses += 1
@@ -880,32 +1236,6 @@ class Web:
                 seen_here.update(seq)
             for t in seen_here:
                 self.df[t] += 1
-            for seq in cached_seqs:
-                for i in range(1, len(seq) - 1):
-                    # THE EXACT NEIGHBOUR PAIR IS TOO SPECIFIC TO FIRE.
-                    #
-                    # Measured: of twenty planted bugs, ELEVEN target lines had
-                    # no swappable position with any context at all, and of the
-                    # nine that did, four had support 0 and three had 5-14
-                    # against a min_seen of 8. `len ( steps ) <= #num` keys on
-                    # the literal pair `(")", "#num")`, which the corpus has
-                    # usually never written. Loosening the PROBABILITY gate
-                    # twenty-fold moved the ceiling 2/20 -> 3/20, because the
-                    # limit was never the threshold; it was that the context
-                    # was empty and the test was skipped.
-                    #
-                    # So each position is also counted against its LEFT
-                    # neighbour alone and its RIGHT neighbour alone. `oddity`
-                    # backs off to those when the pair has no habit, which is
-                    # most of the time.
-                    if seq[i] in SWAPPABLE:
-                        self.swapctx[(seq[i - 1], seq[i + 1])][seq[i]] += 1
-                        self.swapctx[(seq[i - 1], "*")][seq[i]] += 1
-                        self.swapctx[("*", seq[i + 1])][seq[i]] += 1
-                    if seq[i] in OMITTABLE:
-                        self.omitctx[(seq[i - 1], seq[i + 1])][seq[i]] += 1
-                        self.omitctx[(seq[i - 1], "*")][seq[i]] += 1
-                        self.omitctx[("*", seq[i + 1])][seq[i]] += 1
             for li, seq in enumerate(cached_seqs):
                 if seq:
                     lid = len(self.lines)
@@ -962,9 +1292,9 @@ class Web:
                     self.adj[tok][stream[i + 1]] += 1
                 if tok[0].isalpha() and tok not in seen_split:
                     seen_split.add(tok)
-                    for pcs in split_ident(tok):
+                    for pcs in split_ident(getattr(tok, "orig", tok)):
                         if pcs != tok:
-                            self.whole[pcs].add(tok)
+                            self.whole[pcs].add(str(tok))
             # CO-OCCURRENCE IS QUADRATIC IN THE WINDOW AND UNUSED BY --select.
             #
             # 24 tokens is 276 pairs per window, ~5.1 million entries on
@@ -999,6 +1329,57 @@ class Web:
         # directory is the worst offender -- every path starts with it, so it
         # is a scope word matching every file, and it silently made "restrict
         # to the named scope" a no-op in the first measurement of this.
+        #: A "KEYWORD" THIS CORPUS USES AS A NAME IS NOT A KEYWORD HERE.
+        #:
+        #: `OMITTABLE` is read off Python's highlights.scm and contains `type`,
+        #: `match`, `exec`, `print`, `case` -- soft keywords and builtins that
+        #: are ordinary identifiers in C++ (`int type;`, `Exec(ip, dp)`) and in
+        #: plenty of Python (`match.group(1)`). Testing them as omittable
+        #: keywords produced 1,087 "inserted keyword" surprises on 8,905 lines,
+        #: nearly all of them `node.type` and `Exec(`. The corpus says which
+        #: they are: a keyword never follows `.` and is never followed by `,`
+        #: `;` `=` or `)`, so a token seen there three times is a name.
+        ident_pos = Counter()
+        for _fi, _li, seq in self.lines:
+            for i, t in enumerate(seq):
+                if t in OMITTABLE and not isinstance(t, (SPiece, CapKw)):
+                    if (i > 0 and seq[i - 1] == ".") or (
+                            i + 1 < len(seq) and seq[i + 1] in (",", ";", "=", ")")):
+                        ident_pos[t] += 1
+        self.kw_ident = {t for t, n in ident_pos.items() if n >= 3}
+        omit_ok = OMITTABLE - self.kw_ident
+        #: THE CONTEXT TABLES, built over the whole corpus once every line is
+        #: in. THE LAST TOKEN OF A LINE HAS A CONTEXT TOO: `range(1, n-1)`
+        #: never looked at it, so `x = 1` -- a literal at the end of the line,
+        #: the commonest shape a constant bug has -- was outside every table.
+        #: The right neighbour of the last token is the end of the line, `$`.
+        #:
+        #: THE EXACT NEIGHBOUR PAIR IS TOO SPECIFIC TO FIRE. Measured: of
+        #: twenty planted bugs, ELEVEN target lines had no swappable position
+        #: with any context at all. So each position is also counted against
+        #: its LEFT neighbour alone and its RIGHT neighbour alone, and
+        #: `oddity` backs off to those when the pair has no habit.
+        for _fi, _li, seq in self.lines:
+            for i in range(1, len(seq)):
+                t = seq[i]
+                if isinstance(t, SPiece):
+                    continue          # prose inside a string, not syntax
+                l = _ctxtok(seq[i - 1])
+                r = _ctxtok(seq[i + 1]) if i + 1 < len(seq) else "$"
+                if isinstance(t, CapKw):
+                    continue          # `Exec(`: a name spelled like a keyword
+                if t in SWAPPABLE:
+                    self.swapctx[(l, r)][t] += 1
+                    self.swapctx[(l, "*")][t] += 1
+                    self.swapctx[("*", r)][t] += 1
+                if t in omit_ok:
+                    self.omitctx[(l, r)][t] += 1
+                    self.omitctx[(l, "*")][t] += 1
+                    self.omitctx[("*", r)][t] += 1
+                if isinstance(t, NumTok):
+                    self.numctx[(l, r)][t.val] += 1
+                    self.numctx[(l, "*")][t.val] += 1
+                    self.numctx[("*", r)][t.val] += 1
         # A context seen twice is a coincidence. Keep the ones the codebase
         # has actually made a habit of.
         for k in [k for k, c in self.swapctx.items() if sum(c.values()) < 8]:
@@ -1009,11 +1390,20 @@ class Web:
         # the gap is counted just for those.
         for _fi, _li, seq in self.lines:
             for i in range(len(seq) - 1):
-                for k in ((seq[i], seq[i + 1]), (seq[i], "*"), ("*", seq[i + 1])):
+                #: A PIECE OF A STRING IS NOT A GAP IN THE SYNTAX. The pair
+                #: (`#str`, `:`) in `"NOT": "NOT",` is the string itself; its
+                #: pieces sit between the two in the stream and must not be
+                #: read as "the corpus wrote nothing here".
+                if isinstance(seq[i], SPiece) or isinstance(seq[i + 1], SPiece):
+                    continue
+                l, r = _ctxtok(seq[i]), _ctxtok(seq[i + 1])
+                for k in ((l, r), (l, "*"), ("*", r)):
                     if k in self.omitctx:
                         self.omitctx[k][GAP] += 1
         for k in [k for k, c in self.omitctx.items() if sum(c.values()) < 12]:
             del self.omitctx[k]
+        for k in [k for k, c in self.numctx.items() if sum(c.values()) < 8]:
+            del self.numctx[k]
         n_f = max(1, len(self.files))
         for sw in [s for s, fs in self.scope_files.items()
                    if len(fs) / n_f > 0.2]:
@@ -1103,6 +1493,8 @@ class Web:
                 # are not stored because they are not built in this mode.
                 "swapctx": {k: dict(v) for k, v in self.swapctx.items()},
                 "omitctx": {k: dict(v) for k, v in self.omitctx.items()},
+                "numctx": {k: dict(v) for k, v in self.numctx.items()},
+                "kw_ident": sorted(self.kw_ident),
                 "df": self.df,
                 "contains": dict(self.contains),
                 "container": dict(self.container),
@@ -1119,7 +1511,7 @@ class Web:
             raise ValueError("schema changed")
         # A cache missing a table is worse than no cache: everything that reads
         # it silently scores zero. Refuse it.
-        for req in ("lines", "lindex", "whole", "swapctx", "omitctx", "df"):
+        for req in ("lines", "lindex", "whole", "swapctx", "omitctx", "numctx", "df"):
             if req not in d:
                 raise ValueError(f"cache predates {req!r}; rebuilding")
         w = cls()
@@ -1134,6 +1526,9 @@ class Web:
             w.swapctx[k] = Counter(v)
         for k, v in d.get("omitctx", {}).items():
             w.omitctx[k] = Counter(v)
+        for k, v in d.get("numctx", {}).items():
+            w.numctx[k] = Counter(v)
+        w.kw_ident = set(d.get("kw_ident", ()))
         w.df = d.get("df", Counter())
         for lid, (fi, li, seq) in enumerate(w.lines):    # rebuild `post`
             for t in set(seq):
@@ -1390,6 +1785,132 @@ class Web:
                 return ctx, tot, discount
         return None, 0, 0.0
 
+    def oddity_parts(self, seq, min_seen=8, max_p=0.15, nums=True):
+        """Every position where this line disagrees with its own codebase.
+
+        Returns (parts, hits): one surprise value per surprising position and
+        `(position, token, probability, what_is_usual)` for each. `oddity`
+        reduces the parts; keeping them apart lets a caller decide whether a
+        line's disagreement is its sum, its worst position, or its rate.
+
+        THREE QUESTIONS, ONE SHAPE. For a slot between two neighbours, what
+        does the corpus usually put there?
+          omitctx  a keyword present where the corpus writes nothing, or
+                   nothing where it writes a keyword (`not`, `await`)
+          swapctx  an operator or boolean where the corpus writes another
+                   (`<=` for `<`, `true` for `false`)
+          numctx   a numeric literal where the corpus writes a different one
+                   (`= 1;` where it writes `= 0;`)
+        String pieces (`SPiece`) are prose and take part in none of them.
+        """
+        parts, hits = [], []
+        n = len(seq)
+        # WHAT IS MISSING. Checked on adjacent pairs, because the token this
+        # bug removes leaves no position behind to inspect.
+        kwi = self.kw_ident
+        # WHAT IS MISSING. Checked on adjacent pairs, because the token this
+        # bug removes leaves no position behind to inspect: between `a` and
+        # `b` the corpus usually writes a keyword, and this line does not.
+        for i in range(n - 1):
+            a, b = seq[i], seq[i + 1]
+            if isinstance(a, SPiece) or isinstance(b, SPiece):
+                continue
+            if b in OMITTABLE or a in OMITTABLE:
+                continue              # no gap here; the present check below
+            ctx, tot, disc = self._ctx(self.omitctx, _ctxtok(a), _ctxtok(b),
+                                       min_seen)
+            if not ctx:
+                continue
+            p = ctx.get(GAP, 0) / tot
+            if p <= max_p:
+                usual = max((x for x in ctx if x != GAP),
+                            key=lambda x: ctx[x], default="?")
+                hits.append((i, "(nothing)", p, usual))
+                parts.append(disc * -math.log(max(p, 1.0 / (tot + 1))))
+        # WHAT IS PRESENT THAT USUALLY IS NOT. `is None` became `is not None`:
+        # between `is` and `none` the corpus writes nothing nine times in ten.
+        #
+        # EXACT PAIR ONLY. The first version asked the backed-off question --
+        # "how often does `as` follow `)`" -- to which the answer for every
+        # keyword is "rarely", and 421 of 8,905 lines were surprises, none of
+        # them bugs. A keyword is a surprise where it sits only if the corpus
+        # has a habit for THAT slot, both neighbours known.
+        for i in range(1, n - 1):
+            t = seq[i]
+            if t not in OMITTABLE or t in kwi or isinstance(t, (SPiece, CapKw)):
+                continue
+            if isinstance(seq[i - 1], SPiece) or isinstance(seq[i + 1], SPiece):
+                continue
+            ctx = self.omitctx.get((_ctxtok(seq[i - 1]), _ctxtok(seq[i + 1])))
+            if not ctx:
+                continue
+            tot = sum(ctx.values())
+            if tot < min_seen:
+                continue
+            p = ctx.get(t, 0) / tot
+            if p <= max_p:
+                usual = max((x for x in ctx if x != t),
+                            key=lambda x: ctx[x], default="?")
+                hits.append((i, t, p, "(nothing)" if usual == GAP else usual))
+                parts.append(-math.log(max(p, 1.0 / (tot + 1))))
+        for i in range(1, n):
+            t = seq[i]
+            if isinstance(t, (SPiece, CapKw)):
+                continue
+            l = _ctxtok(seq[i - 1])
+            r = _ctxtok(seq[i + 1]) if i + 1 < n else "$"
+            if isinstance(t, NumTok):
+                if not nums:
+                    continue
+                ctx, tot, disc = self._ctx(self.numctx, l, r, min_seen)
+                if not ctx:
+                    continue
+                p = ctx.get(t.val, 0) / tot
+                usual = max(ctx, key=lambda x: ctx[x])
+                #: ONLY WHERE THE CORPUS HAS A HABIT. `c == 43`, `c == 45`,
+                #: `c == 47` in a tokenizer are each rare and none is wrong;
+                #: a value is a surprise only where one value dominates the
+                #: slot (`= 0;` in 55 of 71) and this line writes another.
+                if p <= max_p and ctx[usual] / tot >= 0.5 and usual != t.val:
+                    hits.append((i, t.val, p, usual))
+                    parts.append(disc * -math.log(max(p, 1.0 / (tot + 1))))
+                continue
+            if t not in SWAPPABLE:
+                continue
+            ctx0 = self.swapctx.get((l, r)) or {}
+            fam = [x for x in ctx0 if x in SWAPPABLE] or [t]
+            ctx, tot, disc = self._ctx(self.swapctx, l, r, min_seen, fam=fam)
+            if not ctx:
+                continue                 # the corpus has no habit here
+            p = ctx.get(t, 0) / tot
+            if p <= max_p:
+                fam2 = [x for x in ctx if x in SWAPPABLE] or fam
+                usual = max(fam2, key=lambda x: ctx.get(x, 0))
+                if usual == t:
+                    continue
+                hits.append((i, t, p, usual))
+                parts.append(disc * -math.log(max(p, 1.0 / (tot + 1))))
+        return parts, hits
+
+    @staticmethod
+    def reduce_odd(parts, seq, red="sum"):
+        """One number from a line's surprises.
+
+            sum   a long line has more room to accumulate
+            max   ONE token is wrong -- which is what a planted bug is
+            mean  average surprise per surprising position
+            rate  total surprise per token of line
+        """
+        if not parts:
+            return 0.0
+        if red == "max":
+            return max(parts)
+        if red == "mean":
+            return sum(parts) / len(parts)
+        if red == "rate":
+            return sum(parts) / max(1.0, len(seq))
+        return sum(parts)
+
     def oddity(self, seq, min_seen=8, max_p=0.15):
         """How much does this line disagree with its own codebase?
 
@@ -1402,52 +1923,8 @@ class Web:
         No query, no symptom, no vocabulary from the user. The codebase votes
         against its own outlier.
         """
-        hits, score = [], 0.0
-        # WHAT IS MISSING. Checked on adjacent pairs, because the token this
-        # bug removes leaves no position behind to inspect.
-        for i in range(len(seq) - 1):
-            ctx, tot, disc = self._ctx(self.omitctx, seq[i], seq[i + 1],
-                                       min_seen)
-            if not ctx:
-                continue
-            # BOTH DIRECTIONS. `missing_await` DELETES a token;
-            # `inverted_none_guard` INSERTS one -- `is None` became
-            # `is not None`. Only testing for the gap caught the first kind and
-            # was blind to the second, which is why an inverted guard scored
-            # oddity 0.0 while sitting in a context the corpus writes without
-            # `not` ninety per cent of the time.
-            present = None
-            for a in ctx:
-                if a != GAP and i + 1 < len(seq) and seq[i + 1] == a:
-                    present = a
-            obs = present if present else GAP
-            p = ctx.get(obs, 0) / tot
-            if p <= max_p:
-                usual = max((a for a in ctx if a != obs),
-                            key=lambda a: ctx[a], default="?")
-                shown = "(nothing)" if obs is GAP else obs
-                usual = "(nothing)" if usual == GAP else usual
-                hits.append((i, shown, p, usual))
-                score += disc * -math.log(max(p, 1.0 / (tot + 1)))
-        for i in range(1, len(seq) - 1):
-            t = seq[i]
-            if t not in SWAPPABLE:
-                continue
-            ctx0 = self.swapctx.get((seq[i - 1], seq[i + 1])) or {}
-            fam = [a for a in ctx0 if a in SWAPPABLE] or [t]
-            ctx, tot, disc = self._ctx(self.swapctx, seq[i - 1], seq[i + 1],
-                                       min_seen, fam=fam)
-            if not ctx:
-                continue                 # the corpus has no habit here
-            p = ctx.get(t, 0) / tot
-            if p <= max_p:
-                fam2 = [a for a in ctx if a in SWAPPABLE] or fam
-                usual = max(fam2, key=lambda a: ctx.get(a, 0))
-                if usual == t:
-                    continue
-                hits.append((i, t, p, usual))
-                score += disc * -math.log(max(p, 1.0 / (tot + 1)))
-        return score, hits
+        parts, hits = self.oddity_parts(seq, min_seen=min_seen, max_p=max_p)
+        return self.reduce_odd(parts, seq), hits
 
     def improbable(self, only=None, n=25, max_lines=1):
         """The lines this codebase is most surprised by, inside a scope.
