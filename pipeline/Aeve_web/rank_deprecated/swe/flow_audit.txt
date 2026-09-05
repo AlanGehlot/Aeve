@@ -1,0 +1,10 @@
+  flows                241
+  distinct structures  163  (largest identical block: 19)
+  distinct name lists  205
+  entries whose names are ALL placeholders   51
+  most common path notes  path 1x81, path 2x81, some pathx17, p1x15
+
+  WARNING: part of this file is generator filler, not a model reading an issue.
+  Those cases score on the lexical and name layers only -- the structural layer
+  is being fed a constant for them, which is exactly how 345 identical intents
+  went unnoticed. Regenerate them before believing any structural weight.

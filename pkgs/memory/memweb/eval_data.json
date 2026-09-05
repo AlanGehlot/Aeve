@@ -1,0 +1,2238 @@
+{
+ "mem10k_q_vague": [
+  [
+   "that letter from the town hall that turned up sooner than expected and we had to do the whole thing again",
+   "00216"
+  ],
+  [
+   "the chair that showed up broken and getting the money back dragged on forever",
+   "01074"
+  ],
+  [
+   "the extra screen i sent back because i went with the cheaper one and it was fine",
+   "02137"
+  ],
+  [
+   "when the guy we hired got paid two times over on the older agreement",
+   "03142"
+  ],
+  [
+   "the script that quietly ate the problem at the end bit when nothing was passed in",
+   "03840"
+  ],
+  [
+   "the embassy slot that landed on top of the work trip because everyone walked out",
+   "03899"
+  ],
+  [
+   "the chair that didn't fit but i still think i chose right",
+   "04250"
+  ],
+  [
+   "the newer person picking up the end of week duty before we all went away",
+   "06062"
+  ],
+  [
+   "the app for practising another tongue that i began again and this time kept up",
+   "07688"
+  ],
+  [
+   "the thing from the town hall that just ran out without anyone noticing",
+   "07705"
+  ],
+  [
+   "the cover renewal that got posted somewhere wrong for the other car",
+   "07767"
+  ],
+  [
+   "the cover renewal posted to the wrong place, the one in the same month as everything else",
+   "07805"
+  ],
+  [
+   "swapping the gas and electric supplier, came through fast but had to be done twice",
+   "08864"
+  ],
+  [
+   "the desk you stand at and how i reorganised things around the dark evenings",
+   "08917"
+  ],
+  [
+   "the window on the floor above that needed a bit ordered and then water everywhere",
+   "09006"
+  ],
+  [
+   "the thing that reads the files putting the inner ones in the wrong sequence on an empty input",
+   "09025"
+  ],
+  [
+   "the push that came back up on its own and nobody got told",
+   "09517"
+  ],
+  [
+   "the test machine lagging behind twice in the same week during a release",
+   "09710"
+  ],
+  [
+   "the bit that works through the backlog getting slowed on purpose with no warning",
+   "09895"
+  ],
+  [
+   "whoever was carrying the pager taking on the supplier check before we went away",
+   "09923"
+  ]
+ ],
+ "mem10k_q_anchored": [
+  [
+   "that letter from the town hall that turned up early and had to be redone, the one from when the electricity kept going off",
+   "00216"
+  ],
+  [
+   "the chair that showed up broken and the money back took ages, back when we were at the previous place and they were checking the books that morning",
+   "01074"
+  ],
+  [
+   "the extra screen i sent back for the cheaper one, the time joon was around over the long weekend",
+   "02137"
+  ],
+  [
+   "when the guy we hired got paid twice on the older deal, over at the portugal office while they were digging up the road",
+   "03142"
+  ],
+  [
+   "the script that quietly ate the problem at the tail end on empty input, the day the books were being checked at quarter end",
+   "03840"
+  ],
+  [
+   "the embassy slot clashing with the work trip because of the walkout, the one round the back that cost me a fair bit",
+   "03899"
+  ],
+  [
+   "the chair that was the wrong size but i still chose right, up on the top landing when the sun went dark",
+   "04250"
+  ],
+  [
+   "the newer person taking the end of week duty before we all went off, in the back room just as it turned frosty",
+   "06062"
+  ],
+  [
+   "the app for another tongue i started again and actually kept up, up on the sixth floor when the sun went dark",
+   "07688"
+  ],
+  [
+   "the town hall thing that ran out without anyone noticing, at the portugal office the morning they checked the books",
+   "07705"
+  ],
+  [
+   "the cover renewal posted to the wrong place for the other car, out by the depot the morning of the check",
+   "07767"
+  ],
+  [
+   "the cover renewal that went to the wrong address, round the back with hannah at quarter end",
+   "07805"
+  ],
+  [
+   "switching the gas and electric, came fast but had to be redone, round the back while the road was shut",
+   "08864"
+  ],
+  [
+   "the stand-up desk and reorganising round the dark evenings, at the old place the day of the parade",
+   "08917"
+  ],
+  [
+   "the window upstairs needing a part and then water everywhere, sixth floor in the bad weather",
+   "09006"
+  ],
+  [
+   "the thing that reads files putting inner ones out of sequence on empty input, the riverside place at quarter end",
+   "09025"
+  ],
+  [
+   "the push that came back on its own with nobody told, riverside just before it turned frosty",
+   "09517"
+  ],
+  [
+   "the test machine lagging twice in one week on a release, sixth floor as the frost came in",
+   "09710"
+  ],
+  [
+   "the backlog worker deliberately slowed with no warning, north door the day of the parade",
+   "09895"
+  ],
+  [
+   "whoever had the pager taking the supplier check before we went away, north door just before the frost",
+   "09923"
+  ]
+ ],
+ "mem10k_q_outcome": [
+  [
+   "did the thing with the town hall letter ever get settled",
+   "10001"
+  ],
+  [
+   "what happened in the end with that broken chair",
+   "10002"
+  ],
+  [
+   "did i ever get a second screen or not",
+   "10003"
+  ],
+  [
+   "did we ever get that double payment back",
+   "10004"
+  ],
+  [
+   "was the empty input thing in the script ever dealt with",
+   "10005"
+  ],
+  [
+   "did the embassy appointment work out after the clash",
+   "10006"
+  ],
+  [
+   "what did i do about the chair that was the wrong size",
+   "10007"
+  ],
+  [
+   "did the end of week duty handover actually stick",
+   "10008"
+  ],
+  [
+   "am i still doing that language practice",
+   "10009"
+  ],
+  [
+   "did the town hall thing get sorted after it lapsed",
+   "10010"
+  ],
+  [
+   "did the cover paperwork for the other car ever arrive",
+   "10011"
+  ],
+  [
+   "did they ever send the cover to the right address",
+   "10012"
+  ],
+  [
+   "did switching the energy supplier finally work",
+   "10013"
+  ],
+  [
+   "did the standing desk setup last through winter",
+   "10014"
+  ],
+  [
+   "was the upstairs window damage ever closed off",
+   "10015"
+  ],
+  [
+   "did the ordering problem on empty input get fixed",
+   "10016"
+  ],
+  [
+   "did anyone find out why the deploy kept restarting",
+   "10017"
+  ],
+  [
+   "is the test machine still falling behind",
+   "10018"
+  ],
+  [
+   "did the backlog on that worker ever clear",
+   "10019"
+  ],
+  [
+   "did the supplier review get finished",
+   "10020"
+  ]
+ ],
+ "mem10k_bridge": {
+  "00216": [
+   "council",
+   "letter",
+   "admin",
+   "early",
+   "redone",
+   "correspondence",
+   "notice"
+  ],
+  "01074": [
+   "office",
+   "chair",
+   "damaged",
+   "refund",
+   "delivery",
+   "seller",
+   "return",
+   "month"
+  ],
+  "02137": [
+   "monitor",
+   "second",
+   "returned",
+   "cheaper",
+   "option",
+   "right",
+   "call",
+   "display"
+  ],
+  "03142": [
+   "contractor",
+   "payment",
+   "billed",
+   "twice",
+   "contract",
+   "invoice",
+   "duplicate",
+   "old"
+  ],
+  "03840": [
+   "script",
+   "migration",
+   "swallowed",
+   "error",
+   "trailing",
+   "segment",
+   "empty",
+   "input"
+  ],
+  "03899": [
+   "visa",
+   "appointment",
+   "overlapped",
+   "conference",
+   "strike",
+   "travel",
+   "booking"
+  ],
+  "04250": [
+   "office",
+   "chair",
+   "wrong",
+   "size",
+   "right",
+   "call",
+   "fit",
+   "return"
+  ],
+  "06062": [
+   "contractor",
+   "new",
+   "handed",
+   "off",
+   "rotation",
+   "friday",
+   "offsite",
+   "cover"
+  ],
+  "07688": [
+   "language",
+   "app",
+   "restarted",
+   "learning",
+   "stuck",
+   "essays",
+   "practice",
+   "course"
+  ],
+  "07705": [
+   "council",
+   "letter",
+   "expired",
+   "quietly",
+   "deadline",
+   "admin",
+   "lapsed",
+   "renewal"
+  ],
+  "07767": [
+   "insurance",
+   "renewal",
+   "wrong",
+   "address",
+   "second",
+   "vehicle",
+   "posted",
+   "redone"
+  ],
+  "07805": [
+   "insurance",
+   "renewal",
+   "wrong",
+   "address",
+   "same",
+   "month",
+   "posted",
+   "redone"
+  ],
+  "08864": [
+   "utility",
+   "switch",
+   "supplier",
+   "energy",
+   "early",
+   "redone",
+   "account",
+   "transfer"
+  ],
+  "08917": [
+   "standing",
+   "desk",
+   "rebuilt",
+   "winter",
+   "dark",
+   "routine",
+   "setup",
+   "evenings"
+  ],
+  "09006": [
+   "upstairs",
+   "window",
+   "part",
+   "ordered",
+   "storm",
+   "flooded",
+   "hallway",
+   "leak"
+  ],
+  "09025": [
+   "parser",
+   "records",
+   "nested",
+   "order",
+   "ordering",
+   "empty",
+   "input",
+   "reads"
+  ],
+  "09517": [
+   "deploy",
+   "restarted",
+   "itself",
+   "release",
+   "window",
+   "alert",
+   "unnoticed"
+  ],
+  "09710": [
+   "staging",
+   "box",
+   "behind",
+   "release",
+   "window",
+   "twice",
+   "week",
+   "lag"
+  ],
+  "09895": [
+   "queue",
+   "worker",
+   "throttled",
+   "release",
+   "window",
+   "alert",
+   "backlog",
+   "slowed"
+  ],
+  "09923": [
+   "ops",
+   "call",
+   "took",
+   "over",
+   "vendor",
+   "review",
+   "offsite",
+   "rotation",
+   "pager"
+  ]
+ },
+ "mem10k_require_anchored": {
+  "00216": [
+   [
+    "council",
+    "letter",
+    "notice"
+   ],
+   [
+    "early",
+    "sooner"
+   ],
+   [
+    "power",
+    "electric",
+    "cuts",
+    "outage"
+   ]
+  ],
+  "01074": [
+   [
+    "chair",
+    "seating"
+   ],
+   [
+    "damaged",
+    "broken"
+   ],
+   [
+    "refund",
+    "money",
+    "repaid"
+   ],
+   [
+    "flat",
+    "previous",
+    "old",
+    "former"
+   ],
+   [
+    "audit",
+    "books",
+    "inspection",
+    "check"
+   ]
+  ],
+  "02137": [
+   [
+    "monitor",
+    "screen",
+    "display"
+   ],
+   [
+    "back",
+    "returned",
+    "return"
+   ],
+   [
+    "cheaper",
+    "cheap"
+   ],
+   [
+    "joon"
+   ],
+   [
+    "bank",
+    "holiday",
+    "weekend",
+    "long"
+   ]
+  ],
+  "03142": [
+   [
+    "contractor",
+    "hired",
+    "payment"
+   ],
+   [
+    "twice",
+    "two",
+    "double",
+    "billed"
+   ],
+   [
+    "porto",
+    "portugal",
+    "office"
+   ],
+   [
+    "roadworks",
+    "road",
+    "digging"
+   ]
+  ],
+  "03840": [
+   [
+    "script",
+    "migration"
+   ],
+   [
+    "error",
+    "problem",
+    "swallowed"
+   ],
+   [
+    "trailing",
+    "tail",
+    "segment",
+    "end"
+   ],
+   [
+    "empty",
+    "input"
+   ],
+   [
+    "audit",
+    "books",
+    "quarter"
+   ]
+  ],
+  "03899": [
+   [
+    "visa",
+    "embassy",
+    "appointment"
+   ],
+   [
+    "conference",
+    "work",
+    "trip"
+   ],
+   [
+    "strike",
+    "walkout"
+   ],
+   [
+    "annexe",
+    "behind",
+    "back"
+   ]
+  ],
+  "04250": [
+   [
+    "chair",
+    "seating"
+   ],
+   [
+    "wrong",
+    "size",
+    "fit"
+   ],
+   [
+    "right",
+    "call"
+   ],
+   [
+    "landing",
+    "top"
+   ],
+   [
+    "eclipse",
+    "dark",
+    "sun"
+   ]
+  ],
+  "06062": [
+   [
+    "contractor",
+    "new",
+    "newer"
+   ],
+   [
+    "rotation",
+    "friday",
+    "duty",
+    "week"
+   ],
+   [
+    "offsite",
+    "away",
+    "off"
+   ],
+   [
+    "back",
+    "room"
+   ],
+   [
+    "frost",
+    "frosty",
+    "cold"
+   ]
+  ],
+  "07688": [
+   [
+    "language",
+    "app",
+    "tongue"
+   ],
+   [
+    "restarted",
+    "again",
+    "start"
+   ],
+   [
+    "stuck",
+    "kept"
+   ],
+   [
+    "sixth",
+    "floor"
+   ],
+   [
+    "eclipse",
+    "dark",
+    "sun"
+   ]
+  ],
+  "07705": [
+   [
+    "council",
+    "letter",
+    "town",
+    "hall"
+   ],
+   [
+    "expired",
+    "quietly",
+    "ran",
+    "noticing"
+   ],
+   [
+    "porto",
+    "portugal",
+    "office"
+   ],
+   [
+    "audit",
+    "books",
+    "morning"
+   ]
+  ],
+  "07767": [
+   [
+    "insurance",
+    "cover",
+    "renewal"
+   ],
+   [
+    "wrong",
+    "address",
+    "posted"
+   ],
+   [
+    "vehicle",
+    "car",
+    "second"
+   ],
+   [
+    "depot",
+    "near"
+   ],
+   [
+    "audit",
+    "books",
+    "morning",
+    "check"
+   ]
+  ],
+  "07805": [
+   [
+    "insurance",
+    "cover",
+    "renewal"
+   ],
+   [
+    "wrong",
+    "address",
+    "posted"
+   ],
+   [
+    "hannah"
+   ],
+   [
+    "annexe",
+    "behind",
+    "back"
+   ],
+   [
+    "quarter",
+    "last",
+    "day"
+   ]
+  ],
+  "08864": [
+   [
+    "utility",
+    "switch",
+    "supplier",
+    "energy",
+    "gas",
+    "electric"
+   ],
+   [
+    "early",
+    "fast"
+   ],
+   [
+    "redone",
+    "again",
+    "twice"
+   ],
+   [
+    "annexe",
+    "behind",
+    "back"
+   ],
+   [
+    "road",
+    "closed",
+    "shut"
+   ]
+  ],
+  "08917": [
+   [
+    "standing",
+    "desk",
+    "stand"
+   ],
+   [
+    "winter",
+    "dark",
+    "evenings"
+   ],
+   [
+    "flat",
+    "old",
+    "previous",
+    "place"
+   ],
+   [
+    "parade",
+    "day"
+   ]
+  ],
+  "09006": [
+   [
+    "window",
+    "upstairs"
+   ],
+   [
+    "part",
+    "ordered"
+   ],
+   [
+    "flooded",
+    "water",
+    "hallway"
+   ],
+   [
+    "sixth",
+    "floor"
+   ],
+   [
+    "storm",
+    "weather",
+    "bad"
+   ]
+  ],
+  "09025": [
+   [
+    "parser",
+    "reads",
+    "records"
+   ],
+   [
+    "nested",
+    "inner"
+   ],
+   [
+    "order",
+    "ordered",
+    "sequence",
+    "mis"
+   ],
+   [
+    "empty",
+    "input"
+   ],
+   [
+    "riverside",
+    "branch"
+   ],
+   [
+    "quarter",
+    "last",
+    "day"
+   ]
+  ],
+  "09517": [
+   [
+    "deploy",
+    "push",
+    "release"
+   ],
+   [
+    "restarted",
+    "itself",
+    "own"
+   ],
+   [
+    "alert",
+    "told",
+    "warning"
+   ],
+   [
+    "riverside",
+    "branch"
+   ],
+   [
+    "frost",
+    "frosty",
+    "cold"
+   ]
+  ],
+  "09710": [
+   [
+    "staging",
+    "box",
+    "test",
+    "machine"
+   ],
+   [
+    "behind",
+    "lag",
+    "lagging"
+   ],
+   [
+    "twice",
+    "week"
+   ],
+   [
+    "release",
+    "window"
+   ],
+   [
+    "sixth",
+    "floor"
+   ],
+   [
+    "frost",
+    "cold"
+   ]
+  ],
+  "09895": [
+   [
+    "queue",
+    "worker",
+    "backlog"
+   ],
+   [
+    "throttled",
+    "slowed",
+    "deliberately"
+   ],
+   [
+    "alert",
+    "warning"
+   ],
+   [
+    "north",
+    "door"
+   ],
+   [
+    "parade",
+    "day"
+   ]
+  ],
+  "09923": [
+   [
+    "ops",
+    "call",
+    "pager"
+   ],
+   [
+    "took",
+    "over",
+    "taking"
+   ],
+   [
+    "vendor",
+    "review",
+    "supplier"
+   ],
+   [
+    "offsite",
+    "away"
+   ],
+   [
+    "north",
+    "door"
+   ],
+   [
+    "frost",
+    "cold"
+   ]
+  ]
+ },
+ "mem10k_require_vague": {
+  "00216": [
+   [
+    "letter",
+    "council",
+    "notice"
+   ],
+   [
+    "early",
+    "sooner"
+   ],
+   [
+    "redone",
+    "again"
+   ]
+  ],
+  "01074": [
+   [
+    "chair",
+    "seating"
+   ],
+   [
+    "damaged",
+    "broken"
+   ],
+   [
+    "refund",
+    "money"
+   ]
+  ],
+  "02137": [
+   [
+    "monitor",
+    "screen",
+    "display"
+   ],
+   [
+    "back",
+    "returned"
+   ],
+   [
+    "cheaper",
+    "cheap"
+   ]
+  ],
+  "03142": [
+   [
+    "contractor",
+    "hired",
+    "payment"
+   ],
+   [
+    "twice",
+    "double",
+    "billed"
+   ],
+   [
+    "contract",
+    "agreement",
+    "old"
+   ]
+  ],
+  "03840": [
+   [
+    "script",
+    "migration"
+   ],
+   [
+    "error",
+    "problem",
+    "swallowed"
+   ],
+   [
+    "empty",
+    "input"
+   ]
+  ],
+  "03899": [
+   [
+    "visa",
+    "embassy",
+    "appointment"
+   ],
+   [
+    "conference",
+    "trip",
+    "work"
+   ],
+   [
+    "strike",
+    "walkout"
+   ]
+  ],
+  "04250": [
+   [
+    "chair",
+    "seating"
+   ],
+   [
+    "wrong",
+    "size",
+    "fit"
+   ],
+   [
+    "right",
+    "call"
+   ]
+  ],
+  "06062": [
+   [
+    "contractor",
+    "new",
+    "newer"
+   ],
+   [
+    "rotation",
+    "friday",
+    "duty"
+   ],
+   [
+    "offsite",
+    "away"
+   ]
+  ],
+  "07688": [
+   [
+    "language",
+    "app",
+    "tongue"
+   ],
+   [
+    "restarted",
+    "again"
+   ],
+   [
+    "stuck",
+    "kept"
+   ]
+  ],
+  "07705": [
+   [
+    "letter",
+    "council",
+    "town",
+    "hall"
+   ],
+   [
+    "expired",
+    "quietly",
+    "noticing"
+   ]
+  ],
+  "07767": [
+   [
+    "insurance",
+    "cover",
+    "renewal"
+   ],
+   [
+    "wrong",
+    "address"
+   ],
+   [
+    "vehicle",
+    "car",
+    "second"
+   ]
+  ],
+  "07805": [
+   [
+    "insurance",
+    "cover",
+    "renewal"
+   ],
+   [
+    "wrong",
+    "address"
+   ],
+   [
+    "same",
+    "month"
+   ]
+  ],
+  "08864": [
+   [
+    "utility",
+    "switch",
+    "supplier",
+    "gas",
+    "electric",
+    "energy"
+   ],
+   [
+    "early",
+    "fast"
+   ],
+   [
+    "redone",
+    "again",
+    "twice"
+   ]
+  ],
+  "08917": [
+   [
+    "standing",
+    "desk"
+   ],
+   [
+    "winter",
+    "dark",
+    "evenings"
+   ]
+  ],
+  "09006": [
+   [
+    "window",
+    "upstairs"
+   ],
+   [
+    "part",
+    "ordered"
+   ],
+   [
+    "flooded",
+    "water",
+    "hallway"
+   ]
+  ],
+  "09025": [
+   [
+    "parser",
+    "reads",
+    "records"
+   ],
+   [
+    "nested",
+    "inner"
+   ],
+   [
+    "order",
+    "sequence",
+    "mis"
+   ],
+   [
+    "empty",
+    "input"
+   ]
+  ],
+  "09517": [
+   [
+    "deploy",
+    "push",
+    "release"
+   ],
+   [
+    "restarted",
+    "itself",
+    "own"
+   ],
+   [
+    "alert",
+    "told",
+    "warning"
+   ]
+  ],
+  "09710": [
+   [
+    "staging",
+    "box",
+    "test",
+    "machine"
+   ],
+   [
+    "behind",
+    "lag",
+    "lagging"
+   ],
+   [
+    "twice",
+    "week"
+   ],
+   [
+    "release",
+    "window"
+   ]
+  ],
+  "09895": [
+   [
+    "queue",
+    "worker",
+    "backlog"
+   ],
+   [
+    "throttled",
+    "slowed"
+   ],
+   [
+    "alert",
+    "warning"
+   ]
+  ],
+  "09923": [
+   [
+    "ops",
+    "call",
+    "pager"
+   ],
+   [
+    "over",
+    "took",
+    "taking"
+   ],
+   [
+    "vendor",
+    "review",
+    "supplier"
+   ],
+   [
+    "offsite",
+    "away"
+   ]
+  ]
+ },
+ "locomo_sample_60": [
+  [
+   4,
+   41,
+   1,
+   "What kind of fiction stories does Tim write?"
+  ],
+  [
+   6,
+   34,
+   1,
+   "Which countries did James visit in July 2022?"
+  ],
+  [
+   9,
+   47,
+   1,
+   "How many car shows has Dave attended?"
+  ],
+  [
+   0,
+   39,
+   1,
+   "In what ways is Caroline participating in the LGBTQ community?"
+  ],
+  [
+   8,
+   50,
+   1,
+   "What kind of hobbies does Evan pursue?"
+  ],
+  [
+   4,
+   35,
+   1,
+   "What outdoor activities does John enjoy?"
+  ],
+  [
+   0,
+   66,
+   1,
+   "What does Melanie do with her family on hikes?"
+  ],
+  [
+   3,
+   27,
+   1,
+   "What places has Joanna submitted her work to?"
+  ],
+  [
+   2,
+   28,
+   1,
+   "What causes does John feel passionate about supporting?"
+  ],
+  [
+   6,
+   56,
+   1,
+   "Which of James's family members have visited him in the last year?"
+  ],
+  [
+   8,
+   55,
+   1,
+   "What recurring adventure does Evan have with strangers?"
+  ],
+  [
+   4,
+   30,
+   1,
+   "Which cities has John been to?"
+  ],
+  [
+   7,
+   8,
+   1,
+   "What helped Deborah find peace when grieving deaths of her loved ones?"
+  ],
+  [
+   9,
+   60,
+   1,
+   "What gifts has Calvin received from his artist friends?"
+  ],
+  [
+   2,
+   19,
+   1,
+   "What damages have happened to John's car?"
+  ],
+  [
+   9,
+   10,
+   2,
+   "When did Calvin's place get flooded in Tokyo?"
+  ],
+  [
+   3,
+   72,
+   2,
+   "When did Joanna plan on going to Nate's to watch him play with his turtles?"
+  ],
+  [
+   0,
+   10,
+   2,
+   "How long has Caroline had her current group of friends for?"
+  ],
+  [
+   3,
+   32,
+   2,
+   "Where did Joanna travel to in July 2022?"
+  ],
+  [
+   6,
+   61,
+   2,
+   "What was James' big moment with Samantha in October 2023?"
+  ],
+  [
+   4,
+   44,
+   2,
+   "When did John and his wife go on a European vacation?"
+  ],
+  [
+   3,
+   7,
+   2,
+   "When did Joanna finish her first screenplay?"
+  ],
+  [
+   6,
+   47,
+   2,
+   "When did James ask Samantha to be his girlfriend?"
+  ],
+  [
+   2,
+   53,
+   2,
+   "When did John help renovate his hometown community center?"
+  ],
+  [
+   0,
+   80,
+   2,
+   "When did Melanie buy the figurines?"
+  ],
+  [
+   2,
+   22,
+   2,
+   "When did John go to a convention with colleagues?"
+  ],
+  [
+   9,
+   65,
+   2,
+   "When did Dave take a photo of a Boston clock tower?"
+  ],
+  [
+   7,
+   29,
+   2,
+   "When did Jolene have a mini-retreat to reflect on her career?"
+  ],
+  [
+   2,
+   1,
+   2,
+   "When did Maria donate her car?"
+  ],
+  [
+   2,
+   10,
+   2,
+   "When did Maria meet Jean?"
+  ],
+  [
+   0,
+   2,
+   3,
+   "What fields would Caroline be likely to pursue in her educaton?"
+  ],
+  [
+   3,
+   73,
+   3,
+   "What state did Joanna visit in summer 2021?"
+  ],
+  [
+   3,
+   84,
+   3,
+   "Was the first half of September 2022 a good month career-wise for Nate and Joanna? Answer yes or no."
+  ],
+  [
+   3,
+   12,
+   3,
+   "What underlying condition might Joanna have based on her allergies?"
+  ],
+  [
+   4,
+   32,
+   3,
+   "Which US states might Tim be in during September 2023 based on his plans of visiting Universal Studios?"
+  ],
+  [
+   4,
+   53,
+   3,
+   "What other exercises can help John with his basketball performance?"
+  ],
+  [
+   3,
+   68,
+   3,
+   "How many hikes has Joanna been on?"
+  ],
+  [
+   7,
+   36,
+   3,
+   "How old is Jolene?"
+  ],
+  [
+   8,
+   71,
+   3,
+   "Which major holiday season conincides with Evan's wedding?"
+  ],
+  [
+   8,
+   38,
+   3,
+   "What role does nature and the outdoors play in Evan and Sam's mental well-being?"
+  ],
+  [
+   3,
+   60,
+   3,
+   "What Console does Nate own?"
+  ],
+  [
+   9,
+   7,
+   3,
+   "Does Dave's shop employ a lot of people?"
+  ],
+  [
+   5,
+   52,
+   3,
+   "What is something that Andrew could do to make birdwatching hobby to fit in his city schedule?"
+  ],
+  [
+   4,
+   34,
+   3,
+   "What could John do after his basketball career?"
+  ],
+  [
+   0,
+   22,
+   3,
+   "Would Caroline likely have Dr. Seuss books on her bookshelf?"
+  ],
+  [
+   4,
+   129,
+   4,
+   "How will John share the honey garlic chicken recipe with the other person?"
+  ],
+  [
+   5,
+   67,
+   4,
+   "Where does Andrew want to live to give their dog a large, open space to run around?"
+  ],
+  [
+   2,
+   121,
+   4,
+   "How did the flood impact the homes in John's old area?"
+  ],
+  [
+   2,
+   101,
+   4,
+   "What event is Maria getting ready for at the shelter on May 25, 2023?"
+  ],
+  [
+   3,
+   158,
+   4,
+   "What kind of cake did Joanna share a photo of that she likes making for birthdays and special days?"
+  ],
+  [
+   0,
+   148,
+   4,
+   "What was Melanie's reaction to her children enjoying the Grand Canyon?"
+  ],
+  [
+   4,
+   99,
+   4,
+   "What tradition does Tim mention they love during Thanksgiving?"
+  ],
+  [
+   3,
+   196,
+   4,
+   "What did Nate take to the beach in Tampa?"
+  ],
+  [
+   9,
+   154,
+   4,
+   "What event did Calvin attend in Boston?"
+  ],
+  [
+   7,
+   127,
+   4,
+   "Who are the musicians mentioned by Jolene that she enjoys listening to during her yoga practice?"
+  ],
+  [
+   7,
+   110,
+   4,
+   "What idea did Jolene have to help underprivileged kids learn about STEM subjects on 9 February, 2023?"
+  ],
+  [
+   0,
+   85,
+   4,
+   "What are Caroline's plans for the summer?"
+  ],
+  [
+   7,
+   120,
+   4,
+   "What did Jolene and Deb discuss as a helpful strategy for studying and time management?"
+  ],
+  [
+   8,
+   96,
+   4,
+   "What does the bonsai tree symbolize for Evan?"
+  ],
+  [
+   8,
+   126,
+   4,
+   "What gift did Evan receive from a close friend?"
+  ]
+ ],
+ "locomo_sample_bridge": {
+  "4.41": [
+   "writing",
+   "story",
+   "novel",
+   "sci",
+   "fantasy",
+   "horror",
+   "genre",
+   "author",
+   "book",
+   "short"
+  ],
+  "6.34": [
+   "trip",
+   "visited",
+   "travel",
+   "country",
+   "abroad",
+   "flew",
+   "july",
+   "tour",
+   "went"
+  ],
+  "9.47": [
+   "car",
+   "show",
+   "classic",
+   "exhibit",
+   "attended",
+   "auto",
+   "meet",
+   "vintage"
+  ],
+  "0.39": [
+   "lgbtq",
+   "queer",
+   "pride",
+   "support",
+   "group",
+   "volunteer",
+   "community",
+   "march",
+   "meeting"
+  ],
+  "8.50": [
+   "hobby",
+   "enjoy",
+   "free",
+   "time",
+   "weekend",
+   "play",
+   "collect",
+   "climb",
+   "garden"
+  ],
+  "4.35": [
+   "outdoor",
+   "hiking",
+   "fishing",
+   "camping",
+   "trail",
+   "bike",
+   "kayak",
+   "nature",
+   "run"
+  ],
+  "0.66": [
+   "hike",
+   "kids",
+   "family",
+   "trail",
+   "picnic",
+   "walk",
+   "nature",
+   "weekend",
+   "photos"
+  ],
+  "3.27": [
+   "submitted",
+   "script",
+   "screenplay",
+   "festival",
+   "contest",
+   "magazine",
+   "publisher",
+   "competition",
+   "sent"
+  ],
+  "2.28": [
+   "cause",
+   "charity",
+   "volunteer",
+   "donate",
+   "support",
+   "fundraiser",
+   "shelter",
+   "activism"
+  ],
+  "6.56": [
+   "family",
+   "visit",
+   "mom",
+   "dad",
+   "sister",
+   "brother",
+   "came",
+   "stayed",
+   "cousin"
+  ],
+  "8.55": [
+   "stranger",
+   "adventure",
+   "met",
+   "random",
+   "trip",
+   "road",
+   "spontaneous",
+   "hitch"
+  ],
+  "4.30": [
+   "city",
+   "visited",
+   "trip",
+   "travelled",
+   "went",
+   "town",
+   "stayed",
+   "flew"
+  ],
+  "7.8": [
+   "grief",
+   "loss",
+   "peace",
+   "comfort",
+   "healing",
+   "passed",
+   "memory",
+   "therapy",
+   "faith"
+  ],
+  "9.60": [
+   "gift",
+   "artist",
+   "friend",
+   "painting",
+   "print",
+   "handmade",
+   "gave",
+   "present"
+  ],
+  "2.19": [
+   "car",
+   "damage",
+   "dent",
+   "crash",
+   "accident",
+   "scratch",
+   "repair",
+   "broke",
+   "hail"
+  ],
+  "9.10": [
+   "flood",
+   "tokyo",
+   "water",
+   "apartment",
+   "damage",
+   "rain",
+   "typhoon",
+   "place"
+  ],
+  "3.72": [
+   "nate",
+   "turtle",
+   "watch",
+   "visit",
+   "come",
+   "over",
+   "pets",
+   "plan"
+  ],
+  "0.10": [
+   "friends",
+   "group",
+   "years",
+   "known",
+   "since",
+   "met",
+   "close",
+   "friendship"
+  ],
+  "3.32": [
+   "travel",
+   "july",
+   "trip",
+   "went",
+   "visit",
+   "vacation",
+   "flew",
+   "stayed"
+  ],
+  "6.61": [
+   "samantha",
+   "moment",
+   "october",
+   "asked",
+   "proposed",
+   "date",
+   "special",
+   "big"
+  ],
+  "4.44": [
+   "europe",
+   "vacation",
+   "wife",
+   "trip",
+   "travel",
+   "went",
+   "anniversary",
+   "holiday"
+  ],
+  "3.7": [
+   "screenplay",
+   "finished",
+   "first",
+   "script",
+   "wrote",
+   "completed",
+   "draft"
+  ],
+  "6.47": [
+   "samantha",
+   "girlfriend",
+   "asked",
+   "dating",
+   "official",
+   "relationship"
+  ],
+  "2.53": [
+   "community",
+   "center",
+   "renovate",
+   "hometown",
+   "volunteer",
+   "rebuild",
+   "fix",
+   "help"
+  ],
+  "0.80": [
+   "figurine",
+   "bought",
+   "collect",
+   "shop",
+   "store",
+   "purchase",
+   "shelf"
+  ],
+  "2.22": [
+   "convention",
+   "colleagues",
+   "work",
+   "conference",
+   "attended",
+   "trip",
+   "went"
+  ],
+  "9.65": [
+   "boston",
+   "clock",
+   "tower",
+   "photo",
+   "picture",
+   "shot",
+   "took",
+   "building"
+  ],
+  "7.29": [
+   "retreat",
+   "reflect",
+   "career",
+   "break",
+   "alone",
+   "weekend",
+   "think",
+   "mini"
+  ],
+  "2.1": [
+   "donate",
+   "car",
+   "gave",
+   "charity",
+   "away",
+   "vehicle"
+  ],
+  "2.10": [
+   "jean",
+   "met",
+   "meeting",
+   "introduced",
+   "first",
+   "when"
+  ],
+  "0.2": [
+   "study",
+   "degree",
+   "school",
+   "college",
+   "field",
+   "career",
+   "major",
+   "psychology",
+   "social"
+  ],
+  "3.73": [
+   "state",
+   "summer",
+   "visit",
+   "travel",
+   "trip",
+   "went",
+   "2021"
+  ],
+  "3.84": [
+   "career",
+   "september",
+   "job",
+   "work",
+   "good",
+   "news",
+   "month",
+   "nate"
+  ],
+  "3.12": [
+   "allergy",
+   "allergic",
+   "sneeze",
+   "reaction",
+   "asthma",
+   "pollen",
+   "condition",
+   "dust"
+  ],
+  "4.32": [
+   "universal",
+   "studios",
+   "florida",
+   "california",
+   "orlando",
+   "visit",
+   "trip",
+   "plan"
+  ],
+  "4.53": [
+   "basketball",
+   "exercise",
+   "training",
+   "workout",
+   "drill",
+   "strength",
+   "cardio",
+   "fitness"
+  ],
+  "3.68": [
+   "hike",
+   "hiking",
+   "trail",
+   "went",
+   "mountain",
+   "walk",
+   "trip"
+  ],
+  "7.36": [
+   "age",
+   "old",
+   "birthday",
+   "years",
+   "turned",
+   "born"
+  ],
+  "8.71": [
+   "wedding",
+   "holiday",
+   "season",
+   "christmas",
+   "december",
+   "thanksgiving",
+   "date",
+   "married"
+  ],
+  "8.38": [
+   "nature",
+   "outdoors",
+   "mental",
+   "calm",
+   "peace",
+   "wellbeing",
+   "sam",
+   "stress",
+   "walk"
+  ],
+  "3.60": [
+   "console",
+   "nintendo",
+   "playstation",
+   "xbox",
+   "switch",
+   "game",
+   "nate",
+   "play"
+  ],
+  "9.7": [
+   "shop",
+   "employ",
+   "staff",
+   "workers",
+   "business",
+   "team",
+   "hire",
+   "small"
+  ],
+  "5.52": [
+   "birdwatching",
+   "city",
+   "schedule",
+   "park",
+   "morning",
+   "balcony",
+   "time",
+   "busy"
+  ],
+  "4.34": [
+   "basketball",
+   "career",
+   "after",
+   "coach",
+   "retire",
+   "job",
+   "future",
+   "plan"
+  ],
+  "0.22": [
+   "books",
+   "read",
+   "children",
+   "bookshelf",
+   "dr",
+   "seuss",
+   "reading",
+   "kids"
+  ],
+  "4.129": [
+   "recipe",
+   "honey",
+   "garlic",
+   "chicken",
+   "send",
+   "share",
+   "text",
+   "write",
+   "cook"
+  ],
+  "5.67": [
+   "dog",
+   "space",
+   "run",
+   "house",
+   "yard",
+   "country",
+   "land",
+   "move",
+   "live"
+  ],
+  "2.121": [
+   "flood",
+   "homes",
+   "damage",
+   "water",
+   "destroyed",
+   "area",
+   "neighborhood",
+   "rebuild"
+  ],
+  "2.101": [
+   "shelter",
+   "event",
+   "may",
+   "adoption",
+   "fundraiser",
+   "volunteer",
+   "prepare"
+  ],
+  "3.158": [
+   "cake",
+   "bake",
+   "birthday",
+   "photo",
+   "chocolate",
+   "recipe",
+   "special",
+   "make"
+  ],
+  "0.148": [
+   "grand",
+   "canyon",
+   "kids",
+   "reaction",
+   "loved",
+   "amazed",
+   "trip",
+   "children"
+  ],
+  "4.99": [
+   "thanksgiving",
+   "tradition",
+   "family",
+   "dinner",
+   "turkey",
+   "love",
+   "every",
+   "year"
+  ],
+  "3.196": [
+   "beach",
+   "tampa",
+   "took",
+   "brought",
+   "trip",
+   "sand",
+   "day"
+  ],
+  "9.154": [
+   "boston",
+   "event",
+   "attended",
+   "went",
+   "concert",
+   "game",
+   "festival"
+  ],
+  "7.127": [
+   "yoga",
+   "music",
+   "listen",
+   "artist",
+   "band",
+   "playlist",
+   "practice",
+   "song"
+  ],
+  "7.110": [
+   "stem",
+   "kids",
+   "underprivileged",
+   "idea",
+   "program",
+   "teach",
+   "science",
+   "workshop"
+  ],
+  "0.85": [
+   "summer",
+   "plans",
+   "trip",
+   "holiday",
+   "vacation",
+   "break",
+   "going"
+  ],
+  "7.120": [
+   "study",
+   "time",
+   "management",
+   "strategy",
+   "tips",
+   "schedule",
+   "deb",
+   "focus"
+  ],
+  "8.96": [
+   "bonsai",
+   "tree",
+   "symbol",
+   "means",
+   "patience",
+   "growth",
+   "care",
+   "represent"
+  ],
+  "8.126": [
+   "gift",
+   "friend",
+   "received",
+   "gave",
+   "present",
+   "close",
+   "surprise"
+  ]
+ }
+}

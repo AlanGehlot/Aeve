@@ -1,0 +1,357 @@
+{
+  "23": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/fields"
+    ],
+    "terms": [
+      "get_foo_display",
+      "choices",
+      "model",
+      "fields",
+      "inherited",
+      "display",
+      "choice",
+      "charfield",
+      "meta",
+      "abstract"
+    ]
+  },
+  "24": {
+    "dirs": [
+      "django/core/checks",
+      "django/utils/translation"
+    ],
+    "terms": [
+      "translation",
+      "e004",
+      "language_code",
+      "languages",
+      "sublanguage",
+      "base",
+      "settings",
+      "check",
+      "error"
+    ]
+  },
+  "25": {
+    "dirs": [
+      "django/contrib/admin",
+      "django/contrib/postgres/fields"
+    ],
+    "terms": [
+      "jsonfield",
+      "readonly",
+      "admin",
+      "display_for_field",
+      "prepare_value",
+      "dict",
+      "json",
+      "dumps",
+      "invalidjsoninput",
+      "utils"
+    ]
+  },
+  "26": {
+    "dirs": [
+      "django/test",
+      "django/db/backends/base"
+    ],
+    "terms": [
+      "transactiontestcase",
+      "serialized_rollback",
+      "basedatabasecreation",
+      "serialize_db_to_string",
+      "deserialize_db_from_string",
+      "transaction",
+      "atomic",
+      "creation",
+      "test"
+    ]
+  },
+  "27": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "ordering",
+      "meta",
+      "inherited",
+      "pk",
+      "parent",
+      "child",
+      "query",
+      "order",
+      "asc",
+      "desc",
+      "model"
+    ]
+  },
+  "28": {
+    "dirs": [
+      "django/core/checks",
+      "django/db/models/fields"
+    ],
+    "terms": [
+      "recursive",
+      "relationship",
+      "hint",
+      "foreignkey",
+      "symmetrical",
+      "through",
+      "manytomanyfield",
+      "check",
+      "error",
+      "intermediary",
+      "m2m"
+    ]
+  },
+  "29": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "group",
+      "by",
+      "annotation",
+      "subquery",
+      "outerref",
+      "count",
+      "values",
+      "programmingerror",
+      "ambiguous",
+      "query",
+      "sql"
+    ]
+  },
+  "30": {
+    "dirs": [
+      "django/views"
+    ],
+    "terms": [
+      "safeexceptionreporterfilter",
+      "get_safe_settings",
+      "cleanse_setting",
+      "settings",
+      "dict",
+      "iterable",
+      "debug",
+      "views",
+      "secret",
+      "cleansed"
+    ]
+  },
+  "31": {
+    "dirs": [
+      "django/db/backends/base",
+      "django/db/migrations"
+    ],
+    "terms": [
+      "index_together",
+      "unique_together",
+      "migration",
+      "delete_composed_index",
+      "schema",
+      "constraint",
+      "indexes",
+      "options",
+      "fields"
+    ]
+  },
+  "32": {
+    "dirs": [
+      "django/db/models"
+    ],
+    "terms": [
+      "queryset",
+      "delete",
+      "tuple",
+      "dictionary",
+      "counter",
+      "deleted",
+      "objects",
+      "foreign",
+      "key",
+      "model",
+      "inconsistent",
+      "zero"
+    ]
+  },
+  "33": {
+    "dirs": [
+      "django/core/checks",
+      "django/db/models"
+    ],
+    "terms": [
+      "uniqueconstraints",
+      "makemigrations",
+      "fields",
+      "unique_together",
+      "e012",
+      "constraint",
+      "check",
+      "model",
+      "raise"
+    ]
+  },
+  "34": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "union",
+      "distinct",
+      "annotate",
+      "queryset",
+      "raise",
+      "count",
+      "query",
+      "sql"
+    ]
+  },
+  "35": {
+    "dirs": [
+      "django/utils"
+    ],
+    "terms": [
+      "slugify",
+      "text",
+      "dashes",
+      "underscores",
+      "strip",
+      "utils"
+    ]
+  },
+  "36": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "notsupportederror",
+      "filterable",
+      "attribute",
+      "queryset",
+      "rhs",
+      "filter",
+      "query",
+      "add_q",
+      "q_object",
+      "clause",
+      "alias"
+    ]
+  },
+  "37": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "foreign",
+      "key",
+      "order_by",
+      "id",
+      "relation",
+      "self",
+      "referencing",
+      "queryset",
+      "query",
+      "join",
+      "desc",
+      "asc",
+      "sql"
+    ]
+  },
+  "38": {
+    "dirs": [
+      "django/contrib/syndication"
+    ],
+    "terms": [
+      "item_comments",
+      "syndication",
+      "comments",
+      "feed",
+      "add_item",
+      "views",
+      "item_extra_kwargs",
+      "feedparser"
+    ]
+  },
+  "39": {
+    "dirs": [
+      "django/forms",
+      "django/db/models",
+      "django/db/models/fields"
+    ],
+    "terms": [
+      "limit_choices_to",
+      "foreignkey",
+      "duplicate",
+      "options",
+      "formfield",
+      "q",
+      "object",
+      "join",
+      "form",
+      "field"
+    ]
+  },
+  "40": {
+    "dirs": [
+      "django/contrib/sessions",
+      "django/contrib/sessions/backends"
+    ],
+    "terms": [
+      "session",
+      "decode",
+      "crash",
+      "sessionstore",
+      "_session_cache",
+      "signing",
+      "loads",
+      "salt",
+      "serializer",
+      "badsignature"
+    ]
+  },
+  "41": {
+    "dirs": [
+      "django/contrib/admin"
+    ],
+    "terms": [
+      "model",
+      "class",
+      "app_list",
+      "context",
+      "admin",
+      "_build_app_dict",
+      "index",
+      "app_index",
+      "dictionary",
+      "serialized"
+    ]
+  },
+  "42": {
+    "dirs": [
+      "django/test",
+      "django/db/backends"
+    ],
+    "terms": [
+      "test",
+      "setup_databases",
+      "migrate",
+      "false",
+      "database",
+      "runner",
+      "crash",
+      "relation",
+      "does",
+      "not",
+      "exist",
+      "execute"
+    ]
+  }
+}

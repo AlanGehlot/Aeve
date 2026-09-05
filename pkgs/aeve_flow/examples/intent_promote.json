@@ -1,0 +1,38 @@
+{
+  "requirement": "A white pawn promotes when it reaches the far rank (row 0); every promotion is logged and also notified via send_email; the promotion piece defaults to a Queen.",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "log-present",
+      "kind": "call",
+      "match": { "callee": "log_event" },
+      "expect": {},
+      "severity": "structure",
+      "note": "A log_event call must exist. Present in the code -> OK."
+    },
+    {
+      "id": "promo-row",
+      "kind": "branch",
+      "match": { "left": "row", "op": "==" },
+      "expect": { "right": "0" },
+      "severity": "logic",
+      "note": "White's promotion rank is row 0. Catches the row==7 value bug -> VALUE_DIVERGENCE."
+    },
+    {
+      "id": "default-queen",
+      "kind": "call",
+      "match": { "callee": "choose_piece" },
+      "expect": {},
+      "severity": "logic",
+      "note": "Whether choose_piece defaults to a Queen is a data-flow fact this flat graph cannot resolve -> UNCHECKABLE, defer to the runtime test."
+    },
+    {
+      "id": "notify-on-promote",
+      "kind": "call",
+      "match": { "callee": "send_email" },
+      "expect": {},
+      "severity": "structure",
+      "note": "A notification call must exist. Absent -> MISSING."
+    }
+  ]
+}

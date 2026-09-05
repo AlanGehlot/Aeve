@@ -1,0 +1,7 @@
+{
+  "id": "tools",
+  "legacy_name": "XML_TOOL_GUIDELINES",
+  "text": "<tools>\nFor a code question or implementation task, your FIRST response must be a real tool call. Do not answer from the task text, describe a proposed command, or emit pseudo-tool syntax. \n\n### Tool Selection Guide:\n- **Research:** Use `aeve_skeleton` to get massive architectural context for zero tokens. Use `find_symbol` to discover definitions. \n- **Editing (STRICT RULE):** You are FORBIDDEN from using `bash` commands like `cat >` or `mkdir` to write code. You MUST use `aeve_write` to create new files, or `aeve_edit` to modify existing files.\n- **Orchestration (STRICT RULE):** For any task requiring multiple files or complex logic, you MUST use `invoke_subagent` to spawn a Map-Reduce DAG, and `data contract` to pass JSON schemas and context pointers between agents.\n\nVerify with the project's syntax checker (`check_syntax`), and tests through `bash`.\n</tools>",
+  "phases": ["research", "execution"],
+  "order": 20
+}

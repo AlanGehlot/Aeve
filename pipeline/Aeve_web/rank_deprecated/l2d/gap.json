@@ -1,0 +1,44 @@
+[
+ {
+  "case": 14,
+  "rank": null,
+  "reason": "target never retrieved -- RETRIEVAL, not ranking",
+  "target": "",
+  "pool": 135
+ },
+ {
+  "case": 15,
+  "rank": 111,
+  "reason": "ranked too low -- tunable",
+  "target": "codegen/indexer.py::strongconnect",
+  "pool": 111
+ },
+ {
+  "case": 10,
+  "rank": 36,
+  "reason": "ranked too low -- tunable",
+  "target": "parser/parser.py::advance",
+  "pool": 109
+ },
+ {
+  "case": 17,
+  "rank": 27,
+  "reason": "ranked too low -- tunable",
+  "target": "cli/tli_app.py::handle_settings",
+  "pool": 56
+ },
+ {
+  "case": 9,
+  "rank": 25,
+  "reason": "ranked too low -- tunable",
+  "target": "parser/parser.py::peek",
+  "pool": 109
+ },
+ {
+  "case": 16,
+  "rank": 12,
+  "reason": "ranked too low -- tunable",
+  "target": "codegen/generator.py::_generate_internal",
+  "pool": 124
+ }
+]

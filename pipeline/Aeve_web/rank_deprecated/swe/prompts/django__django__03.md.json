@@ -1,0 +1,323 @@
+{
+  "63": {
+    "dirs": [
+      "django/contrib/admin/views",
+      "django/contrib/admin"
+    ],
+    "terms": [
+      "autocompletejsonview",
+      "get",
+      "admin",
+      "views",
+      "autocomplete",
+      "jsonresponse",
+      "serialize_result"
+    ]
+  },
+  "64": {
+    "dirs": [
+      "django/utils",
+      "django/views/decorators"
+    ],
+    "terms": [
+      "method_decorator",
+      "functools",
+      "partial",
+      "wrapper",
+      "__name__",
+      "logger",
+      "wraps"
+    ]
+  },
+  "65": {
+    "dirs": [
+      "django/contrib/admin",
+      "django/contrib/admin/templatetags"
+    ],
+    "terms": [
+      "get_admin_url",
+      "readonly_fields",
+      "admin_site",
+      "name",
+      "current_app",
+      "reverse",
+      "quote",
+      "remote_obj",
+      "pk"
+    ]
+  },
+  "66": {
+    "dirs": [
+      "django/db/backends/sqlite3",
+      "django/db/migrations/operations"
+    ],
+    "terms": [
+      "sqlite3",
+      "uniqueconstraint",
+      "alterfield",
+      "create_model",
+      "add_constraint",
+      "remake_table"
+    ]
+  },
+  "67": {
+    "dirs": [
+      "django/db/migrations/operations",
+      "django/db/migrations"
+    ],
+    "terms": [
+      "renamemodel",
+      "db_table",
+      "noop",
+      "postgres",
+      "sqlite",
+      "table",
+      "renaming",
+      "drop",
+      "recreate"
+    ]
+  },
+  "68": {
+    "dirs": [
+      "django/forms"
+    ],
+    "terms": [
+      "multiwidget",
+      "label",
+      "id_for_label",
+      "add_id_index",
+      "widget",
+      "choicewidget",
+      "raw"
+    ]
+  },
+  "69": {
+    "dirs": [
+      "django/forms",
+      "django/core"
+    ],
+    "terms": [
+      "urlfield",
+      "clean",
+      "valueerror",
+      "validationerror",
+      "invalid",
+      "ipv6",
+      "run_validators",
+      "urlsplit"
+    ]
+  },
+  "70": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "expressionwrapper",
+      "q",
+      "pk__in",
+      "annotate",
+      "output_field",
+      "booleanfield",
+      "query",
+      "values",
+      "reduce"
+    ]
+  },
+  "71": {
+    "dirs": [
+      "django/db/migrations",
+      "django/db"
+    ],
+    "terms": [
+      "migrationrecorder",
+      "db_router",
+      "allow_migrate",
+      "ensure_schema",
+      "record_applied",
+      "record_unapplied",
+      "applied_migrations",
+      "router",
+      "default"
+    ]
+  },
+  "72": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "subquery",
+      "as_sql",
+      "query",
+      "invalid",
+      "sql",
+      "breakets",
+      "compiler",
+      "connection",
+      "default"
+    ]
+  },
+  "73": {
+    "dirs": [
+      "django/contrib/messages/storage",
+      "django/contrib/messages"
+    ],
+    "terms": [
+      "messages",
+      "extra_tags",
+      "serialize",
+      "deserialize",
+      "messageencoder",
+      "messagedecoder",
+      "empty",
+      "string",
+      "none"
+    ]
+  },
+  "74": {
+    "dirs": [
+      "django/utils",
+      "django/core/management/commands"
+    ],
+    "terms": [
+      "runserver",
+      "autoreload",
+      "templates",
+      "dirs",
+      "base_dir",
+      "restart",
+      "settings",
+      "detects"
+    ]
+  },
+  "75": {
+    "dirs": [
+      "django/utils"
+    ],
+    "terms": [
+      "simplelazyobject",
+      "radd",
+      "magic",
+      "methods",
+      "proxy",
+      "wrapper",
+      "operator",
+      "attrgetter",
+      "setup"
+    ]
+  },
+  "76": {
+    "dirs": [
+      "django/utils",
+      "django/http"
+    ],
+    "terms": [
+      "if_modified_since",
+      "header",
+      "empty",
+      "string",
+      "parse_http_date",
+      "raise",
+      "exception",
+      "ignore"
+    ]
+  },
+  "77": {
+    "dirs": [
+      "django/db/migrations/operations",
+      "django/db/backends/base"
+    ],
+    "terms": [
+      "renameindex",
+      "unnamed",
+      "index",
+      "backward",
+      "forward",
+      "unique_together",
+      "restore",
+      "auto_generated"
+    ]
+  },
+  "78": {
+    "dirs": [
+      "django/db/migrations/operations",
+      "django/db/backends/base"
+    ],
+    "terms": [
+      "migration",
+      "change",
+      "field",
+      "foreign",
+      "manytomany",
+      "delete",
+      "unique_together",
+      "wrong",
+      "number"
+    ]
+  },
+  "79": {
+    "dirs": [
+      "django/core/management"
+    ],
+    "terms": [
+      "management",
+      "command",
+      "formatter",
+      "help",
+      "usage",
+      "argparse",
+      "basecommand",
+      "add_arguments",
+      "parser"
+    ]
+  },
+  "80": {
+    "dirs": [
+      "django/utils"
+    ],
+    "terms": [
+      "encoder",
+      "parameter",
+      "json_script",
+      "html",
+      "djangojsonencoder",
+      "custom",
+      "class",
+      "template",
+      "filter"
+    ]
+  },
+  "81": {
+    "dirs": [
+      "django/template",
+      "django/core/checks"
+    ],
+    "terms": [
+      "check_for_template_tags",
+      "libraries",
+      "templates",
+      "options",
+      "error",
+      "modules",
+      "templatetags"
+    ]
+  },
+  "82": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "queryset",
+      "only",
+      "select_related",
+      "crash",
+      "proxy",
+      "models",
+      "fetch_all",
+      "iterable_class",
+      "related_populator"
+    ]
+  }
+}

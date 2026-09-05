@@ -1,0 +1,5 @@
+CREATE TABLE users (
+    id INT,
+    id INT,
+    name VARCHAR(255)
+);

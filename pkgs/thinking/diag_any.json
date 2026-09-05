@@ -1,0 +1,202 @@
+[
+ {
+  "id": 0,
+  "rank": 30,
+  "cov": 0.0,
+  "ntok": 26,
+  "nl": 10,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/habitica/calendar.py::get_recurrence_dates"
+ },
+ {
+  "id": 1,
+  "rank": 19,
+  "cov": 0.0,
+  "ntok": 35,
+  "nl": 22,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/rainmachine/diagnostics.py::async_get_config_entry_diagnostics"
+ },
+ {
+  "id": 2,
+  "rank": 11,
+  "cov": 0.0,
+  "ntok": 28,
+  "nl": 10,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/liebherr/number.py::_temperature_step"
+ },
+ {
+  "id": 3,
+  "rank": 31,
+  "cov": 0.0,
+  "ntok": 50,
+  "nl": 29,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/specialized_turbo/__init__.py::async_setup_entry"
+ },
+ {
+  "id": 4,
+  "rank": 37,
+  "cov": 0.0,
+  "ntok": 32,
+  "nl": 10,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/auth/mfa_modules/notify.py::_async_load"
+ },
+ {
+  "id": 5,
+  "rank": 58,
+  "cov": 0.0,
+  "ntok": 41,
+  "nl": 31,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/openai_conversation/ai_task.py::_async_generate_data"
+ },
+ {
+  "id": 6,
+  "rank": 2,
+  "cov": 0.0,
+  "ntok": 38,
+  "nl": 28,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/oasa_telematics/sensor.py::extra_state_attributes"
+ },
+ {
+  "id": 7,
+  "rank": 169,
+  "cov": 0.0,
+  "ntok": 20,
+  "nl": 5,
+  "gated": false,
+  "infile": true,
+  "key": "homeassistant/components/mqtt/schemas.py::check_unique_id"
+ },
+ {
+  "id": 8,
+  "rank": 33,
+  "cov": 0.0,
+  "ntok": 15,
+  "nl": 4,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/rpi_power/repairs.py::async_step_init"
+ },
+ {
+  "id": 9,
+  "rank": 331,
+  "cov": 0.0,
+  "ntok": 38,
+  "nl": 20,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/recorder/websocket_api.py::ws_get_statistic_during_period"
+ },
+ {
+  "id": 10,
+  "rank": 62,
+  "cov": 0.0,
+  "ntok": 18,
+  "nl": 6,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/tplink/siren.py::_async_update_attrs"
+ },
+ {
+  "id": 11,
+  "rank": 901,
+  "cov": 0.0,
+  "ntok": 73,
+  "nl": 59,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/homeassistant/triggers/event.py::async_attach_trigger"
+ },
+ {
+  "id": 12,
+  "rank": 1,
+  "cov": 0.0,
+  "ntok": 55,
+  "nl": 39,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/verisure/alarm_control_panel.py::_async_set_arm_state"
+ },
+ {
+  "id": 13,
+  "rank": 8,
+  "cov": 0.0,
+  "ntok": 21,
+  "nl": 5,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/ourgroceries/coordinator.py::_update_list"
+ },
+ {
+  "id": 14,
+  "rank": 136,
+  "cov": 0.0,
+  "ntok": 24,
+  "nl": 10,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/sun/__init__.py::async_setup"
+ },
+ {
+  "id": 15,
+  "rank": 2,
+  "cov": 0.0,
+  "ntok": 70,
+  "nl": 40,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/netdata/sensor.py::async_setup_platform"
+ },
+ {
+  "id": 16,
+  "rank": 3,
+  "cov": 0.0,
+  "ntok": 46,
+  "nl": 27,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/snmp/sensor.py::async_update"
+ },
+ {
+  "id": 17,
+  "rank": 88,
+  "cov": 0.0,
+  "ntok": 52,
+  "nl": 23,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/stream/__init__.py::async_record"
+ },
+ {
+  "id": 18,
+  "rank": 10,
+  "cov": 0.0,
+  "ntok": 36,
+  "nl": 25,
+  "gated": true,
+  "infile": true,
+  "key": "homeassistant/components/nmap_tracker/config_flow.py::_normalize_ips_and_network"
+ },
+ {
+  "id": 19,
+  "rank": 20,
+  "cov": 0.0,
+  "ntok": 51,
+  "nl": 31,
+  "gated": false,
+  "infile": true,
+  "key": "homeassistant/components/nibe_heatpump/config_flow.py::validate_modbus_input"
+ }
+]

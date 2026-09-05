@@ -1,0 +1,297 @@
+{
+  "102": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/_api"
+    ],
+    "terms": [
+      "version",
+      "version_info",
+      "looseversion",
+      "toplevel",
+      "compare",
+      "tuple",
+      "string",
+      "__version__"
+    ]
+  },
+  "103": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "format_cursor_data",
+      "boundarynorm",
+      "inverse",
+      "invertible",
+      "norm",
+      "artist",
+      "colors",
+      "scalarmappable",
+      "mappable"
+    ]
+  },
+  "104": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/backends"
+    ],
+    "terms": [
+      "get_backend",
+      "gcf",
+      "figs",
+      "rc_context",
+      "backend",
+      "figure",
+      "pylab_helpers",
+      "destroy_fig"
+    ]
+  },
+  "105": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/mpl_toolkits/mplot3d",
+      "lib/matplotlib/projections"
+    ],
+    "terms": [
+      "set_visible",
+      "projection",
+      "visible",
+      "subplot",
+      "scatter",
+      "axes",
+      "mplot3d",
+      "3d"
+    ]
+  },
+  "106": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/backends"
+    ],
+    "terms": [
+      "dpi",
+      "unpickle",
+      "pickle",
+      "setstate",
+      "mac",
+      "figure",
+      "backend_macosx",
+      "getstate",
+      "dump",
+      "load"
+    ]
+  },
+  "107": {
+    "dirs": [
+      "lib/mpl_toolkits/mplot3d",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "line3d",
+      "verts3d",
+      "projection",
+      "plot",
+      "axes3d",
+      "mplot3d",
+      "attribute",
+      "3d"
+    ]
+  },
+  "108": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "draggable",
+      "legend",
+      "keyword",
+      "init",
+      "set_draggable",
+      "axes",
+      "figure"
+    ]
+  },
+  "109": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/backends"
+    ],
+    "terms": [
+      "text",
+      "label",
+      "empty",
+      "line",
+      "postscript",
+      "backend_ps",
+      "annotate",
+      "savefig",
+      "draw",
+      "print_figure"
+    ]
+  },
+  "110": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "constrained_layout",
+      "subplots_adjust",
+      "userwarning",
+      "layout",
+      "tight_layout",
+      "warning",
+      "false",
+      "figure",
+      "subplots"
+    ]
+  },
+  "111": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "bar",
+      "nan",
+      "convert_xunits",
+      "convert_dx",
+      "safe_first_finite",
+      "axes",
+      "cbook"
+    ]
+  },
+  "112": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "set_xticks",
+      "set_ticks",
+      "kwargs",
+      "ticklabels",
+      "labels",
+      "axis",
+      "validate",
+      "properties",
+      "text"
+    ]
+  },
+  "113": {
+    "dirs": [
+      "lib/matplotlib"
+    ],
+    "terms": [
+      "colors",
+      "deprecationwarning",
+      "numpy",
+      "uint8",
+      "integer",
+      "overflow",
+      "cast",
+      "under",
+      "bad"
+    ]
+  },
+  "114": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "norm",
+      "colorbar",
+      "lognorm",
+      "invalid",
+      "vmin",
+      "vmax",
+      "pcolormesh",
+      "draw",
+      "image",
+      "compositing"
+    ]
+  },
+  "115": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/backends"
+    ],
+    "terms": [
+      "pickle",
+      "figure",
+      "draggable",
+      "legend",
+      "annotation",
+      "figurecanvasqtagg",
+      "dumps"
+    ]
+  },
+  "116": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/backends"
+    ],
+    "terms": [
+      "clf",
+      "draw",
+      "rangeslider",
+      "on_changed",
+      "callback",
+      "widgets",
+      "blocked",
+      "input",
+      "pyplot"
+    ]
+  },
+  "117": {
+    "dirs": [
+      "lib/matplotlib"
+    ],
+    "terms": [
+      "colorbar",
+      "norm",
+      "update_normal",
+      "update_bruteforce",
+      "zerodivisionerror",
+      "inverse",
+      "mappable",
+      "colors"
+    ]
+  },
+  "118": {
+    "dirs": [
+      "lib/matplotlib",
+      "lib/matplotlib/axes"
+    ],
+    "terms": [
+      "xlim_changed",
+      "shared",
+      "axis",
+      "emit",
+      "set_xlim",
+      "callbacks",
+      "siblings",
+      "viewlim"
+    ]
+  },
+  "119": {
+    "dirs": [
+      "lib/mpl_toolkits/axes_grid1",
+      "lib/matplotlib"
+    ],
+    "terms": [
+      "axesgrid",
+      "axis_class",
+      "geoaxes",
+      "tick_only",
+      "toggle",
+      "subscriptable",
+      "cartopy",
+      "axes_grid1"
+    ]
+  }
+}

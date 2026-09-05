@@ -1,0 +1,6 @@
+class App {
+    fun getStatusMessage(success: Boolean): String {
+        // BUG: Always returns Error
+        return "Error"
+    }
+}

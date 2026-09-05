@@ -1,0 +1,16 @@
+{
+  "name": "ls",
+  "description": "Lists the contents of a specific directory to understand folder structures.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Directory path to list."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

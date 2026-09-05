@@ -1,0 +1,46 @@
+{
+  "173": {
+    "dirs": ["sphinx/environment/collectors", "sphinx/directives", "sphinx/transforms", "sphinx/domains"],
+    "terms": ["rst", "prolog", "toctree", "heading", "domain", "directive", "render", "documents", "mypackage", "index"]
+  },
+  "174": {
+    "dirs": ["sphinx/ext/autosummary"],
+    "terms": ["autosummary", "members", "module", "template", "imported", "generate", "fullname", "context", "environment"]
+  },
+  "175": {
+    "dirs": ["sphinx/ext/napoleon"],
+    "terms": ["napoleon", "overescaped", "trailing", "underscore", "attribute", "html", "backslash", "escape", "parser"]
+  },
+  "176": {
+    "dirs": ["sphinx/builders"],
+    "terms": ["man", "manpath", "section", "directories", "manual", "pages", "build", "layout", "unix"]
+  },
+  "177": {
+    "dirs": ["sphinx/ext/autodoc"],
+    "terms": ["autodoc", "typehints", "overloaded", "callables", "overload", "typing", "signature", "format", "python"]
+  },
+  "178": {
+    "dirs": ["sphinx/ext/autodoc"],
+    "terms": ["autodoc", "aliases", "variables", "attributes", "annotation", "types", "typing", "format", "members"]
+  },
+  "179": {
+    "dirs": ["sphinx/environment/adapters", "sphinx/environment/collectors", "sphinx/builders/latex", "sphinx/transforms"],
+    "terms": ["warning", "number", "assigned", "table", "singlehtml", "latex", "numref", "references", "env", "figures"]
+  },
+  "180": {
+    "dirs": ["sphinx/ext/autodoc"],
+    "terms": ["autodoc", "empty", "attribute", "ignored", "members", "module", "export", "lists", "python"]
+  },
+  "181": {
+    "dirs": ["sphinx/ext/napoleon"],
+    "terms": ["napoleon", "param", "other", "parameters", "section", "parse", "format", "docutils", "fields"]
+  },
+  "182": {
+    "dirs": ["sphinx/ext"],
+    "terms": ["viewcode", "epub", "enable", "pages", "created", "module", "builders", "html", "env", "extension"]
+  },
+  "183": {
+    "dirs": ["sphinx/ext/autodoc"],
+    "terms": ["autodoc", "annotation", "member", "superclass", "undocumented", "inherited", "class", "attribute", "typing"]
+  }
+}

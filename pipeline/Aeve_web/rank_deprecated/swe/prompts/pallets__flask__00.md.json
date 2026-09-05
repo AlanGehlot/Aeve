@@ -1,0 +1,50 @@
+{
+  "124": {
+    "dirs": [
+      "src/flask"
+    ],
+    "terms": [
+      "blueprint",
+      "dot",
+      "name",
+      "nested",
+      "endpoint",
+      "error",
+      "raise",
+      "register",
+      "setup"
+    ]
+  },
+  "125": {
+    "dirs": [
+      "src/flask"
+    ],
+    "terms": [
+      "config",
+      "mode",
+      "file",
+      "parameter",
+      "binary",
+      "text",
+      "open",
+      "load",
+      "mapping"
+    ]
+  },
+  "126": {
+    "dirs": [
+      "src/flask"
+    ],
+    "terms": [
+      "routes",
+      "domain",
+      "subdomain",
+      "cli",
+      "command",
+      "server",
+      "name",
+      "rule",
+      "endpoint"
+    ]
+  }
+}

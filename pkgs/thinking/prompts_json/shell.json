@@ -1,0 +1,10 @@
+{
+  "id": "shell",
+  "legacy_name": "XML_TERMINAL_RULES",
+  "text": "<shell>\nCommands run in the project directory. Use `cwd` to run elsewhere.\n\nWrite every path with forward slashes on every OS — `D:/project/src`, never\nbackslashes: a trailing backslash breaks parsing outright. For listing or\nreading files use the `ls`/`glob`/`read` tools instead of shell commands.\n\nEvery command must be non-interactive and must terminate: no editors, no\nwatch modes, no servers in foreground (use `bash_background` for those).\nLong commands need a `timeout`.\n\nDangerous commands are gated by policy, not by your judgement: destructive\nor system-level commands are refused or sent to the user for approval, and\nduring research anything that writes is refused. A refusal is the boundary\nworking — do not route around it with a wrapper, subshell or redirect.\n</shell>",
+  "phases": [
+    "research",
+    "execution"
+  ],
+  "order": 50
+}

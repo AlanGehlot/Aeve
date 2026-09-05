@@ -1,0 +1,11 @@
+{
+  "name": "bash_output",
+  "description": "Read the output a background job has produced so far, and whether it is still running. Call this after starting a server to confirm it came up before testing against it.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "job_id": {"type": "string", "description": "The id returned by bash_background. Omit to list all jobs."}
+    },
+    "required": []
+  }
+}

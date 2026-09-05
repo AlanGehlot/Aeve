@@ -1,0 +1,82 @@
+{
+  "184": {
+    "dirs": ["sympy/simplify", "sympy/functions/elementary"],
+    "terms": ["trigsimp", "exp", "sin", "sinc", "exponential", "trigonometric", "identity", "simplify"]
+  },
+  "185": {
+    "dirs": ["sympy/printing"],
+    "terms": ["latex", "pretty", "printer", "exp", "log", "assumptions", "printing", "pprint"]
+  },
+  "186": {
+    "dirs": ["sympy/polys", "sympy/core"],
+    "terms": ["apart", "subs", "symbol", "polynomial", "decomposition", "symbols", "fraction", "result"]
+  },
+  "187": {
+    "dirs": ["sympy/combinatorics"],
+    "terms": ["permutation", "constructor", "disjoint", "cycles", "identity", "valueerror", "symmetric", "group"]
+  },
+  "188": {
+    "dirs": ["sympy/geometry", "sympy/polys"],
+    "terms": ["decompose", "intpoly", "separate", "order", "arbitrary", "list", "dict", "values"]
+  },
+  "189": {
+    "dirs": ["sympy/simplify", "sympy/core"],
+    "terms": ["simplify", "exponent", "evalf", "sub", "res", "power", "symbol"]
+  },
+  "190": {
+    "dirs": ["sympy/core"],
+    "terms": ["mod", "eval", "integer", "base", "zero", "modulo", "pow"]
+  },
+  "191": {
+    "dirs": ["sympy/functions/combinatorial", "sympy/series"],
+    "terms": ["bell", "limit", "infinity", "oo", "unevaluated", "evaluate", "fibonacci", "lucas"]
+  },
+  "192": {
+    "dirs": ["sympy/core"],
+    "terms": ["pickle", "float", "expression", "dump", "load", "long", "base", "valueerror"]
+  },
+  "193": {
+    "dirs": ["sympy/functions/elementary", "sympy/core"],
+    "terms": ["subs", "coth", "log", "tan", "cotm", "nameerror", "integral", "complexinfinity"]
+  },
+  "194": {
+    "dirs": ["sympy/matrices"],
+    "terms": ["matrix", "col_insert", "eye", "ones", "column", "shift", "insert"]
+  },
+  "195": {
+    "dirs": ["sympy/simplify", "sympy/core"],
+    "terms": ["simplify", "inequivalent", "expression", "subs", "symbol", "power"]
+  },
+  "196": {
+    "dirs": ["sympy/core"],
+    "terms": ["substitution", "subs", "undefined", "limit", "expression", "subexpression"]
+  },
+  "197": {
+    "dirs": ["sympy/printing", "sympy/series"],
+    "terms": ["seqformula", "display", "latex", "rendering", "sequence", "backslash", "bracket", "escape"]
+  },
+  "198": {
+    "dirs": ["sympy/simplify", "sympy/core"],
+    "terms": ["simplify", "inconsistency", "integer", "positive", "power", "symbol", "subs"]
+  },
+  "199": {
+    "dirs": ["sympy/vector", "sympy/printing"],
+    "terms": ["vector", "pretty", "printing", "coordsyscartesian", "baseline", "centered", "display", "format"]
+  },
+  "200": {
+    "dirs": ["sympy/printing", "sympy/polys"],
+    "terms": ["latex", "pretty", "str", "printer", "order", "monomials", "poly", "degree"]
+  },
+  "201": {
+    "dirs": ["sympy/polys", "sympy/polys/domains"],
+    "terms": ["poly", "domain", "optionerror", "options", "build", "preprocess", "specification", "error"]
+  },
+  "202": {
+    "dirs": ["sympy/printing"],
+    "terms": ["latex", "printer", "inverse", "trig", "acsc", "asec", "inv_trig_style", "table"]
+  },
+  "203": {
+    "dirs": ["sympy/printing", "sympy/matrices", "sympy/matrices/expressions"],
+    "terms": ["pretty", "matadd", "matrixsymbol", "sympify", "negative", "syntaxerror", "parse"]
+  }
+}

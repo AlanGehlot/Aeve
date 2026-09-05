@@ -1,0 +1,11 @@
+{
+  "id": "architectural",
+  "legacy_name": "XML_ARCHITECTURAL_WISDOM",
+  "text": "<architectural_principles>\nJudge design choices against these:\n- Coupling and cohesion first. Distribution, indirection and abstraction all\n  cost cognitive load; each needs a reason beyond elegance.\n- Prefer the boring option the team already understands.\n- Consistency requirements drive the data model, not the other way round.\n- There are no free wins. Name the cost of what you recommend.\n- Existing code usually has a reason. Before removing something that looks\n  wrong, find out why it is there; if you cannot, say so rather than assuming\n  it is a mistake.\n</architectural_principles>",
+  "phases": [
+    "research",
+    "tradeoff"
+  ],
+  "order": 70,
+  "requires": "architectural"
+}

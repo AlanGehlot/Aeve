@@ -1,0 +1,4 @@
+    public void processPurchase(int count) {
+        // BUG: Adds to inventory instead of deducting
+        this.stock = this.stock + count;
+    }

@@ -1,0 +1,30 @@
+{
+  "name": "aeve_rewind",
+  "description": "Rewinds a file to its previous state from the local file history. Use this if you accidentally truncate, delete, or ruin a file. You can batch revert multiple files.",
+  "phases": ["execution", "research"],
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "Absolute or relative path to the file you want to rewind."
+            },
+            "steps_back": {
+              "type": "integer",
+              "description": "How many versions back to rewind. Default is 1 (the immediately previous version).",
+              "default": 1
+            }
+          },
+          "required": ["file_path"]
+        },
+        "description": "List of files to rewind. BATCH CALLING: ALWAYS pass multiple files in this array if you need to rewind more than one file."
+      }
+    },
+    "required": ["files"]
+  }
+}

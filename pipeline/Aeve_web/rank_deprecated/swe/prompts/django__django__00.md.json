@@ -1,0 +1,22 @@
+{
+  "3": {"dirs": ["django/db/models/fields", "django/db/migrations"], "terms": ["filepathfield", "path", "callable", "makemigrations", "join", "migration", "models", "charfield", "settings", "local"]},
+  "4": {"dirs": ["django/db/models/sql"], "terms": ["order_by", "rawsql", "sqlcompiler", "get_order_by", "without_ordering", "ordering_parts", "search", "group", "newline", "duplicate"]},
+  "5": {"dirs": ["django/core/management/commands", "django/db/migrations", "django/db/backends/base"], "terms": ["sqlmigrate", "atomic", "output_transaction", "connection", "features", "can_rollback_ddl", "begin", "commit", "executor"]},
+  "6": {"dirs": ["django/http"], "terms": ["httpresponse", "memoryview", "content", "bytes", "binaryfield", "postgresql", "sqlite", "response", "memory"]},
+  "7": {"dirs": ["django/db/models"], "terms": ["delete", "instances", "models", "dependencies", "clear", "deletion", "update", "none"]},
+  "8": {"dirs": ["django/contrib/auth/migrations", "django/contrib/auth/management", "django/db/migrations"], "terms": ["auth", "update_proxy_permissions", "proxy", "permissions", "codename", "duplicate", "integrityerror", "migrate"]},
+  "9": {"dirs": ["django/utils", "django/core/management"], "terms": ["autoreloader", "statreloader", "manage", "track", "changes", "runserver", "reloading", "environ", "setdefault"]},
+  "10": {"dirs": ["django/utils", "django/core/management/commands"], "terms": ["autoreload", "statreloader", "valueerror", "embedded", "null", "byte", "pathlib", "runserver", "ticker", "mtime"]},
+  "11": {"dirs": ["django/urls", "django/core/handlers"], "terms": ["debug", "http404", "path", "converter", "to_python", "technical", "response", "valueerror", "resolver"]},
+  "12": {"dirs": ["django/core/checks", "django/db/models"], "terms": ["error", "apps", "models", "table", "name", "db_table", "multiple", "base", "upgrade"]},
+  "13": {"dirs": ["django/core/checks", "django/db/models/fields"], "terms": ["check", "ensure", "max_length", "fits", "longest", "choice", "choices", "field", "value"]},
+  "14": {"dirs": ["django/db/models/sql", "django/db/models"], "terms": ["filtering", "query", "result", "overrides", "group", "internal", "isnull", "values", "annotate", "max"]},
+  "15": {"dirs": ["django/db/migrations", "django/db/models/fields"], "terms": ["migrations", "value", "enum", "object", "name", "default", "charfield", "translation", "status"]},
+  "16": {"dirs": ["django/utils"], "terms": ["http", "parse_http_date", "digit", "year", "check", "incorrect", "rfc850", "rfc7231", "timestamp"]},
+  "17": {"dirs": ["django/db/models"], "terms": ["prevent", "isnull", "lookup", "boolean", "value", "truthy", "falsey", "inner", "join", "outer", "raise", "error"]},
+  "18": {"dirs": ["django/db/migrations", "django/db/migrations/operations"], "terms": ["foreignkey", "to_field", "parameter", "name", "renaming", "primarykey", "model", "alterfield", "renamefield"]},
+  "19": {"dirs": ["django/db/models", "django/db/models/fields"], "terms": ["override", "get_foo_display", "choices", "charfield", "function", "return", "something", "display"]},
+  "20": {"dirs": ["django/db/backends/sqlite3", "django/test"], "terms": ["admin_views", "test_multidb", "fails", "persistent", "test", "sqlite", "database", "locked", "keepdb", "multidatabase"]},
+  "21": {"dirs": ["django/db/migrations", "django/db/models"], "terms": ["makemigrations", "produces", "incorrect", "path", "inner", "classes", "subclass", "field", "model", "enum"]},
+  "22": {"dirs": ["django/urls", "django/core/handlers"], "terms": ["optional", "url", "params", "crash", "view", "functions", "re_path", "format", "render", "positional", "arguments"]}
+}

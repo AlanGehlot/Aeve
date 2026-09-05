@@ -1,0 +1,16 @@
+{
+  "name": "bash",
+  "description": "Executes a shell command in your terminal. Use this to run linters, compile code, or run test suites to verify logic.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "command": {
+        "type": "string",
+        "description": "The bash/shell command to execute."
+      }
+    },
+    "required": [
+      "command"
+    ]
+  }
+}

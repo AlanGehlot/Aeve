@@ -1,0 +1,14 @@
+{
+  "0": {
+    "dirs": ["astropy/modeling"],
+    "terms": ["separability_matrix", "compound", "nested", "separable", "matrix", "separability", "linear1d", "inputs", "outputs"]
+  },
+  "1": {
+    "dirs": ["astropy/nddata"],
+    "terms": ["nddataref", "mask", "propagation", "operand", "handle_mask", "bitwise_or", "multiply", "arithmetic", "none", "nonetype"]
+  },
+  "2": {
+    "dirs": ["astropy/io/fits"],
+    "terms": ["fitsrec", "exponent", "separator", "floating", "point", "output_field", "replace", "encode_ascii", "chararray", "format"]
+  }
+}

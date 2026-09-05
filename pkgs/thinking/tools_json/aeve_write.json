@@ -1,0 +1,25 @@
+{
+  "name": "aeve_write",
+  "description": "Creates a new file and writes the specified content to it. The file and any parent directories will be created for you if they do not exist. Will error if the file already exists unless overwrite is set to true.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "description": "Path to the file to create or overwrite."
+      },
+      "content": {
+        "type": "string",
+        "description": "The exact content to write to the file."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Set to true to overwrite the file if it already exists. Warning: this replaces the entire file contents. Use aeve_edit for modifying existing files."
+      }
+    },
+    "required": [
+      "file",
+      "content"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "research_phase",
+  "legacy_name": "XML_PLANNING_MODE",
+  "text": "<research_phase>\nYOU ARE IN THE RESEARCH PHASE. You are strictly forbidden from writing code, using `aeve_write`, or running `bash` commands to create files. Shell writes will be hard-rejected.\n\n**DAG Architecture Planning:** Use `aeve_skeleton` to quickly map out the architecture. Once you know what files need to be built, your ONLY deliverable is to output a `FINDINGS` block describing the Map-Reduce `invoke_subagent` DAG plan.\n\nStop when more reading stops changing your plan. Then end with a findings block the next phase can execute from:\n\nFINDINGS\n- Agent 1: Will write X (reads Blackboard Key Y)\n- Agent 2: Will write Z (writes to Blackboard Key W)\n\nDo not attempt to write the actual code. The execution phase will handle it.\n</research_phase>",
+  "phases": [
+    "research"
+  ],
+  "order": 60
+}

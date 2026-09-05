@@ -1,0 +1,162 @@
+[
+ {
+  "id": 0,
+  "project": "L2D",
+  "file": "ludo/ai.py",
+  "qname": "choose_move",
+  "line": 29,
+  "kind": "gte_to_gt"
+ },
+ {
+  "id": 1,
+  "project": "L2D",
+  "file": "ludo/ai.py",
+  "qname": "_would_capture",
+  "line": 41,
+  "kind": "lte_to_lt"
+ },
+ {
+  "id": 2,
+  "project": "L2D",
+  "file": "ludo/board.py",
+  "qname": "_can_advance",
+  "line": 60,
+  "kind": "lt_to_lte"
+ },
+ {
+  "id": 3,
+  "project": "L2D",
+  "file": "ludo/board.py",
+  "qname": "legal_moves",
+  "line": 84,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 4,
+  "project": "L2D",
+  "file": "ludo/dice.py",
+  "qname": "roll",
+  "line": 16,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 5,
+  "project": "L2D",
+  "file": "ludo/game.py",
+  "qname": "apply_move",
+  "line": 69,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 6,
+  "project": "L2D",
+  "file": "ludo/game.py",
+  "qname": "ai_move",
+  "line": 78,
+  "kind": "or_to_and"
+ },
+ {
+  "id": 7,
+  "project": "L2D",
+  "file": "ludo/main.py",
+  "qname": "build_players",
+  "line": 41,
+  "kind": "lt_to_lte"
+ },
+ {
+  "id": 8,
+  "project": "L2D",
+  "file": "ludo/renderer.py",
+  "qname": "handle_click",
+  "line": 133,
+  "kind": "false_to_true"
+ },
+ {
+  "id": 9,
+  "project": "L2D",
+  "file": "parser/parser.py",
+  "qname": "peek",
+  "line": 46,
+  "kind": "lt_to_lte"
+ },
+ {
+  "id": 10,
+  "project": "L2D",
+  "file": "parser/parser.py",
+  "qname": "advance",
+  "line": 53,
+  "kind": "ne_to_eq"
+ },
+ {
+  "id": 11,
+  "project": "L2D",
+  "file": "parser/parser.py",
+  "qname": "expect",
+  "line": 63,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 12,
+  "project": "L2D",
+  "file": "parser/tokenizer.py",
+  "qname": "tokenize",
+  "line": 826,
+  "kind": "gt_to_gte"
+ },
+ {
+  "id": 13,
+  "project": "L2D",
+  "file": "parser/tokenizer.py",
+  "qname": "_tokenize_content",
+  "line": 904,
+  "kind": "lt_to_lte"
+ },
+ {
+  "id": 14,
+  "project": "L2D",
+  "file": "parser/linter.py",
+  "qname": "lint_and_autofix",
+  "line": 45,
+  "kind": "gte_to_gt"
+ },
+ {
+  "id": 15,
+  "project": "L2D",
+  "file": "codegen/indexer.py",
+  "qname": "strongconnect",
+  "line": 158,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 16,
+  "project": "L2D",
+  "file": "codegen/generator.py",
+  "qname": "_generate_internal",
+  "line": 132,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 17,
+  "project": "L2D",
+  "file": "cli/tli_app.py",
+  "qname": "handle_settings",
+  "line": 87,
+  "kind": "lte_to_lt"
+ },
+ {
+  "id": 18,
+  "project": "L2D",
+  "file": "ir/converter.py",
+  "qname": "_node",
+  "line": 43,
+  "kind": "eq_to_ne"
+ },
+ {
+  "id": 19,
+  "project": "L2D",
+  "file": "llm/config.py",
+  "qname": "get_provider",
+  "line": 56,
+  "kind": "eq_to_ne"
+ }
+]

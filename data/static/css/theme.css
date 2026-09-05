@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Aeve — theme tokens
+   Every visual choice in the app is one of these variables. The Customize
+   view edits them live and persists them, so "make the whole UI customizable"
+   is literally true: nothing below is hardcoded anywhere else.
+   ========================================================================== */
+:root {
+  /* surfaces */
+  --bg-dark:        #0a0c10;   /* deepest — window frame, sidebar rail   */
+  --bg-sidebar:     #0e1116;   /* sidebar panel                          */
+  --bg-main:        #12151b;   /* main content                           */
+  --bg-elevated:    #171b23;   /* cards, composer                        */
+  --bg-hover:       #1d222c;   /* hover states                           */
+  --bg-active:      #262c39;   /* selected row                           */
+
+  /* text */
+  --text-primary:   #e9ecf2;
+  --text-secondary: #9aa4b4;
+  --text-muted:     #626c7d;
+  --text-inverse:   #0a0c10;
+
+  /* lines + accents */
+  --border:         #212734;
+  --border-light:   #2e3644;
+  --accent:         #d97757;   /* Aeve terracotta                        */
+  --accent-hover:   #e08a6d;
+  --accent-soft:    rgba(217, 119, 87, 0.15);
+  --danger:         #e06c6c;
+  --danger-soft:    rgba(224, 108, 108, 0.12);
+  --success:        #4dbb7f;
+  --success-soft:   rgba(77, 187, 127, 0.12);
+  --warn:           #d9a441;
+  --warn-soft:      rgba(217, 164, 65, 0.14);
+  --info:           #7aa2f7;
+  --info-soft:      rgba(122, 162, 247, 0.13);
+
+  /* code + diffs */
+  --terminal-bg:    #0b0d11;
+  --terminal-text:  #c8d0dc;
+  --add-bg:         rgba(77, 187, 127, 0.10);
+  --add-text:       #7fd6a5;
+  --del-bg:         rgba(224, 108, 108, 0.10);
+  --del-text:       #ef9a9a;
+
+  /* syntax highlighting (file viewer) */
+  --code-comment:   #5f6b7d;
+  --code-keyword:   #c996f5;
+  --code-string:    #8fd49a;
+  --code-number:    #e5a978;
+  --code-function:  #82aaff;
+  --code-class:     #e5c07b;
+  --code-operator:  #89ddff;
+  --code-punct:     #7f8ba3;
+  --code-builtin:   #f0937f;
+  --code-tag:       #f07178;
+  --code-attr:      #ffcb6b;
+  --code-variable:  #d5dae4;
+
+  /* depth */
+  --shadow-1: 0 2px 8px rgba(0,0,0,.25);
+  --shadow-2: 0 12px 40px rgba(0,0,0,.5);
+
+  /* typography — customizable */
+  --font-ui:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:  "JetBrains Mono", "SF Mono", "Consolas", monospace;
+  --font-size:      14px;   /* base — scales the whole UI               */
+  --font-size-sm:   12.5px;
+  --font-size-xs:   11px;
+  --font-size-lg:   16px;
+  --line-height:    1.55;
+  --font-weight:    420;
+
+  /* shape + rhythm — customizable */
+  --radius:         10px;
+  --radius-sm:      7px;
+  --radius-lg:      16px;
+  --space:          8px;      /* base spacing unit                       */
+  --sidebar-width:  264px;
+  --composer-max:   780px;
+
+  /* motion — mac-feel curves */
+  --speed:          140ms;
+  --ease:           cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:       cubic-bezier(0.22, 0.9, 0.3, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.3, 0.45, 1);
+}
+
+/* Light preset — the Customize view can flip to this and then fine-tune */
+:root[data-scheme="light"] {
+  --bg-dark:#e9ebef; --bg-sidebar:#f3f4f7; --bg-main:#ffffff; --bg-elevated:#f7f8fa;
+  --bg-hover:#edeff4; --bg-active:#e3e7ef;
+  --text-primary:#1d2433; --text-secondary:#5a6478; --text-muted:#8b94a7; --text-inverse:#ffffff;
+  --border:#e2e5eb; --border-light:#cfd5e0;
+  --accent-soft: rgba(217, 119, 87, 0.12);
+  --danger:#c74444; --danger-soft: rgba(199, 68, 68, 0.10);
+  --success:#268f5b; --success-soft: rgba(38, 143, 91, 0.10);
+  --warn:#a3720a; --warn-soft: rgba(163, 114, 10, 0.12);
+  --info:#2f6fd6; --info-soft: rgba(47, 111, 214, 0.10);
+  --terminal-bg:#f6f7f9; --terminal-text:#2b3242;
+  --add-bg: rgba(38, 143, 91, 0.10);  --add-text:#1d7a4c;
+  --del-bg: rgba(199, 68, 68, 0.09);  --del-text:#b54545;
+  --shadow-1: 0 2px 8px rgba(20,30,50,.08);
+  --shadow-2: 0 12px 40px rgba(20,30,50,.18);
+
+  --code-comment:#93a0b2; --code-keyword:#7c3aed; --code-string:#1d7a4c;
+  --code-number:#b45309;  --code-function:#1d4ed8; --code-class:#92610a;
+  --code-operator:#0369a1; --code-punct:#64748b;  --code-builtin:#b3403f;
+  --code-tag:#be123c;     --code-attr:#92610a;    --code-variable:#334155;
+}
+
+/* selection + focus ring, from tokens so custom themes stay coherent */
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }

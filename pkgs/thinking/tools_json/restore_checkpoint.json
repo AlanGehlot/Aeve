@@ -1,0 +1,11 @@
+{
+  "name": "restore_checkpoint",
+  "description": "Restore the project's files to a checkpoint from list_checkpoints. This is how you undo changes: restoring a ⚑ task-start checkpoint undoes that entire task. The user is asked to approve first, and the current state is checkpointed before restoring, so a restore is itself reversible.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "checkpoint_id": {"type": "string", "description": "The checkpoint id (or unique prefix) to restore."}
+    },
+    "required": ["checkpoint_id"]
+  }
+}

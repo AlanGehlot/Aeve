@@ -1,0 +1,517 @@
+{
+ "counts": {
+  "B  pool was FULL (300), target lost the race": 34,
+  "PRESENT": 159,
+  "A  gate excluded the target's file": 25,
+  "C  in the gate, pool not full, still not returned": 23
+ },
+ "lost_to_gate": [
+  {
+   "instance_id": "django__django-11620",
+   "file": "django/views/debug.py",
+   "qname": "technical_404_response",
+   "gate": [
+    "django/contrib"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-11797",
+   "file": "django/db/models/lookups.py",
+   "qname": "process_rhs",
+   "gate": [
+    "django/contrib"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-12184",
+   "file": "django/urls/resolvers.py",
+   "qname": "match",
+   "gate": [
+    "django/core",
+    "django/contrib",
+    "django/db"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-12497",
+   "file": "django/db/models/fields/related.py",
+   "qname": "_check_relationship_model",
+   "gate": [
+    "django/contrib"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-13768",
+   "file": "django/dispatch/dispatcher.py",
+   "qname": "send_robust",
+   "gate": [
+    "django/contrib",
+    "django/template"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-14999",
+   "file": "django/db/migrations/operations/models.py",
+   "qname": "database_forwards",
+   "gate": [
+    "django/contrib"
+   ],
+   "terms": 18
+  },
+  {
+   "instance_id": "django__django-15388",
+   "file": "django/template/autoreload.py",
+   "qname": "template_changed",
+   "gate": [
+    "django/contrib"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-16408",
+   "file": "django/db/models/sql/compiler.py",
+   "qname": "get_related_selections",
+   "gate": [
+    "django/test",
+    "django/contrib"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-23314",
+   "file": "lib/mpl_toolkits/mplot3d/axes3d.py",
+   "qname": "draw",
+   "gate": [
+    "lib/matplotlib"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "psf__requests-1963",
+   "file": "requests/sessions.py",
+   "qname": "resolve_redirects",
+   "gate": [
+    "requests/packages"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "psf__requests-3362",
+   "file": "requests/utils.py",
+   "qname": "stream_decode_response_unicode",
+   "gate": [
+    "requests/packages"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "pylint-dev__pylint-7080",
+   "file": "pylint/lint/expand_modules.py",
+   "qname": "_is_ignored_file",
+   "gate": [
+    "pylint/checkers",
+    "pylint/testutils",
+    "pylint/reporters",
+    "pylint/config"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-8273",
+   "file": "sphinx/builders/manpage.py",
+   "qname": "write",
+   "gate": [
+    "sphinx/environment",
+    "sphinx/search",
+    "sphinx/util",
+    "sphinx/transforms",
+    "sphinx/ext"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-8474",
+   "file": "sphinx/domains/std.py",
+   "qname": "_resolve_numref_xref",
+   "gate": [
+    "sphinx/builders",
+    "sphinx/util",
+    "sphinx/transforms",
+    "sphinx/ext",
+    "sphinx/environment"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-12236",
+   "file": "sympy/polys/domains/polynomialring.py",
+   "qname": "from_FractionField",
+   "gate": [
+    "sympy/physics",
+    "sympy/interactive",
+    "sympy/parsing",
+    "sympy/tensor"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-13177",
+   "file": "sympy/core/mod.py",
+   "qname": "doit",
+   "gate": [
+    "sympy/logic"
+   ],
+   "terms": 13
+  },
+  {
+   "instance_id": "sympy__sympy-13647",
+   "file": "sympy/matrices/common.py",
+   "qname": "entry",
+   "gate": [
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics",
+    "sympy/functions"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-13915",
+   "file": "sympy/core/mul.py",
+   "qname": "flatten",
+   "gate": [
+    "sympy/interactive",
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-13971",
+   "file": "sympy/printing/latex.py",
+   "qname": "_print_SeqFormula",
+   "gate": [
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics",
+    "sympy/functions"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-15011",
+   "file": "sympy/utilities/lambdify.py",
+   "qname": "_preprocess",
+   "gate": [
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics",
+    "sympy/functions"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-15609",
+   "file": "sympy/printing/latex.py",
+   "qname": "_print_MatrixElement",
+   "gate": [
+    "sympy/parsing"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-19007",
+   "file": "sympy/matrices/expressions/blockmatrix.py",
+   "qname": "_entry",
+   "gate": [
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics",
+    "sympy/functions"
+   ],
+   "terms": 19
+  },
+  {
+   "instance_id": "sympy__sympy-20212",
+   "file": "sympy/core/power.py",
+   "qname": "__new__",
+   "gate": [
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics",
+    "sympy/functions"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-22840",
+   "file": "sympy/simplify/cse_main.py",
+   "qname": "_find_repeated",
+   "gate": [
+    "sympy/tensor",
+    "sympy/matrices",
+    "sympy/printing",
+    "sympy/polys"
+   ],
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-23262",
+   "file": "sympy/utilities/lambdify.py",
+   "qname": "_recursive_to_string",
+   "gate": [
+    "sympy/parsing",
+    "sympy/tensor",
+    "sympy/physics",
+    "sympy/functions"
+   ],
+   "terms": 24
+  }
+ ],
+ "lost_to_cap": [
+  {
+   "instance_id": "astropy__astropy-12907",
+   "file": "astropy/modeling/separable.py",
+   "qname": "_cstack",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-11001",
+   "file": "django/db/models/sql/compiler.py",
+   "qname": "__init__",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-11133",
+   "file": "django/http/response.py",
+   "qname": "make_bytes",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-12113",
+   "file": "django/db/backends/sqlite3/creation.py",
+   "qname": "test_db_signature",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-12453",
+   "file": "django/db/backends/base/creation.py",
+   "qname": "deserialize_db_from_string",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-12983",
+   "file": "django/utils/text.py",
+   "qname": "slugify",
+   "pool": 300,
+   "terms": 19
+  },
+  {
+   "instance_id": "django__django-13028",
+   "file": "django/db/models/sql/query.py",
+   "qname": "check_filterable",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-13321",
+   "file": "django/contrib/sessions/backends/base.py",
+   "qname": "decode",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-13925",
+   "file": "django/db/models/base.py",
+   "qname": "_check_default_pk",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-14238",
+   "file": "django/db/models/fields/__init__.py",
+   "qname": "__subclasscheck__",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-14667",
+   "file": "django/db/models/sql/query.py",
+   "qname": "add_deferred_loading",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-14672",
+   "file": "django/db/models/fields/reverse_related.py",
+   "qname": "identity",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-16041",
+   "file": "django/forms/formsets.py",
+   "qname": "empty_form",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-16379",
+   "file": "django/core/cache/backends/filebased.py",
+   "qname": "has_key",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "django__django-16873",
+   "file": "django/template/defaultfilters.py",
+   "qname": "join",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-23299",
+   "file": "lib/matplotlib/__init__.py",
+   "qname": "rc_context",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-23476",
+   "file": "lib/matplotlib/figure.py",
+   "qname": "__getstate__",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-25079",
+   "file": "lib/matplotlib/colors.py",
+   "qname": "autoscale",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-25433",
+   "file": "lib/matplotlib/figure.py",
+   "qname": "delaxes",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-26020",
+   "file": "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+   "qname": "_tick_only",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "pydata__xarray-4248",
+   "file": "xarray/core/formatting.py",
+   "qname": "inline_variable_array_repr",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "pydata__xarray-5131",
+   "file": "xarray/core/groupby.py",
+   "qname": "__repr__",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "pylint-dev__pylint-7228",
+   "file": "pylint/config/argument.py",
+   "qname": "_regexp_csv_transfomer",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-25747",
+   "file": "sklearn/utils/_set_output.py",
+   "qname": "_wrap_in_pandas_container",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-7738",
+   "file": "sphinx/ext/napoleon/docstring.py",
+   "qname": "_escape_args_and_kwargs",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-8713",
+   "file": "sphinx/ext/napoleon/docstring.py",
+   "qname": "_parse_other_parameters_section",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-14317",
+   "file": "sympy/printing/latex.py",
+   "qname": "_print_FourierSeries",
+   "pool": 300,
+   "terms": 19
+  },
+  {
+   "instance_id": "sympy__sympy-14817",
+   "file": "sympy/printing/pretty/pretty.py",
+   "qname": "_print_MatAdd",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-17630",
+   "file": "sympy/matrices/expressions/matexpr.py",
+   "qname": "_postprocessor",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-18532",
+   "file": "sympy/core/basic.py",
+   "qname": "atoms",
+   "pool": 300,
+   "terms": 22
+  },
+  {
+   "instance_id": "sympy__sympy-18621",
+   "file": "sympy/matrices/expressions/blockmatrix.py",
+   "qname": "blocks",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-19254",
+   "file": "sympy/polys/factortools.py",
+   "qname": "dup_zz_mignotte_bound",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-21171",
+   "file": "sympy/printing/latex.py",
+   "qname": "_print_SingularityFunction",
+   "pool": 300,
+   "terms": 24
+  },
+  {
+   "instance_id": "sympy__sympy-24152",
+   "file": "sympy/physics/quantum/tensorproduct.py",
+   "qname": "_eval_expand_tensorproduct",
+   "pool": 300,
+   "terms": 24
+  }
+ ]
+}

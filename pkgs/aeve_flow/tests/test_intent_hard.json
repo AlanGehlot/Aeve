@@ -1,0 +1,35 @@
+{
+  "requirement": "Session.prepare_request must instantiate PreparedRequest and merge self.headers.",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "instantiate-prepared-request",
+      "kind": "call",
+      "match": {
+        "file": "sessions_hard_bug.py",
+        "batch": 4,
+        "callee": "PreparedRequest",
+        "scope": "Session.prepare_request"
+      },
+      "expect": {
+      },
+      "severity": "structure",
+      "note": "We must instantiate PreparedRequest, not Request."
+    },
+    {
+      "id": "merge-headers-correct-var",
+      "kind": "call",
+      "match": {
+        "file": "sessions_hard_bug.py",
+        "batch": 4,
+        "callee": "merge_setting"
+      },
+      "expect": {
+        "arg_index": 1,
+        "arg": "self.headers"
+      },
+      "severity": "logic",
+      "note": "Must merge request.headers with self.headers, not self.auth or anything else."
+    }
+  ]
+}

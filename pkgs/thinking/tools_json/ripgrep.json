@@ -1,0 +1,28 @@
+{
+  "name": "ripgrep",
+  "description": "Searches for specific strings or regex patterns across the codebase. Extremely fast because it uses ripgrep locally.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "The regex or text to find."
+      },
+      "path": {
+        "type": "string",
+        "description": "Directory to search in. Defaults to the project root."
+      },
+      "include": {
+        "type": "string",
+        "description": "Glob to restrict search. Leave blank if unknown."
+      },
+      "exclude": {
+        "type": "string",
+        "description": "Glob to ignore. Leave blank if unknown."
+      }
+    },
+    "required": [
+      "pattern"
+    ]
+  }
+}

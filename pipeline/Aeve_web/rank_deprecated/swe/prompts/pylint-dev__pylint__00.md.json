@@ -1,0 +1,124 @@
+{
+  "137": {
+    "dirs": [
+      "pylint/checkers",
+      "pylint/lint"
+    ],
+    "terms": [
+      "notes",
+      "fixme",
+      "w0511",
+      "punctuation",
+      "tags",
+      "option",
+      "regex",
+      "warning",
+      "match",
+      "pattern",
+      "comments"
+    ]
+  },
+  "138": {
+    "dirs": [
+      "pylint/lint",
+      "pylint/config"
+    ],
+    "terms": [
+      "unrecognized",
+      "option",
+      "traceback",
+      "error",
+      "command",
+      "line",
+      "run",
+      "config",
+      "initialization",
+      "arguments",
+      "parser",
+      "exception"
+    ]
+  },
+  "139": {
+    "dirs": [
+      "pylint/lint",
+      "pylint/utils"
+    ],
+    "terms": [
+      "recursive",
+      "ignore",
+      "paths",
+      "discovery",
+      "files",
+      "directories",
+      "walk",
+      "skip",
+      "toml",
+      "settings",
+      "expand",
+      "modules"
+    ]
+  },
+  "140": {
+    "dirs": [
+      "pylint/lint",
+      "pylint/utils"
+    ],
+    "terms": [
+      "module",
+      "name",
+      "init",
+      "file",
+      "directory",
+      "parse",
+      "error",
+      "load",
+      "resolution",
+      "path",
+      "import",
+      "astroid",
+      "expand"
+    ]
+  },
+  "141": {
+    "dirs": [
+      "pylint/config",
+      "pylint/utils"
+    ],
+    "terms": [
+      "rgx",
+      "regex",
+      "pattern",
+      "compile",
+      "error",
+      "argparse",
+      "type",
+      "function",
+      "unicode",
+      "arguments",
+      "manager",
+      "parse",
+      "value"
+    ]
+  },
+  "142": {
+    "dirs": [
+      "pylint/reporters",
+      "pylint/message"
+    ],
+    "terms": [
+      "msg",
+      "template",
+      "category",
+      "braces",
+      "custom",
+      "format",
+      "reporters",
+      "text",
+      "warning",
+      "recognize",
+      "argument",
+      "string",
+      "parse"
+    ]
+  }
+}

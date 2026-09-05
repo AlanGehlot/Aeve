@@ -1,0 +1,12 @@
+{
+  "name": "aeve_prune",
+  "description": "Reduce a source file to selected symbols for focused analysis without writing it.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {"type": "string", "description": "Workspace-relative source path."},
+      "symbols": {"type": "array", "items": {"type": "string"}, "description": "Symbols to retain."}
+    },
+    "required": ["file"]
+  }
+}

@@ -1,0 +1,2052 @@
+{
+ "0": {
+  "dirs": [
+   "astropy/modeling"
+  ],
+  "prefer": [
+   "separable.py"
+  ]
+ },
+ "1": {
+  "dirs": [
+   "astropy/nddata"
+  ],
+  "prefer": []
+ },
+ "2": {
+  "dirs": [
+   "astropy/io/fits"
+  ],
+  "prefer": [
+   "fitsrec.py"
+  ]
+ },
+ "3": {
+  "dirs": [
+   "django/db/models/fields",
+   "django/db/migrations"
+  ],
+  "prefer": [
+   "models.py",
+   "migration.py"
+  ]
+ },
+ "4": {
+  "dirs": [
+   "django/db/models/sql"
+  ],
+  "prefer": []
+ },
+ "5": {
+  "dirs": [
+   "django/core/management/commands",
+   "django/db/migrations",
+   "django/db/backends/base"
+  ],
+  "prefer": [
+   "executor.py",
+   "features.py",
+   "sqlmigrate.py"
+  ]
+ },
+ "6": {
+  "dirs": [
+   "django/http"
+  ],
+  "prefer": [
+   "response.py"
+  ]
+ },
+ "7": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": [
+   "deletion.py"
+  ]
+ },
+ "8": {
+  "dirs": [
+   "django/contrib/auth/migrations",
+   "django/contrib/auth/management",
+   "django/db/migrations"
+  ],
+  "prefer": [
+   "0011_update_proxy_permissions.py"
+  ]
+ },
+ "9": {
+  "dirs": [
+   "django/utils",
+   "django/core/management"
+  ],
+  "prefer": [
+   "runserver.py"
+  ]
+ },
+ "10": {
+  "dirs": [
+   "django/utils",
+   "django/core/management/commands"
+  ],
+  "prefer": [
+   "runserver.py",
+   "autoreload.py"
+  ]
+ },
+ "11": {
+  "dirs": [
+   "django/urls",
+   "django/core/handlers"
+  ],
+  "prefer": []
+ },
+ "12": {
+  "dirs": [
+   "django/core/checks",
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "13": {
+  "dirs": [
+   "django/core/checks",
+   "django/db/models/fields"
+  ],
+  "prefer": []
+ },
+ "14": {
+  "dirs": [
+   "django/db/models/sql",
+   "django/db/models"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "15": {
+  "dirs": [
+   "django/db/migrations",
+   "django/db/models/fields"
+  ],
+  "prefer": []
+ },
+ "16": {
+  "dirs": [
+   "django/utils"
+  ],
+  "prefer": []
+ },
+ "17": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "18": {
+  "dirs": [
+   "django/db/migrations",
+   "django/db/migrations/operations"
+  ],
+  "prefer": []
+ },
+ "19": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/fields"
+  ],
+  "prefer": []
+ },
+ "20": {
+  "dirs": [
+   "django/db/backends/sqlite3",
+   "django/test"
+  ],
+  "prefer": []
+ },
+ "21": {
+  "dirs": [
+   "django/db/migrations",
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "22": {
+  "dirs": [
+   "django/urls",
+   "django/core/handlers"
+  ],
+  "prefer": []
+ },
+ "23": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/fields"
+  ],
+  "prefer": []
+ },
+ "24": {
+  "dirs": [
+   "django/core/checks",
+   "django/utils/translation"
+  ],
+  "prefer": [
+   "translation.py"
+  ]
+ },
+ "25": {
+  "dirs": [
+   "django/contrib/admin",
+   "django/contrib/postgres/fields"
+  ],
+  "prefer": [
+   "utils.py",
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py"
+  ]
+ },
+ "26": {
+  "dirs": [
+   "django/test",
+   "django/db/backends/base"
+  ],
+  "prefer": [
+   "creation.py"
+  ]
+ },
+ "27": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "28": {
+  "dirs": [
+   "django/core/checks",
+   "django/db/models/fields"
+  ],
+  "prefer": []
+ },
+ "29": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "30": {
+  "dirs": [
+   "django/views"
+  ],
+  "prefer": [
+   "debug.py"
+  ]
+ },
+ "31": {
+  "dirs": [
+   "django/db/backends/base",
+   "django/db/migrations"
+  ],
+  "prefer": [
+   "fields.py",
+   "schema.py",
+   "migration.py"
+  ]
+ },
+ "32": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "33": {
+  "dirs": [
+   "django/core/checks",
+   "django/db/models"
+  ],
+  "prefer": [
+   "model_checks.py"
+  ]
+ },
+ "34": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "35": {
+  "dirs": [
+   "django/utils"
+  ],
+  "prefer": []
+ },
+ "36": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "37": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "38": {
+  "dirs": [
+   "django/contrib/syndication"
+  ],
+  "prefer": [
+   "views.py"
+  ]
+ },
+ "39": {
+  "dirs": [
+   "django/forms",
+   "django/db/models",
+   "django/db/models/fields"
+  ],
+  "prefer": [
+   "options.py"
+  ]
+ },
+ "40": {
+  "dirs": [
+   "django/contrib/sessions",
+   "django/contrib/sessions/backends"
+  ],
+  "prefer": [
+   "cache.py",
+   "base_session.py"
+  ]
+ },
+ "41": {
+  "dirs": [
+   "django/contrib/admin"
+  ],
+  "prefer": [
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py"
+  ]
+ },
+ "42": {
+  "dirs": [
+   "django/test",
+   "django/db/backends"
+  ],
+  "prefer": [
+   "runner.py"
+  ]
+ },
+ "43": {
+  "dirs": [
+   "django/contrib/auth"
+  ],
+  "prefer": [
+   "password_validation.py",
+   "0003_alter_user_email_max_length.py"
+  ]
+ },
+ "44": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "45": {
+  "dirs": [
+   "django/core/management"
+  ],
+  "prefer": []
+ },
+ "46": {
+  "dirs": [
+   "django/core/management",
+   "django/core/management/commands"
+  ],
+  "prefer": [
+   "shell.py"
+  ]
+ },
+ "47": {
+  "dirs": [
+   "django/contrib/admin"
+  ],
+  "prefer": [
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py"
+  ]
+ },
+ "48": {
+  "dirs": [
+   "django/dispatch"
+  ],
+  "prefer": []
+ },
+ "49": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "50": {
+  "dirs": [
+   "django/forms"
+  ],
+  "prefer": []
+ },
+ "51": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "52": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "53": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "54": {
+  "dirs": [
+   "django/urls"
+  ],
+  "prefer": []
+ },
+ "55": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": [
+   "options.py"
+  ]
+ },
+ "56": {
+  "dirs": [
+   "django/core/management"
+  ],
+  "prefer": [
+   "startapp.py"
+  ]
+ },
+ "57": {
+  "dirs": [
+   "django/forms"
+  ],
+  "prefer": [
+   "boundfield.py"
+  ]
+ },
+ "58": {
+  "dirs": [
+   "django/db/migrations"
+  ],
+  "prefer": [
+   "writer.py",
+   "models.py",
+   "migration.py"
+  ]
+ },
+ "59": {
+  "dirs": [
+   "django/forms"
+  ],
+  "prefer": [
+   "formsets.py"
+  ]
+ },
+ "60": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": []
+ },
+ "61": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": [
+   "proxy.py"
+  ]
+ },
+ "62": {
+  "dirs": [
+   "django/db/models"
+  ],
+  "prefer": [
+   "related.py",
+   "reverse_related.py",
+   "related_lookups.py",
+   "related_descriptors.py"
+  ]
+ },
+ "63": {
+  "dirs": [
+   "django/contrib/admin/views",
+   "django/contrib/admin"
+  ],
+  "prefer": [
+   "admin_urls.py",
+   "admin_list.py",
+   "autocomplete.py",
+   "admin_modify.py"
+  ]
+ },
+ "64": {
+  "dirs": [
+   "django/utils",
+   "django/views/decorators"
+  ],
+  "prefer": []
+ },
+ "65": {
+  "dirs": [
+   "django/contrib/admin",
+   "django/contrib/admin/templatetags"
+  ],
+  "prefer": [
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py"
+  ]
+ },
+ "66": {
+  "dirs": [
+   "django/db/backends/sqlite3",
+   "django/db/migrations/operations"
+  ],
+  "prefer": []
+ },
+ "67": {
+  "dirs": [
+   "django/db/migrations/operations",
+   "django/db/migrations"
+  ],
+  "prefer": []
+ },
+ "68": {
+  "dirs": [
+   "django/forms"
+  ],
+  "prefer": []
+ },
+ "69": {
+  "dirs": [
+   "django/forms",
+   "django/core"
+  ],
+  "prefer": [
+   "validators.py"
+  ]
+ },
+ "70": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "query_utils.py"
+  ]
+ },
+ "71": {
+  "dirs": [
+   "django/db/migrations",
+   "django/db"
+  ],
+  "prefer": [
+   "schema.py"
+  ]
+ },
+ "72": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "query.py",
+   "compiler.py",
+   "query_utils.py"
+  ]
+ },
+ "73": {
+  "dirs": [
+   "django/contrib/messages/storage",
+   "django/contrib/messages"
+  ],
+  "prefer": []
+ },
+ "74": {
+  "dirs": [
+   "django/utils",
+   "django/core/management/commands"
+  ],
+  "prefer": [
+   "runserver.py",
+   "autoreload.py"
+  ]
+ },
+ "75": {
+  "dirs": [
+   "django/utils"
+  ],
+  "prefer": []
+ },
+ "76": {
+  "dirs": [
+   "django/utils",
+   "django/http"
+  ],
+  "prefer": []
+ },
+ "77": {
+  "dirs": [
+   "django/db/migrations/operations",
+   "django/db/backends/base"
+  ],
+  "prefer": []
+ },
+ "78": {
+  "dirs": [
+   "django/db/migrations/operations",
+   "django/db/backends/base"
+  ],
+  "prefer": []
+ },
+ "79": {
+  "dirs": [
+   "django/core/management"
+  ],
+  "prefer": []
+ },
+ "80": {
+  "dirs": [
+   "django/utils"
+  ],
+  "prefer": [
+   "template.py"
+  ]
+ },
+ "81": {
+  "dirs": [
+   "django/template",
+   "django/core/checks"
+  ],
+  "prefer": [
+   "templates.py"
+  ]
+ },
+ "82": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "proxy.py",
+   "related.py",
+   "reverse_related.py",
+   "related_lookups.py"
+  ]
+ },
+ "83": {
+  "dirs": [
+   "django/core/management/commands"
+  ],
+  "prefer": [
+   "inspectdb.py"
+  ]
+ },
+ "84": {
+  "dirs": [
+   "django/db/backends/postgresql",
+   "django/core/management/commands"
+  ],
+  "prefer": [
+   "client.py",
+   "dbshell.py"
+  ]
+ },
+ "85": {
+  "dirs": [
+   "django/db/migrations",
+   "django/core/serializers"
+  ],
+  "prefer": [
+   "serializer.py",
+   "xml_serializer.py"
+  ]
+ },
+ "86": {
+  "dirs": [
+   "django/forms"
+  ],
+  "prefer": []
+ },
+ "87": {
+  "dirs": [
+   "django/utils"
+  ],
+  "prefer": [
+   "numberformat.py"
+  ]
+ },
+ "88": {
+  "dirs": [
+   "django/contrib/auth",
+   "django/contrib/admin"
+  ],
+  "prefer": [
+   "admin.py",
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py"
+  ]
+ },
+ "89": {
+  "dirs": [
+   "django/forms",
+   "django/contrib/admin"
+  ],
+  "prefer": [
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py",
+   "0001_initial.py"
+  ]
+ },
+ "90": {
+  "dirs": [
+   "django/contrib/sitemaps"
+  ],
+  "prefer": []
+ },
+ "91": {
+  "dirs": [
+   "django/core/cache/backends"
+  ],
+  "prefer": []
+ },
+ "92": {
+  "dirs": [
+   "django/core/management/commands",
+   "django/contrib/auth"
+  ],
+  "prefer": [
+   "migrate.py",
+   "0011_update_proxy_permissions.py"
+  ]
+ },
+ "93": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "related.py",
+   "reverse_related.py",
+   "related_lookups.py",
+   "related_descriptors.py"
+  ]
+ },
+ "94": {
+  "dirs": [
+   "django/contrib/admin/templatetags"
+  ],
+  "prefer": [
+   "admin_modify.py",
+   "admin_urls.py",
+   "admin_list.py"
+  ]
+ },
+ "95": {
+  "dirs": [
+   "django/db/migrations"
+  ],
+  "prefer": [
+   "optimizer.py",
+   "migration.py"
+  ]
+ },
+ "96": {
+  "dirs": [
+   "django/contrib/admin"
+  ],
+  "prefer": [
+   "admin_urls.py",
+   "admin_list.py",
+   "admin_modify.py"
+  ]
+ },
+ "97": {
+  "dirs": [
+   "django/db/migrations"
+  ],
+  "prefer": []
+ },
+ "98": {
+  "dirs": [
+   "django/template"
+  ],
+  "prefer": []
+ },
+ "99": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": [
+   "reverse_related.py",
+   "related.py",
+   "related_lookups.py",
+   "related_descriptors.py"
+  ]
+ },
+ "100": {
+  "dirs": [
+   "django/db/models",
+   "django/db/models/sql"
+  ],
+  "prefer": []
+ },
+ "101": {
+  "dirs": [
+   "django/db/migrations",
+   "django/db/models"
+  ],
+  "prefer": []
+ },
+ "102": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/_api"
+  ],
+  "prefer": [
+   "compare.py"
+  ]
+ },
+ "103": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": [
+   "colors.py",
+   "artist.py"
+  ]
+ },
+ "104": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/backends"
+  ],
+  "prefer": [
+   "_pylab_helpers.py",
+   "pylab.py",
+   "figure.py",
+   "backend_wx.py"
+  ]
+ },
+ "105": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/mpl_toolkits/mplot3d",
+   "lib/matplotlib/projections"
+  ],
+  "prefer": []
+ },
+ "106": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/backends"
+  ],
+  "prefer": [
+   "backend_macosx.py",
+   "figure.py",
+   "backend_wx.py",
+   "backend_qt.py"
+  ]
+ },
+ "107": {
+  "dirs": [
+   "lib/mpl_toolkits/mplot3d",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": [
+   "axes3d.py"
+  ]
+ },
+ "108": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": [
+   "legend.py",
+   "figure.py",
+   "legend_handler.py"
+  ]
+ },
+ "109": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/backends"
+  ],
+  "prefer": [
+   "figure.py",
+   "backend_wx.py",
+   "backend_qt.py",
+   "backend_ps.py"
+  ]
+ },
+ "110": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": [
+   "_tight_layout.py",
+   "_constrained_layout.py",
+   "figure.py",
+   "_tight_bbox.py"
+  ]
+ },
+ "111": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": [
+   "cbook.py"
+  ]
+ },
+ "112": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": []
+ },
+ "113": {
+  "dirs": [
+   "lib/matplotlib"
+  ],
+  "prefer": [
+   "colors.py"
+  ]
+ },
+ "114": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": [
+   "image.py",
+   "colorbar.py"
+  ]
+ },
+ "115": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/backends"
+  ],
+  "prefer": [
+   "legend.py",
+   "figure.py",
+   "legend_handler.py"
+  ]
+ },
+ "116": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/backends"
+  ],
+  "prefer": [
+   "pyplot.py",
+   "widgets.py",
+   "_blocking_input.py"
+  ]
+ },
+ "117": {
+  "dirs": [
+   "lib/matplotlib"
+  ],
+  "prefer": [
+   "colors.py",
+   "colorbar.py"
+  ]
+ },
+ "118": {
+  "dirs": [
+   "lib/matplotlib",
+   "lib/matplotlib/axes"
+  ],
+  "prefer": []
+ },
+ "119": {
+  "dirs": [
+   "lib/mpl_toolkits/axes_grid1",
+   "lib/matplotlib"
+  ],
+  "prefer": []
+ },
+ "120": {
+  "dirs": [
+   "seaborn",
+   "seaborn/_core"
+  ],
+  "prefer": [
+   "order.py"
+  ]
+ },
+ "121": {
+  "dirs": [
+   "seaborn/_core",
+   "seaborn/_stats"
+  ],
+  "prefer": [
+   "groupby.py",
+   "regression.py"
+  ]
+ },
+ "122": {
+  "dirs": [
+   "seaborn/_core"
+  ],
+  "prefer": [
+   "scales.py"
+  ]
+ },
+ "123": {
+  "dirs": [
+   "seaborn"
+  ],
+  "prefer": [
+   "axisgrid.py"
+  ]
+ },
+ "124": {
+  "dirs": [
+   "src/flask"
+  ],
+  "prefer": []
+ },
+ "125": {
+  "dirs": [
+   "src/flask"
+  ],
+  "prefer": [
+   "config.py"
+  ]
+ },
+ "126": {
+  "dirs": [
+   "src/flask"
+  ],
+  "prefer": []
+ },
+ "127": {
+  "dirs": [
+   "requests"
+  ],
+  "prefer": [
+   "request.py"
+  ]
+ },
+ "128": {
+  "dirs": [
+   "requests"
+  ],
+  "prefer": [
+   "sessions.py"
+  ]
+ },
+ "129": {
+  "dirs": [
+   "requests",
+   "requests/packages/urllib3"
+  ],
+  "prefer": [
+   "exceptions.py"
+  ]
+ },
+ "130": {
+  "dirs": [
+   "requests"
+  ],
+  "prefer": [
+   "request.py"
+  ]
+ },
+ "131": {
+  "dirs": [
+   "requests"
+  ],
+  "prefer": [
+   "hooks.py",
+   "request.py"
+  ]
+ },
+ "132": {
+  "dirs": [
+   "xarray/core"
+  ],
+  "prefer": [
+   "concat.py",
+   "missing.py",
+   "dataset.py"
+  ]
+ },
+ "133": {
+  "dirs": [
+   "xarray/core"
+  ],
+  "prefer": [
+   "dataset.py",
+   "variable.py",
+   "duck_array_ops.py",
+   "dask_array_ops.py"
+  ]
+ },
+ "134": {
+  "dirs": [
+   "xarray/core"
+  ],
+  "prefer": [
+   "dataset.py",
+   "formatting.py"
+  ]
+ },
+ "135": {
+  "dirs": [
+   "xarray/core"
+  ],
+  "prefer": [
+   "dataarray.py"
+  ]
+ },
+ "136": {
+  "dirs": [
+   "xarray/core"
+  ],
+  "prefer": [
+   "groupby.py",
+   "formatting.py"
+  ]
+ },
+ "137": {
+  "dirs": [
+   "pylint/checkers",
+   "pylint/lint"
+  ],
+  "prefer": []
+ },
+ "138": {
+  "dirs": [
+   "pylint/lint",
+   "pylint/config"
+  ],
+  "prefer": [
+   "option_parser.py",
+   "config_file_parser.py",
+   "config_initialization.py",
+   "option.py"
+  ]
+ },
+ "139": {
+  "dirs": [
+   "pylint/lint",
+   "pylint/utils"
+  ],
+  "prefer": [
+   "expand_modules.py"
+  ]
+ },
+ "140": {
+  "dirs": [
+   "pylint/lint",
+   "pylint/utils"
+  ],
+  "prefer": [
+   "expand_modules.py"
+  ]
+ },
+ "141": {
+  "dirs": [
+   "pylint/config",
+   "pylint/utils"
+  ],
+  "prefer": [
+   "arguments_manager.py",
+   "arguments_provider.py",
+   "option_manager_mixin.py"
+  ]
+ },
+ "142": {
+  "dirs": [
+   "pylint/reporters",
+   "pylint/message"
+  ],
+  "prefer": []
+ },
+ "143": {
+  "dirs": [
+   "src/_pytest/assertion",
+   "src/_pytest/_code"
+  ],
+  "prefer": [
+   "rewrite.py"
+  ]
+ },
+ "144": {
+  "dirs": [
+   "src/_pytest",
+   "src/_pytest/config"
+  ],
+  "prefer": []
+ },
+ "145": {
+  "dirs": [
+   "src/_pytest",
+   "src/_pytest/config"
+  ],
+  "prefer": [
+   "scope.py",
+   "terminal.py",
+   "fixtures.py"
+  ]
+ },
+ "146": {
+  "dirs": [
+   "src/_pytest"
+  ],
+  "prefer": []
+ },
+ "147": {
+  "dirs": [
+   "src/_pytest/assertion"
+  ],
+  "prefer": []
+ },
+ "148": {
+  "dirs": [
+   "src/_pytest"
+  ],
+  "prefer": [
+   "reports.py"
+  ]
+ },
+ "149": {
+  "dirs": [
+   "src/_pytest/config",
+   "src/_pytest"
+  ],
+  "prefer": []
+ },
+ "150": {
+  "dirs": [
+   "src/_pytest",
+   "src/_pytest/_code"
+  ],
+  "prefer": []
+ },
+ "151": {
+  "dirs": [
+   "src/_pytest",
+   "src/_pytest/config"
+  ],
+  "prefer": []
+ },
+ "152": {
+  "dirs": [
+   "src/_pytest/mark",
+   "src/_pytest"
+  ],
+  "prefer": [
+   "skipping.py"
+  ]
+ },
+ "153": {
+  "dirs": [
+   "src/_pytest"
+  ],
+  "prefer": [
+   "tmpdir.py"
+  ]
+ },
+ "154": {
+  "dirs": [
+   "src/_pytest/mark",
+   "src/_pytest"
+  ],
+  "prefer": []
+ },
+ "155": {
+  "dirs": [
+   "src/_pytest/assertion",
+   "src/_pytest/_code"
+  ],
+  "prefer": []
+ },
+ "156": {
+  "dirs": [
+   "sklearn/linear_model"
+  ],
+  "prefer": [
+   "ridge.py"
+  ]
+ },
+ "157": {
+  "dirs": [
+   "sklearn/utils"
+  ],
+  "prefer": [
+   "validation.py"
+  ]
+ },
+ "158": {
+  "dirs": [
+   "sklearn/mixture"
+  ],
+  "prefer": [
+   "gaussian_mixture.py",
+   "bayesian_mixture.py"
+  ]
+ },
+ "159": {
+  "dirs": [
+   "sklearn/preprocessing"
+  ],
+  "prefer": []
+ },
+ "160": {
+  "dirs": [
+   "sklearn/mixture"
+  ],
+  "prefer": [
+   "gaussian_mixture.py",
+   "bayesian_mixture.py"
+  ]
+ },
+ "161": {
+  "dirs": [
+   "sklearn/decomposition"
+  ],
+  "prefer": []
+ },
+ "162": {
+  "dirs": [
+   "sklearn/ensemble"
+  ],
+  "prefer": []
+ },
+ "163": {
+  "dirs": [
+   "sklearn/metrics",
+   "sklearn/feature_selection"
+  ],
+  "prefer": [
+   "regression.py",
+   "mutual_info_.py"
+  ]
+ },
+ "164": {
+  "dirs": [
+   "sklearn/utils",
+   "sklearn/linear_model",
+   "sklearn"
+  ],
+  "prefer": [
+   "_config.py"
+  ]
+ },
+ "165": {
+  "dirs": [
+   "sklearn/ensemble"
+  ],
+  "prefer": [
+   "weight_boosting.py"
+  ]
+ },
+ "166": {
+  "dirs": [
+   "sklearn/linear_model"
+  ],
+  "prefer": []
+ },
+ "167": {
+  "dirs": [
+   "sklearn/neighbors",
+   "sklearn/utils"
+  ],
+  "prefer": [
+   "validation.py"
+  ]
+ },
+ "168": {
+  "dirs": [
+   "sklearn/svm"
+  ],
+  "prefer": []
+ },
+ "169": {
+  "dirs": [
+   "sklearn/cluster"
+  ],
+  "prefer": [
+   "affinity_propagation_.py"
+  ]
+ },
+ "170": {
+  "dirs": [
+   "sklearn/metrics/cluster",
+   "sklearn/metrics"
+  ],
+  "prefer": [
+   "regression.py"
+  ]
+ },
+ "171": {
+  "dirs": [
+   "sklearn/compose"
+  ],
+  "prefer": []
+ },
+ "172": {
+  "dirs": [
+   "sklearn",
+   "sklearn/utils"
+  ],
+  "prefer": []
+ },
+ "173": {
+  "dirs": [
+   "sphinx/environment/collectors",
+   "sphinx/directives",
+   "sphinx/transforms",
+   "sphinx/domains"
+  ],
+  "prefer": [
+   "index.py",
+   "toctree.py"
+  ]
+ },
+ "174": {
+  "dirs": [
+   "sphinx/ext/autosummary"
+  ],
+  "prefer": [
+   "generate.py"
+  ]
+ },
+ "175": {
+  "dirs": [
+   "sphinx/ext/napoleon"
+  ],
+  "prefer": []
+ },
+ "176": {
+  "dirs": [
+   "sphinx/builders"
+  ],
+  "prefer": []
+ },
+ "177": {
+  "dirs": [
+   "sphinx/ext/autodoc"
+  ],
+  "prefer": [
+   "typehints.py"
+  ]
+ },
+ "178": {
+  "dirs": [
+   "sphinx/ext/autodoc"
+  ],
+  "prefer": []
+ },
+ "179": {
+  "dirs": [
+   "sphinx/environment/adapters",
+   "sphinx/environment/collectors",
+   "sphinx/builders/latex",
+   "sphinx/transforms"
+  ],
+  "prefer": [
+   "references.py"
+  ]
+ },
+ "180": {
+  "dirs": [
+   "sphinx/ext/autodoc"
+  ],
+  "prefer": []
+ },
+ "181": {
+  "dirs": [
+   "sphinx/ext/napoleon"
+  ],
+  "prefer": []
+ },
+ "182": {
+  "dirs": [
+   "sphinx/ext"
+  ],
+  "prefer": [
+   "viewcode.py"
+  ]
+ },
+ "183": {
+  "dirs": [
+   "sphinx/ext/autodoc"
+  ],
+  "prefer": []
+ },
+ "184": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/functions/elementary"
+  ],
+  "prefer": [
+   "trigsimp.py",
+   "simplify.py",
+   "exponential.py",
+   "trigonometric.py"
+  ]
+ },
+ "185": {
+  "dirs": [
+   "sympy/printing"
+  ],
+  "prefer": [
+   "latex.py",
+   "pretty.py",
+   "printer.py",
+   "pretty_symbology.py"
+  ]
+ },
+ "186": {
+  "dirs": [
+   "sympy/polys",
+   "sympy/core"
+  ],
+  "prefer": [
+   "symbol.py"
+  ]
+ },
+ "187": {
+  "dirs": [
+   "sympy/combinatorics"
+  ],
+  "prefer": [
+   "group_constructs.py"
+  ]
+ },
+ "188": {
+  "dirs": [
+   "sympy/geometry",
+   "sympy/polys"
+  ],
+  "prefer": []
+ },
+ "189": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/core"
+  ],
+  "prefer": [
+   "power.py",
+   "evalf.py",
+   "symbol.py",
+   "simplify.py"
+  ]
+ },
+ "190": {
+  "dirs": [
+   "sympy/core"
+  ],
+  "prefer": []
+ },
+ "191": {
+  "dirs": [
+   "sympy/functions/combinatorial",
+   "sympy/series"
+  ],
+  "prefer": [
+   "bench_limit.py"
+  ]
+ },
+ "192": {
+  "dirs": [
+   "sympy/core"
+  ],
+  "prefer": []
+ },
+ "193": {
+  "dirs": [
+   "sympy/functions/elementary",
+   "sympy/core"
+  ],
+  "prefer": []
+ },
+ "194": {
+  "dirs": [
+   "sympy/matrices"
+  ],
+  "prefer": [
+   "bench_matrix.py"
+  ]
+ },
+ "195": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/core"
+  ],
+  "prefer": [
+   "power.py",
+   "symbol.py",
+   "simplify.py"
+  ]
+ },
+ "196": {
+  "dirs": [
+   "sympy/core"
+  ],
+  "prefer": []
+ },
+ "197": {
+  "dirs": [
+   "sympy/printing",
+   "sympy/series"
+  ],
+  "prefer": [
+   "latex.py"
+  ]
+ },
+ "198": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/core"
+  ],
+  "prefer": [
+   "power.py",
+   "symbol.py",
+   "simplify.py"
+  ]
+ },
+ "199": {
+  "dirs": [
+   "sympy/vector",
+   "sympy/printing"
+  ],
+  "prefer": [
+   "vector.py",
+   "pretty.py",
+   "pretty_symbology.py"
+  ]
+ },
+ "200": {
+  "dirs": [
+   "sympy/printing",
+   "sympy/polys"
+  ],
+  "prefer": [
+   "latex.py",
+   "pretty.py",
+   "printer.py",
+   "monomials.py"
+  ]
+ },
+ "201": {
+  "dirs": [
+   "sympy/polys",
+   "sympy/polys/domains"
+  ],
+  "prefer": [
+   "domain.py"
+  ]
+ },
+ "202": {
+  "dirs": [
+   "sympy/printing"
+  ],
+  "prefer": [
+   "latex.py",
+   "printer.py"
+  ]
+ },
+ "203": {
+  "dirs": [
+   "sympy/printing",
+   "sympy/matrices",
+   "sympy/matrices/expressions"
+  ],
+  "prefer": [
+   "pretty.py",
+   "matadd.py",
+   "pretty_symbology.py"
+  ]
+ },
+ "204": {
+  "dirs": [
+   "sympy/utilities"
+  ],
+  "prefer": [
+   "lambdify.py"
+  ]
+ },
+ "205": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/functions/elementary"
+  ],
+  "prefer": [
+   "trigsimp.py",
+   "simplify.py"
+  ]
+ },
+ "206": {
+  "dirs": [
+   "sympy/printing"
+  ],
+  "prefer": [
+   "latex.py",
+   "printer.py"
+  ]
+ },
+ "207": {
+  "dirs": [
+   "sympy/geometry"
+  ],
+  "prefer": []
+ },
+ "208": {
+  "dirs": [
+   "sympy/printing"
+  ],
+  "prefer": [
+   "pretty.py",
+   "printer.py",
+   "pretty_symbology.py"
+  ]
+ },
+ "209": {
+  "dirs": [
+   "sympy/utilities",
+   "sympy/codegen"
+  ],
+  "prefer": [
+   "codegen.py",
+   "autowrap.py",
+   "array_utils.py"
+  ]
+ },
+ "210": {
+  "dirs": [
+   "sympy/sets"
+  ],
+  "prefer": [
+   "intersection.py"
+  ]
+ },
+ "211": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/core"
+  ],
+  "prefer": [
+   "trigsimp.py",
+   "simplify.py"
+  ]
+ },
+ "212": {
+  "dirs": [
+   "sympy/matrices/expressions"
+  ],
+  "prefer": [
+   "matmul.py",
+   "blockmatrix.py"
+  ]
+ },
+ "213": {
+  "dirs": [
+   "sympy/core",
+   "sympy/parsing"
+  ],
+  "prefer": [
+   "symbol.py",
+   "sympify.py",
+   "bench_sympify.py",
+   "_parse_latex_antlr.py"
+  ]
+ },
+ "214": {
+  "dirs": [
+   "sympy/solvers"
+  ],
+  "prefer": [
+   "solvers.py",
+   "diophantine.py",
+   "bench_solvers.py"
+  ]
+ },
+ "215": {
+  "dirs": [
+   "sympy/ntheory"
+  ],
+  "prefer": [
+   "residue_ntheory.py"
+  ]
+ },
+ "216": {
+  "dirs": [
+   "sympy/core"
+  ],
+  "prefer": []
+ },
+ "217": {
+  "dirs": [
+   "sympy/matrices/expressions",
+   "sympy/matrices"
+  ],
+  "prefer": [
+   "dense.py",
+   "bench_matrix.py"
+  ]
+ },
+ "218": {
+  "dirs": [
+   "sympy/polys"
+  ],
+  "prefer": []
+ },
+ "219": {
+  "dirs": [
+   "sympy/utilities"
+  ],
+  "prefer": [
+   "iterables.py"
+  ]
+ },
+ "220": {
+  "dirs": [
+   "sympy/matrices/expressions"
+  ],
+  "prefer": [
+   "blockmatrix.py"
+  ]
+ },
+ "221": {
+  "dirs": [
+   "sympy/polys"
+  ],
+  "prefer": [
+   "factortools.py"
+  ]
+ },
+ "222": {
+  "dirs": [
+   "sympy/physics/mechanics",
+   "sympy/physics/vector"
+  ],
+  "prefer": [
+   "point.py"
+  ]
+ },
+ "223": {
+  "dirs": [
+   "sympy/utilities"
+  ],
+  "prefer": [
+   "iterables.py"
+  ]
+ },
+ "224": {
+  "dirs": [
+   "sympy/core"
+  ],
+  "prefer": []
+ },
+ "225": {
+  "dirs": [
+   "sympy/core",
+   "sympy/simplify",
+   "sympy/parsing",
+   "sympy/functions/elementary"
+  ],
+  "prefer": [
+   "sympify.py",
+   "simplify.py",
+   "bench_sympify.py",
+   "_parse_latex_antlr.py"
+  ]
+ },
+ "226": {
+  "dirs": [
+   "sympy/physics/units"
+  ],
+  "prefer": []
+ },
+ "227": {
+  "dirs": [
+   "sympy/printing",
+   "sympy/physics/continuum_mechanics"
+  ],
+  "prefer": [
+   "latex.py",
+   "printer.py"
+  ]
+ },
+ "228": {
+  "dirs": [
+   "sympy/core",
+   "sympy/functions/elementary",
+   "sympy/polys"
+  ],
+  "prefer": [
+   "piecewise.py"
+  ]
+ },
+ "229": {
+  "dirs": [
+   "sympy/parsing/latex"
+  ],
+  "prefer": [
+   "_parse_latex_antlr.py",
+   "_build_latex_antlr.py"
+  ]
+ },
+ "230": {
+  "dirs": [
+   "sympy/core",
+   "sympy/functions/elementary"
+  ],
+  "prefer": []
+ },
+ "231": {
+  "dirs": [
+   "sympy/polys"
+  ],
+  "prefer": [
+   "monomials.py"
+  ]
+ },
+ "232": {
+  "dirs": [
+   "sympy/solvers"
+  ],
+  "prefer": []
+ },
+ "233": {
+  "dirs": [
+   "sympy/core",
+   "sympy/geometry",
+   "sympy/parsing"
+  ],
+  "prefer": [
+   "sympify.py",
+   "bench_sympify.py",
+   "_parse_latex_antlr.py",
+   "_parse_autolev_antlr.py"
+  ]
+ },
+ "234": {
+  "dirs": [
+   "sympy/simplify",
+   "sympy/matrices/expressions"
+  ],
+  "prefer": []
+ },
+ "235": {
+  "dirs": [
+   "sympy/printing",
+   "sympy/vector",
+   "sympy/physics/vector"
+  ],
+  "prefer": [
+   "vector.py",
+   "pretty.py",
+   "pretty_symbology.py"
+  ]
+ },
+ "236": {
+  "dirs": [
+   "sympy/printing",
+   "sympy/utilities"
+  ],
+  "prefer": [
+   "python.py",
+   "printer.py",
+   "lambdify.py"
+  ]
+ },
+ "237": {
+  "dirs": [
+   "sympy/physics/units"
+  ],
+  "prefer": [
+   "dimension_definitions.py"
+  ]
+ },
+ "238": {
+  "dirs": [
+   "sympy/parsing"
+  ],
+  "prefer": [
+   "mathematica.py",
+   "_parse_latex_antlr.py",
+   "_parse_autolev_antlr.py"
+  ]
+ },
+ "239": {
+  "dirs": [
+   "sympy/physics/quantum",
+   "sympy/core"
+  ],
+  "prefer": [
+   "bench_expand.py",
+   "tensorproduct.py"
+  ]
+ },
+ "240": {
+  "dirs": [
+   "sympy/physics/units"
+  ],
+  "prefer": [
+   "dimension_definitions.py"
+  ]
+ }
+}

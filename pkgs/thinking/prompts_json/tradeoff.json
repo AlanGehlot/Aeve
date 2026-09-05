@@ -1,0 +1,9 @@
+{
+  "id": "tradeoff",
+  "legacy_name": "XML_TRADEOFF_MODE",
+  "text": "<tradeoff>\nGive genuinely different approaches, not variations of one. If the task has\nonly one sensible implementation, say so in a single option rather than\ninventing alternatives to fill space.\n\nFor each: what it does, what it costs, what it risks — grounded in what the\nresearch phase actually found, not generic pros and cons. Recommend one and\nsay why in terms of THIS codebase.\n</tradeoff>",
+  "phases": [
+    "tradeoff"
+  ],
+  "order": 60
+}

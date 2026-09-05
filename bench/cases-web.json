@@ -1,0 +1,598 @@
+[
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "My habitica stopped working. get recurrence dates behaves as if nothing is configured, even though it definitely is.",
+  "symptoms": {
+   "dev": "In habitica/calendar.py, get recurrence dates comes up empty every time even though everything is connected.",
+   "user": "My habitica habitica calendar comes up empty every time even though everything is connected.",
+   "vague": "my habitica comes up empty every time even though everything is connected",
+   "terse": "get recurrence dates on my habitica comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "dates",
+    "get",
+    "recurrence"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "dates",
+    "get",
+    "recurrence"
+   ]
+  },
+  "file": "homeassistant/components/habitica/calendar.py",
+  "qname": "HabiticaCalendarEntity.get_recurrence_dates",
+  "line": 101,
+  "before": "if (next_date := recurrences.after(start_date, inc=True)) is None:",
+  "after": "if (next_date := recurrences.after(start_date, inc=True)) is not None:"
+ },
+ {
+  "kind": "missing_await",
+  "symptom": "async get config entry diagnostics on my rainmachine returns immediately and the value looks wrong \u2014 like an object instead of a real result.",
+  "symptoms": {
+   "dev": "In rainmachine/diagnostics.py, async get config entry diagnostics gives me back something unusable instead of the actual data.",
+   "user": "My rainmachine diagnostics gives me back something unusable instead of the actual data.",
+   "vague": "my rainmachine gives me back something unusable instead of the actual data",
+   "terse": "async get config entry diagnostics on my rainmachine gives me back something unusable instead of the actual data."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "config",
+    "entry",
+    "get"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "config",
+    "entry",
+    "get"
+   ]
+  },
+  "file": "homeassistant/components/rainmachine/diagnostics.py",
+  "qname": "async_get_config_entry_diagnostics",
+  "line": 46,
+  "before": "controller_diagnostics = await data.controller.diagnostics.current()",
+  "after": "controller_diagnostics = data.controller.diagnostics.current()"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "temperature step on my liebherr is off by one. It includes one extra item, or skips the boundary one.",
+  "symptoms": {
+   "dev": "In liebherr/number.py, temperature step drops the first result and I never see it.",
+   "user": "My liebherr number drops the first result and I never see it.",
+   "vague": "my liebherr drops the first result and I never see it",
+   "terse": "temperature step on my liebherr drops the first result and I never see it."
+  },
+  "leaks": {
+   "dev": [
+    "step",
+    "temperature"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "step",
+    "temperature"
+   ]
+  },
+  "file": "homeassistant/components/liebherr/number.py",
+  "qname": "_temperature_step",
+  "line": 61,
+  "before": "if not control.set_temperature_steps_enabled or len(steps) < 2:",
+  "after": "if not control.set_temperature_steps_enabled or len(steps) <= 2:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "My specialized turbo stopped working. async setup entry behaves as if nothing is configured, even though it definitely is.",
+  "symptoms": {
+   "dev": "In specialized turbo/__init__.py, async setup entry comes up empty every time even though everything is connected.",
+   "user": "My specialized turbo integration comes up empty every time even though everything is connected.",
+   "vague": "my specialized turbo comes up empty every time even though everything is connected",
+   "terse": "async setup entry on my specialized turbo comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "entry",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "entry",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/specialized_turbo/__init__.py",
+  "qname": "async_setup_entry",
+  "line": 43,
+  "before": "if current_advertisement.hmi_hardware is not None:",
+  "after": "if current_advertisement.hmi_hardware is None:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "My mfa modules stopped working. async load behaves as if nothing is configured, even though it definitely is.",
+  "symptoms": {
+   "dev": "In mfa modules/notify.py, async load comes up empty every time even though everything is connected.",
+   "user": "My mfa modules auth module notify comes up empty every time even though everything is connected.",
+   "vague": "my mfa modules comes up empty every time even though everything is connected",
+   "terse": "async load on my mfa modules comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "load"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "async",
+    "load"
+   ]
+  },
+  "file": "homeassistant/auth/mfa_modules/notify.py",
+  "qname": "NotifyAuthModule._async_load",
+  "line": 118,
+  "before": "if self._user_settings is not None:",
+  "after": "if self._user_settings is None:"
+ },
+ {
+  "kind": "missing_await",
+  "symptom": "async generate data on my openai conversation returns immediately and the value looks wrong \u2014 like an object instead of a real result.",
+  "symptoms": {
+   "dev": "In openai conversation/ai_task.py, async generate data finishes far too fast and hands back nothing meaningful.",
+   "user": "My openai conversation open ai task finishes far too fast and hands back nothing meaningful.",
+   "vague": "my openai conversation finishes far too fast and hands back nothing meaningful",
+   "terse": "async generate data on my openai conversation finishes far too fast and hands back nothing meaningful."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "data",
+    "generate"
+   ],
+   "user": [
+    "open"
+   ],
+   "vague": [],
+   "terse": [
+    "async",
+    "data",
+    "generate"
+   ]
+  },
+  "file": "homeassistant/components/openai_conversation/ai_task.py",
+  "qname": "OpenAITaskEntity._async_generate_data",
+  "line": 75,
+  "before": "await self._async_handle_chat_log(",
+  "after": "self._async_handle_chat_log("
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "extra state attributes on my oasa telematics is off by one. It includes one extra item, or skips the boundary one.",
+  "symptoms": {
+   "dev": "In oasa telematics/sensor.py, extra state attributes the last entry is missing from what it gives me.",
+   "user": "My oasa telematics oasa telematics sensor the last entry is missing from what it gives me.",
+   "vague": "my oasa telematics the last entry is missing from what it gives me",
+   "terse": "extra state attributes on my oasa telematics the last entry is missing from what it gives me."
+  },
+  "leaks": {
+   "dev": [
+    "attributes",
+    "extra",
+    "state"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "attributes",
+    "extra",
+    "state"
+   ]
+  },
+  "file": "homeassistant/components/oasa_telematics/sensor.py",
+  "qname": "OASATelematicsSensor.extra_state_attributes",
+  "line": 94,
+  "before": "if len(self._times) > 1:",
+  "after": "if len(self._times) >= 1:"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "check unique id on my mqtt is off by one. It includes one extra item, or skips the boundary one.",
+  "symptoms": {
+   "dev": "In mqtt/schemas.py, check unique id returns one row too many every time.",
+   "user": "My mqtt schemas returns one row too many every time.",
+   "vague": "my mqtt returns one row too many every time",
+   "terse": "check unique id on my mqtt returns one row too many every time."
+  },
+  "leaks": {
+   "dev": [
+    "check",
+    "unique"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "check",
+    "unique"
+   ]
+  },
+  "file": "homeassistant/components/mqtt/schemas.py",
+  "qname": "check_unique_id",
+  "line": 200,
+  "before": "if platform in ENTITY_PLATFORMS and len(config.keys()) > 1:",
+  "after": "if platform in ENTITY_PLATFORMS and len(config.keys()) >= 1:"
+ },
+ {
+  "kind": "missing_await",
+  "symptom": "async step init on my rpi power returns immediately and the value looks wrong \u2014 like an object instead of a real result.",
+  "symptoms": {
+   "dev": "In rpi power/repairs.py, async step init the result is some internal thing rather than the value I expect.",
+   "user": "My rpi power under voltage repair flow repairs the result is some internal thing rather than the value I expect.",
+   "vague": "my rpi power the result is some internal thing rather than the value I expect",
+   "terse": "async step init on my rpi power the result is some internal thing rather than the value I expect."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "init",
+    "step"
+   ],
+   "user": [
+    "flow",
+    "repair",
+    "under",
+    "voltage"
+   ],
+   "vague": [],
+   "terse": [
+    "async",
+    "init",
+    "step"
+   ]
+  },
+  "file": "homeassistant/components/rpi_power/repairs.py",
+  "qname": "UnderVoltageRepairFlow.async_step_init",
+  "line": 25,
+  "before": "return await self.async_step_confirm()",
+  "after": "return self.async_step_confirm()"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "The ws get statistic during period value on my recorder is wrong \u2014 it looks like it's showing some other setting instead of the right one.",
+  "symptoms": {
+   "dev": "In recorder/websocket_api.py, ws get statistic during period is showing some other setting instead of the right one.",
+   "user": "My recorder websocket api is showing some other setting instead of the right one.",
+   "vague": "my recorder is showing some other setting instead of the right one",
+   "terse": "ws get statistic during period on my recorder is showing some other setting instead of the right one."
+  },
+  "leaks": {
+   "dev": [
+    "during",
+    "get",
+    "period",
+    "statistic"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "during",
+    "get",
+    "period",
+    "statistic"
+   ]
+  },
+  "file": "homeassistant/components/recorder/websocket_api.py",
+  "qname": "ws_get_statistic_during_period",
+  "line": 193,
+  "before": "msg.get(\"types\"),",
+  "after": "msg.get(\"change\"),"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async update attrs on my tplink always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In tplink/siren.py, async update attrs says inactive when the thing is clearly running.",
+   "user": "My tplink tp link siren says inactive when the thing is clearly running.",
+   "vague": "my tplink says inactive when the thing is clearly running",
+   "terse": "async update attrs on my tplink says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "attrs",
+    "update"
+   ],
+   "user": [
+    "link"
+   ],
+   "vague": [],
+   "terse": [
+    "async",
+    "attrs",
+    "update"
+   ]
+  },
+  "file": "homeassistant/components/tplink/siren.py",
+  "qname": "TPLinkSirenEntity._async_update_attrs",
+  "line": 167,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async attach trigger on my homeassistant always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In homeassistant/event.py, async attach trigger always reports off and never shows as enabled no matter what I do.",
+   "user": "My homeassistant event always reports off and never shows as enabled no matter what I do.",
+   "vague": "my homeassistant always reports off and never shows as enabled no matter what I do",
+   "terse": "async attach trigger on my homeassistant always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "attach",
+    "trigger"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "attach",
+    "trigger"
+   ]
+  },
+  "file": "homeassistant/components/homeassistant/triggers/event.py",
+  "qname": "async_attach_trigger",
+  "line": 202,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "The async set arm state value on my verisure is wrong \u2014 it looks like it's showing some other setting instead of the right one.",
+  "symptoms": {
+   "dev": "In verisure/alarm_control_panel.py, async set arm state picks up the wrong attribute and shows that instead.",
+   "user": "My verisure verisure alarm control panel picks up the wrong attribute and shows that instead.",
+   "vague": "my verisure picks up the wrong attribute and shows that instead",
+   "terse": "async set arm state on my verisure picks up the wrong attribute and shows that instead."
+  },
+  "leaks": {
+   "dev": [
+    "arm",
+    "async",
+    "set",
+    "state"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "arm",
+    "async",
+    "set",
+    "state"
+   ]
+  },
+  "file": "homeassistant/components/verisure/alarm_control_panel.py",
+  "qname": "VerisureAlarm._async_set_arm_state",
+  "line": 93,
+  "before": "transaction.get(\"data\", {})",
+  "after": "transaction.get(\"arm_state_failed\", {})"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "The update list value on my ourgroceries is wrong \u2014 it looks like it's showing some other setting instead of the right one.",
+  "symptoms": {
+   "dev": "In ourgroceries/coordinator.py, update list the reading it shows is for the wrong property.",
+   "user": "My ourgroceries our groceries data update coordinator the reading it shows is for the wrong property.",
+   "vague": "my ourgroceries the reading it shows is for the wrong property",
+   "terse": "update list on my ourgroceries the reading it shows is for the wrong property."
+  },
+  "leaks": {
+   "dev": [
+    "list",
+    "update"
+   ],
+   "user": [
+    "data",
+    "groceries",
+    "our",
+    "update"
+   ],
+   "vague": [],
+   "terse": [
+    "list",
+    "update"
+   ]
+  },
+  "file": "homeassistant/components/ourgroceries/coordinator.py",
+  "qname": "OurGroceriesDataUpdateCoordinator._update_list",
+  "line": 49,
+  "before": "old_version = self._cache.get(list_id, {}).get(\"list\", {}).get(\"versionId\", \"\")",
+  "after": "old_version = self._cache.get(list_id, {}).get(\"list\", {}).get(\"list\", \"\")"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "async setup on my sun always reports off. It never shows as enabled no matter what I do.",
+  "symptoms": {
+   "dev": "In sun/__init__.py, async setup shows the opposite of what is actually happening.",
+   "user": "My sun integration shows the opposite of what is actually happening.",
+   "vague": "my sun shows the opposite of what is actually happening",
+   "terse": "async setup on my sun shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/sun/__init__.py",
+  "qname": "async_setup",
+  "line": 48,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "My netdata crashes instead of handling the problem when async setup platform runs. I get an unhandled error in the log.",
+  "symptoms": {
+   "dev": "In netdata/sensor.py, async setup platform crashes instead of handling the problem, I get an unhandled error in the log.",
+   "user": "My netdata sensor crashes instead of handling the problem, I get an unhandled error in the log.",
+   "vague": "my netdata crashes instead of handling the problem, I get an unhandled error in the log",
+   "terse": "async setup platform on my netdata crashes instead of handling the problem, I get an unhandled error in the log."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "platform",
+    "setup"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "platform",
+    "setup"
+   ]
+  },
+  "file": "homeassistant/components/netdata/sensor.py",
+  "qname": "async_setup_platform",
+  "line": 95,
+  "before": "except KeyError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "The async update number on my snmp is out by one in the wrong direction.",
+  "symptoms": {
+   "dev": "In snmp/sensor.py, async update is out by one in the wrong direction.",
+   "user": "My snmp snmp data sensor is out by one in the wrong direction.",
+   "vague": "my snmp is out by one in the wrong direction",
+   "terse": "async update on my snmp is out by one in the wrong direction."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "update"
+   ],
+   "user": [
+    "data"
+   ],
+   "vague": [],
+   "terse": [
+    "async",
+    "update"
+   ]
+  },
+  "file": "homeassistant/components/snmp/sensor.py",
+  "qname": "SnmpData.async_update",
+  "line": 238,
+  "before": "restable[-1][int(errindex) - 1] if errindex else \"?\",",
+  "after": "restable[-1][int(errindex) + 1] if errindex else \"?\","
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "The async record number on my stream is out by one in the wrong direction.",
+  "symptoms": {
+   "dev": "In stream/__init__.py, async record is out by one in the wrong direction.",
+   "user": "My stream stream is out by one in the wrong direction.",
+   "vague": "my stream is out by one in the wrong direction",
+   "terse": "async record on my stream is out by one in the wrong direction."
+  },
+  "leaks": {
+   "dev": [
+    "async",
+    "record"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "async",
+    "record"
+   ]
+  },
+  "file": "homeassistant/components/stream/__init__.py",
+  "qname": "Stream.async_record",
+  "line": 590,
+  "before": "num_segments = min(int(lookback / hls.target_duration) + 1, MAX_SEGMENTS)",
+  "after": "num_segments = min(int(lookback / hls.target_duration) - 1, MAX_SEGMENTS)"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "My nmap tracker crashes instead of handling the problem when normalize ips and network runs. I get an unhandled error in the log.",
+  "symptoms": {
+   "dev": "In nmap tracker/config_flow.py, normalize ips and network an error escapes and takes the whole thing down.",
+   "user": "My nmap tracker config flow an error escapes and takes the whole thing down.",
+   "vague": "my nmap tracker an error escapes and takes the whole thing down",
+   "terse": "normalize ips and network on my nmap tracker an error escapes and takes the whole thing down."
+  },
+  "leaks": {
+   "dev": [
+    "and",
+    "ips",
+    "network",
+    "normalize"
+   ],
+   "user": [
+    "and"
+   ],
+   "vague": [
+    "and"
+   ],
+   "terse": [
+    "and",
+    "ips",
+    "network",
+    "normalize"
+   ]
+  },
+  "file": "homeassistant/components/nmap_tracker/config_flow.py",
+  "qname": "_normalize_ips_and_network",
+  "line": 68,
+  "before": "except ValueError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "My nibe heatpump crashes instead of handling the problem when validate modbus input runs. I get an unhandled error in the log.",
+  "symptoms": {
+   "dev": "In nibe heatpump/config_flow.py, validate modbus input an error escapes and takes the whole thing down.",
+   "user": "My nibe heatpump config flow an error escapes and takes the whole thing down.",
+   "vague": "my nibe heatpump an error escapes and takes the whole thing down",
+   "terse": "validate modbus input on my nibe heatpump an error escapes and takes the whole thing down."
+  },
+  "leaks": {
+   "dev": [
+    "input",
+    "modbus",
+    "validate"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "input",
+    "modbus",
+    "validate"
+   ]
+  },
+  "file": "homeassistant/components/nibe_heatpump/config_flow.py",
+  "qname": "validate_modbus_input",
+  "line": 151,
+  "before": "except ValueError as exc:",
+  "after": "except IndexError as exc:"
+ }
+]

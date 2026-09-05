@@ -1,0 +1,18 @@
+{
+  "name": "aeve_check_changes",
+  "description": "Checks if a file has been changed recently and returns the unified diff of the latest change. Use this to verify if you or the user modified a file successfully, or to see what changed without reading the whole file again.",
+  "phases": ["research", "execution"],
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of file paths to check. BATCH CALLING: ALWAYS pass multiple files in this array if you need to check more than one file."
+      }
+    },
+    "required": ["files"]
+  }
+}

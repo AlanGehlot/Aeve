@@ -1,0 +1,17 @@
+[package]
+name = "c2e_index"
+version = "0.1.0"
+edition = "2021"
+
+# ZERO dependencies, for the same reason `c2e_extract` has none: anything that
+# pulls in a C library needs a working MSVC toolchain on Windows, and a build
+# that fails on the user's machine is worth less than a slower one that runs.
+# The index is a flat little-endian file; Python reads it with mmap + struct,
+# so there is no extension module to compile either.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

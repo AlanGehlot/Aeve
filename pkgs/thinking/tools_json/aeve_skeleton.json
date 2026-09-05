@@ -1,0 +1,16 @@
+{
+  "name": "aeve_skeleton",
+  "description": "Parses a Python file and returns its architectural skeleton (class names, function signatures, and docstrings) while completely omitting the implementation logic. This allows you to rapidly understand the architecture of large files for almost zero token cost.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Absolute path to the Python file to parse."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

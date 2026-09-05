@@ -1,0 +1,18 @@
+{
+  "requirement": "Must call log_request_dispatch before dispatching",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "log-request-dispatch",
+      "kind": "call",
+      "match": {
+        "file": "sessions.py",
+        "batch": 3,
+        "callee": "log_request_dispatch",
+        "scope": "Session.request"
+      },
+      "severity": "logic",
+      "note": "We must verify the dispatch is logged."
+    }
+  ]
+}

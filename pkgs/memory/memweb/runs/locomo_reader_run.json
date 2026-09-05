@@ -1,0 +1,3546 @@
+{
+ "reader_in": [
+  {
+   "qid": "4.41",
+   "cat": 1,
+   "question": "What kind of fiction stories does Tim write?",
+   "pool": [
+    {
+     "id": "D15:13",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "Tim: Nice job, John! What did you write on that whiteboard?"
+    },
+    {
+     "id": "D4:5",
+     "when": "4:17 pm on 2 August, 2023",
+     "text": "Tim: Thanks! I've been writing about different fantasy novels, studying characters, themes, and making book recommendations."
+    },
+    {
+     "id": "D3:16",
+     "when": "4:21 pm on 16 July, 2023",
+     "text": "Tim: Wow! What kind of stuff are you exploring? It looks like good things are coming your way."
+    },
+    {
+     "id": "D11:24",
+     "when": "8:17 pm on 21 September, 2023",
+     "text": "Tim: Yeah! I think you'd love this fantasy novel by Patrick Rothfuss. It's a book that'll take you to a different world. Great for you when you're traveling. Have fun!"
+    },
+    {
+     "id": "D4:2",
+     "when": "4:17 pm on 2 August, 2023",
+     "text": "John: Hey Tim! Congrats on the opportunity to write about what you're into! How did it happen?"
+    },
+    {
+     "id": "D3:30",
+     "when": "4:21 pm on 16 July, 2023",
+     "text": "Tim: That's awesome! I don't surf, but reading a great fantasy book helps me escape and feel free."
+    },
+    {
+     "id": "D4:4",
+     "when": "4:17 pm on 2 August, 2023",
+     "text": "John: Congratulations! That's awesome. What kind of articles have you been writing?"
+    },
+    {
+     "id": "D20:17",
+     "when": "9:52 am on 1 December, 2023",
+     "text": "Tim: Glad we're friends! Plus, bonus points for both being into fantasy books and movies. I just reorganized my book shelf, speaking of."
+    },
+    {
+     "id": "D19:16",
+     "when": "10:22 am on 21 November, 2023",
+     "text": "John: I love non-fiction books about personal development and mindset. They help me know myself better. Do you enjoy reading other types of books as well?"
+    },
+    {
+     "id": "D28:17",
+     "when": "5:24 pm on 7 January, 2024",
+     "text": "Tim: I'm currently reading a fantasy novel called \"The Name of the Wind\" by Patrick Rothfuss. It's really good!"
+    }
+   ],
+   "gold": "Fantasy stories with plot twists"
+  },
+  {
+   "qid": "6.34",
+   "cat": 1,
+   "question": "Which countries did James visit in July 2022?",
+   "pool": [
+    {
+     "id": "D23:9",
+     "when": "9:23 pm on 4 September, 2022",
+     "text": "James: Cool, which company did you choose? And what other devices did you buy?"
+    },
+    {
+     "id": "D6:12",
+     "when": "9:32 pm on 20 April, 2022",
+     "text": "James: I agree with you, I also love to travel. Last year I visited Italy, for example. A very beautiful country with delicious food."
+    },
+    {
+     "id": "D16:11",
+     "when": "5:13 pm on 9 July, 2022",
+     "text": "James: I also plan to visit Vancouver. Maybe, I'll go somewhere else."
+    },
+    {
+     "id": "D31:11",
+     "when": "8:57 pm on 7 November, 2022",
+     "text": "James: We visited an animal sanctuary on the road trip - there were so many cute rescue dogs! I thought of our love of furry pals."
+    },
+    {
+     "id": "D6:14",
+     "when": "9:32 pm on 20 April, 2022",
+     "text": "James: In fact, I haven't visited many countries. Besides Italy, I was also in Turkey and Mexico. What was the last country you visited?"
+    },
+    {
+     "id": "D6:13",
+     "when": "9:32 pm on 20 April, 2022",
+     "text": "John: Oh, Italy! I always dreamed of visiting there. What other countries have you been to?"
+    },
+    {
+     "id": "D31:1",
+     "when": "8:57 pm on 7 November, 2022",
+     "text": "James: Hey John! Guess what? Me and my family are currently on the road trip! We`ve already visited my friends Josh and Mark and had such a great time!"
+    },
+    {
+     "id": "D16:13",
+     "when": "5:13 pm on 9 July, 2022",
+     "text": "James: I plan to return on July 20, I\u2019ll definitely bring you some kind of souvenir!"
+    },
+    {
+     "id": "D9:16",
+     "when": "7:01 pm on 4 May, 2022",
+     "text": "James: My pets, computer games, travel and pizza are all that bring me happiness in life."
+    },
+    {
+     "id": "D16:10",
+     "when": "5:13 pm on 9 July, 2022",
+     "text": "John: Cool, this is already the fourth country you will visit! Will you only be in Toronto, or will you be visiting somewhere else?"
+    }
+   ],
+   "gold": "Canada, Greenland"
+  },
+  {
+   "qid": "9.47",
+   "cat": 1,
+   "question": "How many car shows has Dave attended?",
+   "pool": [
+    {
+     "id": "D1:2",
+     "when": "11:53 am on 23 March, 2023",
+     "text": "Dave: Hey Calvin! Nice to meet you too! Things have been going well since we last talked. I attended this awesome event recently. It was like a car lover's paradise! They had so many classic cars on show, I was in awe. I even had the opportunity to speak with some of the owners and hear their fascinating stories. It was super inspiring. What about you? Anything exciting happening in your life lately?"
+    },
+    {
+     "id": "D19:7",
+     "when": "12:13 am on 15 September, 2023",
+     "text": "Dave: Thanks, Calvin! It's been awesome. Been restoring this vintage beauty - here is the final result pic, take a look!"
+    },
+    {
+     "id": "D22:1",
+     "when": "3:13 pm on 8 October, 2023",
+     "text": "Dave: Hey Calvin! What\u2019s up? Last Friday I went to the car show. I saw some awesome cars and got to mess with car mods! There were so many cool machines around, it was so much fun! Take a look at this beautiful car!"
+    },
+    {
+     "id": "D3:12",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Dave: Last weekend I went to a car show. Classic cars are so charming and the dedication people put into restoring them is amazing. That's why I'm so into auto engineering. Can't wait to show you some when you come to Boston! Oh, almost forgot to send a photo, look at this beautiful car!"
+    },
+    {
+     "id": "D16:13",
+     "when": "2:55 pm on 31 August, 2023",
+     "text": "Dave: Sure, let me know when, I'm here to lend a hand. It's great to fuel your ideas. Remember that photo you sent me once? Love how this guitar shows our different artistic styles."
+    },
+    {
+     "id": "D1:1",
+     "when": "11:53 am on 23 March, 2023",
+     "text": "Calvin: Hey Dave! Nice to meet you! How's it going since we talked?"
+    },
+    {
+     "id": "D29:3",
+     "when": "9:15 pm on 13 November, 2023",
+     "text": "Calvin: Remembering those days made me so nostalgic! Freestyling and talking about getting famous, it's crazy how life has changed. But being around certain people still sparks those same feelings. Take a look at how we freestyled when we were teenagers!"
+    },
+    {
+     "id": "D25:9",
+     "when": "2:17 pm on 23 October, 2023",
+     "text": "Dave: Cool, Calvin! Art is amazing how it reflects the world. Has anything caught your eye lately and made an impact on your music?"
+    },
+    {
+     "id": "D28:41",
+     "when": "5:46 pm on 2 November, 2023",
+     "text": "Calvin: Cool, Dave! Classic rock has had a huge effect on music. Keep discovering!"
+    },
+    {
+     "id": "D27:10",
+     "when": "10:49 am on 29 October, 2023",
+     "text": "Dave: Hey Calvin, photography has been great for me! The car project is doing well - I just finished restoring it and it looks amazing. Wanna come by and check it out? How's everything with the music? Any updates?"
+    }
+   ],
+   "gold": "two"
+  },
+  {
+   "qid": "0.39",
+   "cat": 1,
+   "question": "In what ways is Caroline participating in the LGBTQ community?",
+   "pool": [
+    {
+     "id": "D11:8",
+     "when": "2:24 pm on 14 August, 2023",
+     "text": "Caroline: That pic is cool! Representing inclusivity and diversity in my art is important to me. I also use it to speak up for the LGBTQ+ community and push for acceptance. Here's a recent painting!"
+    },
+    {
+     "id": "D1:7",
+     "when": "1:56 pm on 8 May, 2023",
+     "text": "Caroline: The support group has made me feel accepted and given me courage to embrace myself."
+    },
+    {
+     "id": "D14:34",
+     "when": "1:33 pm on 25 August, 2023",
+     "text": "Melanie: Wow, Caroline, that's awesome! Can't wait to see your show - the LGBTQ community needs more platforms like this!"
+    },
+    {
+     "id": "D12:15",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Caroline: I'm always here for you, Mel! We had a blast last year at the Pride fest. Those supportive friends definitely make everything worth it!"
+    },
+    {
+     "id": "D10:3",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Caroline: Hey Mel! A lot's happened since we last chatted - I just joined a new LGBTQ activist group last Tues. I'm meeting so many cool people who are as passionate as I am about rights and community support. I'm giving my voice and making a real difference, plus it's fulfilling in so many ways. It's just great, you know?"
+    },
+    {
+     "id": "D1:3",
+     "when": "1:56 pm on 8 May, 2023",
+     "text": "Caroline: I went to a LGBTQ support group yesterday and it was so powerful."
+    },
+    {
+     "id": "D11:10",
+     "when": "2:24 pm on 14 August, 2023",
+     "text": "Caroline: My art is about expressing my trans experience. It's my way of showing my story and helping people understand the trans community."
+    },
+    {
+     "id": "D17:21",
+     "when": "10:31 am on 13 October, 2023",
+     "text": "Caroline: The room was electric with energy and support! The posters were amazing, so much pride and strength! It inspired me to make some art."
+    },
+    {
+     "id": "D9:2",
+     "when": "2:31 pm on 17 July, 2023",
+     "text": "Caroline: Hey Melanie! That sounds great! Last weekend I joined a mentorship program for LGBTQ youth - it's really rewarding to help the community."
+    },
+    {
+     "id": "D8:24",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Wow, that sounds awesome! Your friends and community really have your back. What's been the best part of it?"
+    }
+   ],
+   "gold": "Joining activist group, going to pride parades, participating in an art show, mentoring program"
+  },
+  {
+   "qid": "8.50",
+   "cat": 1,
+   "question": "What kind of hobbies does Evan pursue?",
+   "pool": [
+    {
+     "id": "D1:10",
+     "when": "1:47 pm on 18 May, 2023",
+     "text": "Evan: What other hobbies have you found for yourself?"
+    },
+    {
+     "id": "D9:18",
+     "when": "10:18 am on 27 August, 2023",
+     "text": "Evan: No worries, enjoy your time in nature. Take care! Bye!"
+    },
+    {
+     "id": "D20:14",
+     "when": "6:48 pm on 17 December, 2023",
+     "text": "Sam: She looks so confident! What kind of painting is that in the background?"
+    },
+    {
+     "id": "D22:18",
+     "when": "11:00 am on 31 December, 2023",
+     "text": "Evan: Glad to help - hope you enjoy it!"
+    },
+    {
+     "id": "D11:1",
+     "when": "8:57 pm on 6 October, 2023",
+     "text": "Sam: Hey Evan, long time no see! I've started eating healthier - what's new with you? Picked up any new hobbies?"
+    },
+    {
+     "id": "D8:30",
+     "when": "6:17 pm on 19 August, 2023",
+     "text": "Evan: Skiing, snowboarding, and ice skating are all fun winter activities I enjoy."
+    },
+    {
+     "id": "D7:5",
+     "when": "4:20 pm on 15 August, 2023",
+     "text": "Evan: Mmm, it looks delicious! What did you put in it? I want to eat healthy, so what kind of recipes do you suggest?"
+    },
+    {
+     "id": "D13:5",
+     "when": "4:07 pm on 14 October, 2023",
+     "text": "Evan: Hey Sam, work stress can really get to you. Have you tried anything new to de-stress? Maybe picking up a hobby or something could help."
+    },
+    {
+     "id": "D11:5",
+     "when": "8:57 pm on 6 October, 2023",
+     "text": "Sam: Glad PT is helping, Evan! Taking care of yourself is key \u2013 have you explored any fun indoor activities or hobbies?"
+    },
+    {
+     "id": "D2:14",
+     "when": "7:11 pm on 24 May, 2023",
+     "text": "Sam: Cheers, Evan! I won't stress - just gonna enjoy it."
+    }
+   ],
+   "gold": "painting, hiking, reading books, biking, skiing, snowboarding, ice skating, swimming, camping, kayaking"
+  },
+  {
+   "qid": "4.35",
+   "cat": 1,
+   "question": "What outdoor activities does John enjoy?",
+   "pool": [
+    {
+     "id": "D15:28",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "John: What people usually do when you hang out with friends and family - movies, dinner out. And what are your favorite activities for fun?"
+    },
+    {
+     "id": "D20:35",
+     "when": "9:52 am on 1 December, 2023",
+     "text": "Tim: Looks great! Where did you go camping?"
+    },
+    {
+     "id": "D12:16",
+     "when": "3:00 pm on 2 October, 2023",
+     "text": "John: Cool! What do you enjoy about them so much?"
+    },
+    {
+     "id": "D20:34",
+     "when": "9:52 am on 1 December, 2023",
+     "text": "John: We had a blast camping and disconnecting from the everyday."
+    },
+    {
+     "id": "D8:27",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "John: Those are awesome! Any other holiday movies do you enjoy watching?"
+    },
+    {
+     "id": "D15:21",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "Tim: That's key, having a strong support network can really help with what we're trying to do. Do you have people you can lean on outside of sports?"
+    },
+    {
+     "id": "D10:8",
+     "when": "2:52 pm on 31 August, 2023",
+     "text": "John: I added some sage for a nice flavor. Enjoy!"
+    },
+    {
+     "id": "D25:8",
+     "when": "10:04 am on 19 December, 2023",
+     "text": "John: I stumbled across this spot while hiking. The sound of that river was so soothing, I felt so at peace surrounded by those rocks. It was like nature was telling me to stop and admire its beauty."
+    },
+    {
+     "id": "D25:2",
+     "when": "10:04 am on 19 December, 2023",
+     "text": "John: Yo Tim! Great to hear from you. Things have been wild! Last week I got this amazing deal with a renowned outdoor gear company. So pumped!"
+    },
+    {
+     "id": "D20:36",
+     "when": "9:52 am on 1 December, 2023",
+     "text": "John: We went camping in the mountains and it was stunning! The air was so refreshing."
+    }
+   ],
+   "gold": "Hiking, surfing"
+  },
+  {
+   "qid": "0.66",
+   "cat": 1,
+   "question": "What does Melanie do with her family on hikes?",
+   "pool": [
+    {
+     "id": "D8:33",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Caroline: Awesome, Mel! Family support's huge. What else do you guys like doing together?"
+    },
+    {
+     "id": "D8:6",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: We love painting together lately, especially nature-inspired ones. Here's our latest work from last weekend."
+    },
+    {
+     "id": "D10:22",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Melanie: Yeah, they sure are. It's special moments like these that make me appreciate life and how lucky I am to be with my family and have our love."
+    },
+    {
+     "id": "D18:15",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Melanie: Yeah for sure. Having my fam around helps a lot. It makes hard times easier."
+    },
+    {
+     "id": "D13:2",
+     "when": "3:31 pm on 23 August, 2023",
+     "text": "Melanie: Caroline, congrats! So proud of you for taking this step. How does it feel? Also, do you have any pets?"
+    },
+    {
+     "id": "D4:8",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Melanie: It was an awesome time, Caroline! We explored nature, roasted marshmallows around the campfire and even went on a hike. The view from the top was amazing! The 2 younger kids love nature. It was so special having these moments together as a family - I'll never forget it!"
+    },
+    {
+     "id": "D11:10",
+     "when": "2:24 pm on 14 August, 2023",
+     "text": "Caroline: My art is about expressing my trans experience. It's my way of showing my story and helping people understand the trans community."
+    },
+    {
+     "id": "D10:16",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Melanie: The sky was so clear and filled with stars, and the meteor shower was amazing - it felt like we were part of something huge and awe-inspiring."
+    },
+    {
+     "id": "D12:16",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Melanie: That was a blast! So much fun with the whole gang! Wanna do a family outing this summer?"
+    },
+    {
+     "id": "D12:2",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Melanie: Hey Caroline, sorry about the hike. It sucks when people are so closed-minded. Strong support really helps. FYI, I finished another pottery project - want to see a pic?"
+    }
+   ],
+   "gold": "Roast marshmallows, tell stories"
+  },
+  {
+   "qid": "3.27",
+   "cat": 1,
+   "question": "What places has Joanna submitted her work to?",
+   "pool": [
+    {
+     "id": "D24:5",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Nate: Glad to hear it! What made you name her Tilly?"
+    },
+    {
+     "id": "D3:1",
+     "when": "9:27 am on 7 February, 2022",
+     "text": "Joanna: Hey Nate, long time no see! The screenplay I sent in to the film festival has been on my mind all day everyday. I keep bouncing between crazy emotions like relief, excitement and worry! Fingers crossed a producer or director falls in love with it and it ends up on the big screen - that would be awesome!"
+    },
+    {
+     "id": "D27:12",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Joanna: Yep! I actually just submitted a few more last week! Hoping to hear back from them soon, though I assume a few will be rejected."
+    },
+    {
+     "id": "D27:18",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Joanna: Cool! Having a dedicated space for practice and competition should help you stay focused."
+    },
+    {
+     "id": "D23:20",
+     "when": "10:58 am on 9 October, 2022",
+     "text": "Joanna: Well, it was amazing, so probably 9 or 10 out of 10! Movies can take us to different places and make us feel lots of emotions. What do you love about watching them?"
+    },
+    {
+     "id": "D16:1",
+     "when": "10:55 am on 24 June, 2022",
+     "text": "Joanna: Hey Nate, long time no see! How have you been? I just got done submitting my recent screenplay to a film contest just to see how others might like it!"
+    },
+    {
+     "id": "D17:10",
+     "when": "2:34 pm on 10 July, 2022",
+     "text": "Joanna: Thanks, Nate! I'm stoked about this new script. It's different from my previous work, but it has the potential to be something awesome! I'll be sure to keep you posted."
+    },
+    {
+     "id": "D24:13",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Nate: Bummer, Joanna. Is this the one you sent to a film contest? Rejections suck, but don't forget they don't define you. Keep at it and you'll find the perfect opportunity."
+    },
+    {
+     "id": "D17:2",
+     "when": "2:34 pm on 10 July, 2022",
+     "text": "Joanna: Congrats, Nate! That's awesome! So proud of you. Your hard work really paid off - keep it up! BTW, I took a road trip for research for my next movie while you were winning. Much-needed break and a chance to explore new places and get inspired."
+    },
+    {
+     "id": "D27:21",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: It really is! But it's also really important to have something like this for my career, otherwise I would never be able to beat my competition."
+    }
+   ],
+   "gold": "film contest, film festival."
+  },
+  {
+   "qid": "2.28",
+   "cat": 1,
+   "question": "What causes does John feel passionate about supporting?",
+   "pool": [
+    {
+     "id": "D29:13",
+     "when": "8:06 pm on 9 August, 2023",
+     "text": "Maria: Agree, John! It's great to see community power in action. Let's keep spreading awareness and supporting causes like this."
+    },
+    {
+     "id": "D25:8",
+     "when": "6:21 pm on 22 July, 2023",
+     "text": "Maria: Gonna explore more and volunteer at shelters next month. Can't wait!"
+    },
+    {
+     "id": "D1:8",
+     "when": "11:01 am on 17 December, 2022",
+     "text": "John: I'm passionate about improving education and infrastructure in our community. Those are my main focuses."
+    },
+    {
+     "id": "D15:18",
+     "when": "7:38 pm on 20 May, 2023",
+     "text": "Maria: Yep, John! Keep going and we'll make a difference! I'm currently planning a ring-toss tournament for the homeless shelter's fundraiser later this month, I can't wait to see the impact it will make. "
+    },
+    {
+     "id": "D24:5",
+     "when": "3:34 pm on 17 July, 2023",
+     "text": "John: Thanks, Maria! It's great to be part of this organization and work with such passionate people. We're like a family - always supporting each other. Do anything fun lately?"
+    },
+    {
+     "id": "D10:10",
+     "when": "12:24 am on 7 April, 2023",
+     "text": "Maria: Last weekend I did something new that had an impact on me. I participated in a 5K charity run for a homeless shelter. It was awesome being surrounded by people all there for the same cause. There's something special about the energy and sense of unity. It was truly rewarding and reminded me why I'm passionate about charity work."
+    },
+    {
+     "id": "D2:12",
+     "when": "6:10 pm on 22 December, 2022",
+     "text": "John: Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact."
+    },
+    {
+     "id": "D2:1",
+     "when": "6:10 pm on 22 December, 2022",
+     "text": "Maria: Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it."
+    },
+    {
+     "id": "D15:9",
+     "when": "7:38 pm on 20 May, 2023",
+     "text": "John: I'm really passionate about making sure veterans are supported and valued in our community, so let's make it happen!"
+    },
+    {
+     "id": "D29:4",
+     "when": "8:06 pm on 9 August, 2023",
+     "text": "John: I set up a 5K charity run in our neighborhood. It was all for a good cause - to help out veterans and their families. We were able to raise some funds! Here's a pic from the day."
+    }
+   ],
+   "gold": "Veterans, schools, infrastructure"
+  },
+  {
+   "qid": "6.56",
+   "cat": 1,
+   "question": "Which of James's family members have visited him in the last year?",
+   "pool": [
+    {
+     "id": "D6:12",
+     "when": "9:32 pm on 20 April, 2022",
+     "text": "James: I agree with you, I also love to travel. Last year I visited Italy, for example. A very beautiful country with delicious food."
+    },
+    {
+     "id": "D16:11",
+     "when": "5:13 pm on 9 July, 2022",
+     "text": "James: I also plan to visit Vancouver. Maybe, I'll go somewhere else."
+    },
+    {
+     "id": "D6:14",
+     "when": "9:32 pm on 20 April, 2022",
+     "text": "James: In fact, I haven't visited many countries. Besides Italy, I was also in Turkey and Mexico. What was the last country you visited?"
+    },
+    {
+     "id": "D17:26",
+     "when": "9:49 am on 22 July, 2022",
+     "text": "James: You're welcome! By the way, look who came to see me!"
+    },
+    {
+     "id": "D14:21",
+     "when": "5:07 pm on 16 June, 2022",
+     "text": "James: Thanks, John! I love making him happy."
+    },
+    {
+     "id": "D17:32",
+     "when": "9:49 am on 22 July, 2022",
+     "text": "James: Fully agreed! My sister and I were also near the ocean and watched such a wonderful sunset!"
+    },
+    {
+     "id": "D31:1",
+     "when": "8:57 pm on 7 November, 2022",
+     "text": "James: Hey John! Guess what? Me and my family are currently on the road trip! We`ve already visited my friends Josh and Mark and had such a great time!"
+    },
+    {
+     "id": "D16:10",
+     "when": "5:13 pm on 9 July, 2022",
+     "text": "John: Cool, this is already the fourth country you will visit! Will you only be in Toronto, or will you be visiting somewhere else?"
+    },
+    {
+     "id": "D5:1",
+     "when": "9:52 am on 12 April, 2022",
+     "text": "James: Hey John! Long time no chat - I adopted a pup from a shelter in Stamford last week and my days have been so much happier with him in the fam. I named it Ned. Any progress on your gaming goals?"
+    },
+    {
+     "id": "D30:4",
+     "when": "5:20 pm on 5 November, 2022",
+     "text": "John: I won the regional chess tournament. It was intense but I came out on top!"
+    }
+   ],
+   "gold": "mother, sister"
+  },
+  {
+   "qid": "8.55",
+   "cat": 1,
+   "question": "What recurring adventure does Evan have with strangers?",
+   "pool": [
+    {
+     "id": "D13:13",
+     "when": "4:07 pm on 14 October, 2023",
+     "text": "Evan: Ready for an adventure? Where will you go?"
+    },
+    {
+     "id": "D21:16",
+     "when": "4:25 pm on 26 December, 2023",
+     "text": "Evan: I painted this with a sense of joy and freedom. The spontaneous strokes and bold colors reflect a playful and liberated mood, embracing the creative process without restraint."
+    },
+    {
+     "id": "D5:13",
+     "when": "7:52 pm on 7 August, 2023",
+     "text": "Evan: I'm motivated by a thirst for adventure on interesting hikes, that's pretty cool!"
+    },
+    {
+     "id": "D2:2",
+     "when": "7:11 pm on 24 May, 2023",
+     "text": "Sam: Hey Evan, looks amazing! I've never been to Jasper, but it looks breathtaking. Tell me more about your road trip. Was it relaxing?"
+    },
+    {
+     "id": "D25:6",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Evan: Nice pic! Does being out in the countryside help you relax and get some fresh air away from the city?"
+    },
+    {
+     "id": "D11:10",
+     "when": "8:57 pm on 6 October, 2023",
+     "text": "Evan: Thanks, Sam! The sunset painting was inspired by a vacation a few years back. The colors were so stunning. The cactus painting came from a road trip last month. Such cool places!"
+    },
+    {
+     "id": "D24:22",
+     "when": "12:17 am on 10 January, 2024",
+     "text": "Sam: That looks zen. Gonna go for some beach walks - thanks for the tip, Evan! I want to brag, I had that recurring dream again where I'm flying over skyscrapers!"
+    },
+    {
+     "id": "D1:1",
+     "when": "1:47 pm on 18 May, 2023",
+     "text": "Sam: Hey Evan, good to see you! What's new since we last met? Anything cool happening?"
+    },
+    {
+     "id": "D1:10",
+     "when": "1:47 pm on 18 May, 2023",
+     "text": "Evan: What other hobbies have you found for yourself?"
+    },
+    {
+     "id": "D5:1",
+     "when": "7:52 pm on 7 August, 2023",
+     "text": "Evan: Hey Sam, how's it going? Last week I went on a trip to Canada and something unreal happened - I met this awesome Canadian woman and it was like something out of a movie. She's incredible and being with her makes me feel alive."
+    }
+   ],
+   "gold": "Helping lost tourists and experiencing unexpected adventures in the city."
+  },
+  {
+   "qid": "4.30",
+   "cat": 1,
+   "question": "Which cities has John been to?",
+   "pool": [
+    {
+     "id": "D14:1",
+     "when": "1:50 pm on 17 October, 2023",
+     "text": "John: Hey Tim! Long time no talk - a lot has been going on since then!"
+    },
+    {
+     "id": "D11:7",
+     "when": "8:17 pm on 21 September, 2023",
+     "text": "John: We're planning to take a team trip next month to explore a new city and have some fun. Can't wait!"
+    },
+    {
+     "id": "D17:6",
+     "when": "3:36 pm on 11 November, 2023",
+     "text": "Tim: Those places must've been amazing! Nature sure has a way of leaving us speechless."
+    },
+    {
+     "id": "D28:6",
+     "when": "5:24 pm on 7 January, 2024",
+     "text": "John: Wow, great view! Have you visited any other places?"
+    },
+    {
+     "id": "D11:8",
+     "when": "8:17 pm on 21 September, 2023",
+     "text": "Tim: That sounds great! Exploring new cities is always so much fun. Where are you headed?"
+    },
+    {
+     "id": "D11:10",
+     "when": "8:17 pm on 21 September, 2023",
+     "text": "Tim: Edinburgh, Scotland would be great for a magical vibe. It's the birthplace of Harry Potter and has awesome history and architecture. Plus, it's a beautiful city. What do you think?"
+    },
+    {
+     "id": "D17:1",
+     "when": "3:36 pm on 11 November, 2023",
+     "text": "John: Hey Tim! Great to chat again. So much has happened!"
+    },
+    {
+     "id": "D26:12",
+     "when": "3:35 pm on 26 December, 2023",
+     "text": "Tim: It's true. Facing challenges can be tough, but it can make us stronger. I just visited a travel agency to see what the requirements would be for my next dream trip."
+    },
+    {
+     "id": "D3:19",
+     "when": "4:21 pm on 16 July, 2023",
+     "text": "John: It's Seattle, I'm stoked for my game there next month! It's one of my favorite cities to explore - super vibrant!"
+    },
+    {
+     "id": "D18:1",
+     "when": "3:59 pm on 16 November, 2023",
+     "text": "Tim: Hey John! Hope you're doing good. Guess what? I went to a castle during my trip to the UK last Friday and it was unbelievable! The architecture and the history were amazing!"
+    }
+   ],
+   "gold": "Seattle, Chicago, New York, and Paris."
+  },
+  {
+   "qid": "7.8",
+   "cat": 1,
+   "question": "What helped Deborah find peace when grieving deaths of her loved ones?",
+   "pool": [
+    {
+     "id": "D1:15",
+     "when": "4:06 pm on 23 January, 2023",
+     "text": "Deborah: Yoga helped me find peace during a rough time, and now I'm passionate about sharing that with others."
+    },
+    {
+     "id": "D1:6",
+     "when": "4:06 pm on 23 January, 2023",
+     "text": "Jolene: Sorry about your loss, Deb. My mother also passed away last year. This is my room in her house, I also have many memories there. Is there anything special about it you remember?"
+    },
+    {
+     "id": "D24:6",
+     "when": "2:14 pm on 3 September, 2023",
+     "text": "Jolene: Our loved ones sure are supportive! When I was 10, my parents got me that and it was the start of my passion for video games."
+    },
+    {
+     "id": "D2:1",
+     "when": "9:49 am on 27 January, 2023",
+     "text": "Deborah: Hey Jolene, sorry to tell you this but my dad passed away two days ago. It's been really tough on us all - his sudden death left us all kinda shell-shocked. I'm trying to channel my grief by spending more time with family and cherishing the memories. These moments remind me to live life fully."
+    },
+    {
+     "id": "D15:21",
+     "when": "7:37 pm on 9 July, 2023",
+     "text": "Deborah: What was it like when you found her? I can imagine the relief!"
+    },
+    {
+     "id": "D22:23",
+     "when": "5:33 pm on 26 August, 2023",
+     "text": "Deborah: Max is my mother's cat, I took him when my mother passed away."
+    },
+    {
+     "id": "D20:6",
+     "when": "9:11 am on 21 August, 2023",
+     "text": "Deborah: Yeah, my mom really loved flowers. They always made her so happy. She appreciated the simple things in life.\n"
+    },
+    {
+     "id": "D6:7",
+     "when": "4:12 pm on 22 February, 2023",
+     "text": "Jolene: Memories can give us so much comfort and joy."
+    },
+    {
+     "id": "D15:29",
+     "when": "7:37 pm on 9 July, 2023",
+     "text": "Deborah: Nature helps me find peace every day - it's so refreshing!"
+    },
+    {
+     "id": "D4:40",
+     "when": "9:48 am on 4 February, 2023",
+     "text": "Deborah: Anna also has a pendant that she wears in memory of her mother! This also brought us closer."
+    }
+   ],
+   "gold": "yoga, old photos, the roses and dahlias in a flower garden, nature"
+  },
+  {
+   "qid": "9.60",
+   "cat": 1,
+   "question": "What gifts has Calvin received from his artist friends?",
+   "pool": [
+    {
+     "id": "D29:5",
+     "when": "9:15 pm on 13 November, 2023",
+     "text": "Calvin: He's been such a great friend to me. Always there to support and encourage me. His positivity has made a big difference in my journey."
+    },
+    {
+     "id": "D4:26",
+     "when": "6:24 pm on 1 May, 2023",
+     "text": "Calvin: Thanks, Dave! I got it from another artist as a gift - it's a great reminder of why I keep hustling as a musician!"
+    },
+    {
+     "id": "D25:28",
+     "when": "2:17 pm on 23 October, 2023",
+     "text": "Calvin: Concerts are what I live for - the indescribable connection between the artist and the crowd is just amazing!"
+    },
+    {
+     "id": "D11:7",
+     "when": "6:38 pm on 21 July, 2023",
+     "text": "Dave: Wow, Calvin, that's great! It must be an exciting process of self-discovery and growth to experiment with different genres. Does moving between styles present any challenges?"
+    },
+    {
+     "id": "D9:7",
+     "when": "3:15 pm on 21 June, 2023",
+     "text": "Calvin: That's the mechanic. He knows the stuff and is doing his best to get my car running again."
+    },
+    {
+     "id": "D3:7",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Calvin: The producer gave me some advice to stay true to myself and sound unique. It got me thinking about where I want my music to go. It's really motivating!"
+    },
+    {
+     "id": "D25:30",
+     "when": "2:17 pm on 23 October, 2023",
+     "text": "Calvin: Wow, Dave! It's a rush connecting with everyone. That feeling is unbeatable! Wishing you a harmonious day ahead, my friend!"
+    },
+    {
+     "id": "D3:4",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Dave: Wow, Calvin, sounds great! What did you learn from it?"
+    },
+    {
+     "id": "D9:11",
+     "when": "3:15 pm on 21 June, 2023",
+     "text": "Calvin: Thanks, Dave! Excited to drive again. Appreciate your help! Look what a wonderful view from living room!"
+    },
+    {
+     "id": "D23:13",
+     "when": "9:39 am on 15 October, 2023",
+     "text": "Dave: Thanks, buddy. Your support really helps. It's great to have a friend who believes in me. I'll keep pushing."
+    }
+   ],
+   "gold": "gold chain, custom-made guitar with an octopus on it"
+  },
+  {
+   "qid": "2.19",
+   "cat": 1,
+   "question": "What damages have happened to John's car?",
+   "pool": [
+    {
+     "id": "D21:3",
+     "when": "8:43 pm on 3 July, 2023",
+     "text": "Maria: Hey John! They were great, their smiles warmed my heart. But something not so great happened yesterday..."
+    },
+    {
+     "id": "D11:1",
+     "when": "6:13 pm on 10 April, 2023",
+     "text": "John: Hey Maria, haven't talked for a few days. Had a wild week, my car broke down last Fri on my way to work. Trying to get it fixed but it's tough & putting a strain on my wallet. Staying positive & looking for a solution though."
+    },
+    {
+     "id": "D18:21",
+     "when": "2:47 pm on 12 June, 2023",
+     "text": "Maria: Wow! Looks like you had fun - what happened there?"
+    },
+    {
+     "id": "D5:10",
+     "when": "1:17 pm on 28 January, 2023",
+     "text": "Maria: For me, it was when I noticed a little girl around 8 sitting all alone. She seemed so sad. So, I sat with her and we talked. Turns out she had no other family - it broke my heart. I was able to give her some comfort and a listening ear. We ended up laughing and having a good time."
+    },
+    {
+     "id": "D21:4",
+     "when": "8:43 pm on 3 July, 2023",
+     "text": "John: That's so sad. Can I do anything to help? What happened?"
+    },
+    {
+     "id": "D23:2",
+     "when": "6:29 pm on 7 July, 2023",
+     "text": "Maria: Sorry to hear about what happened in your area, John. That must have been tough for you and everyone there. Is there anything I can do to help?"
+    },
+    {
+     "id": "D21:1",
+     "when": "8:43 pm on 3 July, 2023",
+     "text": "Maria: Hey John, long time no see! Sorry I didn't get back to you sooner... So much has happened! Check out these kids I met at the shelter!"
+    },
+    {
+     "id": "D25:16",
+     "when": "6:21 pm on 22 July, 2023",
+     "text": "Maria: Looks fun! What other classes have you done?"
+    },
+    {
+     "id": "D4:2",
+     "when": "7:06 pm on 9 January, 2023",
+     "text": "John: Hey Maria, I've been busy with work and family, but last week I had an unexpected incident on my way home. It reminded me how life can throw unexpected troubles our way."
+    },
+    {
+     "id": "D11:15",
+     "when": "6:13 pm on 10 April, 2023",
+     "text": "John: Wow, that's amazing how everyone came together. You must have had some great ideas! What do you do there?"
+    }
+   ],
+   "gold": "Broken windshield, Car broke down"
+  },
+  {
+   "qid": "9.10",
+   "cat": 2,
+   "question": "When did Calvin's place get flooded in Tokyo?",
+   "pool": [
+    {
+     "id": "D9:14",
+     "when": "3:15 pm on 21 June, 2023",
+     "text": "Dave: Wow! Did you get to that place yet?"
+    },
+    {
+     "id": "D24:19",
+     "when": "10:11 am on 19 October, 2023",
+     "text": "Calvin: Yeah definitely! Shibuya Crossing is like Tokyo's Times Square, and I was excited to explore Shinjuku. Plus, there's amazing food there, can't wait to try it again! Look at the photo of Shibuya Crossing at night, that's amazing!"
+    },
+    {
+     "id": "D28:19",
+     "when": "5:46 pm on 2 November, 2023",
+     "text": "Calvin: Thanks! Where did you get this car?"
+    },
+    {
+     "id": "D3:10",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Dave: Sounds like an amazing plan, Cal! I can't wait for your trip to Boston. I'll show you around town and all the cool spots. The music scene there is awesome, with places like Paradise Rock, House of Blues, and Fenway Park. You'll definitely have some great performances there. Count me in for the front row when you're up onstage! Oh, and by the way, check out this pic."
+    },
+    {
+     "id": "D4:25",
+     "when": "6:24 pm on 1 May, 2023",
+     "text": "Dave: Wow, that's a great necklace! Where did you get it?"
+    },
+    {
+     "id": "D30:3",
+     "when": "10:54 am on 17 November, 2023",
+     "text": "Dave: Calvin, that event looks amazing! You all look awesome. Who did you have the most interesting chat with?"
+    },
+    {
+     "id": "D3:6",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Dave: Wow, Calvin! Bet that was inspiring being surrounded by professionals. Did you get any advice from them?"
+    },
+    {
+     "id": "D10:5",
+     "when": "7:56 pm on 7 July, 2023",
+     "text": "Dave: Yeah, today we are going to that spot. Look at that lovely photo."
+    },
+    {
+     "id": "D6:3",
+     "when": "11:50 am on 16 May, 2023",
+     "text": "Calvin: Hey Dave, not everything has been going smoothly. I had an incident last week where my place got flooded, but thankfully, I managed to save my music gear and favorite microphone. It's been tough, but I'm staying positive and looking forward to getting everything fixed up."
+    },
+    {
+     "id": "D28:15",
+     "when": "5:46 pm on 2 November, 2023",
+     "text": "Calvin: Wow Dave, those headlights look great! What did you do to get them looking so good?"
+    }
+   ],
+   "gold": "On a week before 16 May, 2023"
+  },
+  {
+   "qid": "3.72",
+   "cat": 2,
+   "question": "When did Joanna plan on going to Nate's to watch him play with his turtles?",
+   "pool": [
+    {
+     "id": "D28:28",
+     "when": "5:54 pm on 9 November, 2022",
+     "text": "Joanna: Can I come over sometime and watch you play with them? From a distance I mean, since I'm allergic."
+    },
+    {
+     "id": "D26:19",
+     "when": "3:56 pm on 4 November, 2022",
+     "text": "Joanna: Thanks so much, Nate! Sure! I'll come over tomorrow if that's fine."
+    },
+    {
+     "id": "D25:15",
+     "when": "8:16 pm on 25 October, 2022",
+     "text": "Nate: I was bored today, so I just took my turtles out for a walk."
+    },
+    {
+     "id": "D26:16",
+     "when": "3:56 pm on 4 November, 2022",
+     "text": "Nate: On another note, want to come over and try some of this? It's super yummy, just made it yesterday!"
+    },
+    {
+     "id": "D5:6",
+     "when": "6:59 pm on 18 March, 2022",
+     "text": "Nate: I'm drawn to turtles. They're unique and their slow pace is a nice change from the rush of life. They're also low-maintenance and calming. Check out this moment I snapped!"
+    },
+    {
+     "id": "D14:4",
+     "when": "5:44 pm on 3 June, 2022",
+     "text": "Nate: Sure, just make sure you keep going and believing in yourself. Did something happen with the company?"
+    },
+    {
+     "id": "D13:7",
+     "when": "3:00 pm on 25 May, 2022",
+     "text": "Nate: Thanks! I just really enjoy watching our pets play with one another. Its like a dream come true seeing my dog so happy."
+    },
+    {
+     "id": "D28:31",
+     "when": "5:54 pm on 9 November, 2022",
+     "text": "Nate: Sounds good. Well I'll make sure I give the turtles a bath before you get here so they're ready to play."
+    },
+    {
+     "id": "D26:8",
+     "when": "3:56 pm on 4 November, 2022",
+     "text": "Nate: You obviously have a passion for writing, and it's funny the story was about a turtle! Their resilience is so inspiring! Take courage and keep pushing yourself with your writing. Great job!"
+    },
+    {
+     "id": "D28:25",
+     "when": "5:54 pm on 9 November, 2022",
+     "text": "Nate: Turtles really bring me joy and peace. They have such an effect on us - best buddies ever! I saw another at a pet store and just hade to get him. The tank is big enough now for three, so I figured why not!"
+    }
+   ],
+   "gold": "10 November, 2022"
+  },
+  {
+   "qid": "0.10",
+   "cat": 2,
+   "question": "How long has Caroline had her current group of friends for?",
+   "pool": [
+    {
+     "id": "D12:15",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Caroline: I'm always here for you, Mel! We had a blast last year at the Pride fest. Those supportive friends definitely make everything worth it!"
+    },
+    {
+     "id": "D3:13",
+     "when": "7:55 pm on 9 June, 2023",
+     "text": "Caroline: Yeah, I'm really lucky to have them. They've been there through everything, I've known these friends for 4 years, since I moved from my home country. Their love and help have been so important especially after that tough breakup. I'm super thankful. Who supports you, Mel?"
+    },
+    {
+     "id": "D6:1",
+     "when": "8:18 pm on 6 July, 2023",
+     "text": "Caroline: Hey Mel! Long time no talk. Lots has been going on since then!"
+    },
+    {
+     "id": "D12:14",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Melanie: I appreciate our friendship too, Caroline. You've always been there for me."
+    },
+    {
+     "id": "D6:11",
+     "when": "8:18 pm on 6 July, 2023",
+     "text": "Caroline: Wow, that's great! It sure shows how important friendship and compassion are. It's made me appreciate how lucky I am to have my friends and family helping with my transition. They make all the difference. We even had a picnic last week!"
+    },
+    {
+     "id": "D8:39",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Caroline: No worries, Mel! Your friendship means so much to me. Enjoy your day!"
+    },
+    {
+     "id": "D1:7",
+     "when": "1:56 pm on 8 May, 2023",
+     "text": "Caroline: The support group has made me feel accepted and given me courage to embrace myself."
+    },
+    {
+     "id": "D8:13",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Caroline: It must have been special at your wedding. I wish I had known you back then!"
+    },
+    {
+     "id": "D3:12",
+     "when": "7:55 pm on 9 June, 2023",
+     "text": "Melanie: Wow, that photo is great! How long have you had such a great support system?"
+    },
+    {
+     "id": "D12:13",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Caroline: Thanks, Melanie! It means a lot having you in my corner. Appreciate our friendship!"
+    }
+   ],
+   "gold": "4 years"
+  },
+  {
+   "qid": "3.32",
+   "cat": 2,
+   "question": "Where did Joanna travel to in July 2022?",
+   "pool": [
+    {
+     "id": "D25:9",
+     "when": "8:16 pm on 25 October, 2022",
+     "text": "Nate: That's a cool way to gain insight into your characters. Where did you get your ideas for them?"
+    },
+    {
+     "id": "D7:8",
+     "when": "7:37 pm on 15 April, 2022",
+     "text": "Joanna: I did! the sky was so gorgeous! Wish I had a vacation lined up, but right now my writing is consuming me. Hoping for some good news soon!"
+    },
+    {
+     "id": "D11:6",
+     "when": "3:35 pm on 12 May, 2022",
+     "text": "Nate: Wow, looks great! Where did you take this picture? I love the dark sky and green scenery."
+    },
+    {
+     "id": "D2:21",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Joanna: Oh, its really bad. My face gets all puffy and itchy when I'm around certain animals, so I've always just stayed away."
+    },
+    {
+     "id": "D17:3",
+     "when": "2:34 pm on 10 July, 2022",
+     "text": "Nate: Thanks, Joanna! Your support means a lot to me. That road trip sounds great! Where did you go? Did you discover any interesting places?"
+    },
+    {
+     "id": "D29:1",
+     "when": "12:06 am on 11 November, 2022",
+     "text": "Joanna: Nate, can you believe it? I'm finally filming my own movie from the road-trip script!"
+    },
+    {
+     "id": "D14:4",
+     "when": "5:44 pm on 3 June, 2022",
+     "text": "Nate: Sure, just make sure you keep going and believing in yourself. Did something happen with the company?"
+    },
+    {
+     "id": "D3:13",
+     "when": "9:27 am on 7 February, 2022",
+     "text": "Joanna: Wow! That sounds yummy! You're so talented. Thanks for sharing your amazing creations! I should really try making one or just pay you a visit and try one for myself!"
+    },
+    {
+     "id": "D9:5",
+     "when": "7:44 pm on 21 April, 2022",
+     "text": "Joanna: Yeah, I bet the nerves and excitement are quite a rush! I remember when I did my first play, I was so nervous I forgot my lines. It was embarrassing, but it taught me how important it is to prepare and stay in the moment."
+    },
+    {
+     "id": "D6:4",
+     "when": "1:43 pm on 24 March, 2022",
+     "text": "Joanna: Thanks, Nate! It went alright. Mixed emotions - definitely excited but also a bit anxious. Keep those fingers crossed!"
+    }
+   ],
+   "gold": "Woodhaven"
+  },
+  {
+   "qid": "6.61",
+   "cat": 2,
+   "question": "What was James' big moment with Samantha in October 2023?",
+   "pool": [
+    {
+     "id": "D19:16",
+     "when": "9:16 am on 10 August, 2022",
+     "text": "James:  She is Samantha. I'll definitely call her!"
+    },
+    {
+     "id": "D14:22",
+     "when": "5:07 pm on 16 June, 2022",
+     "text": "John: Does Max have any special talents? He seems like quite the go-getter!"
+    },
+    {
+     "id": "D29:8",
+     "when": "12:37 am on 31 October, 2022",
+     "text": "James: I actually have something new, Samantha and I have decided to move in together!"
+    },
+    {
+     "id": "D19:14",
+     "when": "9:16 am on 10 August, 2022",
+     "text": "James: Yes, we had fun and I even met one beautiful girl. I'm thinking of asking her out on a date! She left me her phone number, I think I'll call tomorrow."
+    },
+    {
+     "id": "D24:19",
+     "when": "6:02 pm on 18 September, 2022",
+     "text": "John: Nah, it was more about the experience and the moment. No recordings or videos from the jams."
+    },
+    {
+     "id": "D26:3",
+     "when": "9:20 am on 3 October, 2022",
+     "text": "John: They asked me to be a programming mentor for game developers. I'll be teaching coding and assisting with projects. I'm really excited to share my knowledge and motivate people who are passionate about gaming."
+    },
+    {
+     "id": "D29:7",
+     "when": "12:37 am on 31 October, 2022",
+     "text": "John: Thanks! I'm glad you enjoyed it. It was a really awesome moment - unforgettable for all of us! What's new with you?"
+    },
+    {
+     "id": "D27:6",
+     "when": "2:14 pm on 13 October, 2022",
+     "text": "James: Playing video games was always great, but creating my own game was really special. Witcher 3 gave me a ton of inspiration, with its amazing world and story. Plus, it pushed me to create something cool."
+    },
+    {
+     "id": "D23:5",
+     "when": "9:23 pm on 4 September, 2022",
+     "text": "James: Thanks, John. She and I are going to a baseball game next Sunday, want to join? I'll show you what Samantha looks like."
+    },
+    {
+     "id": "D25:14",
+     "when": "8:56 pm on 20 September, 2022",
+     "text": "James: You're really dedicated to improving and staying up to date. It's inspiring to see how you stay informed and keep learning. I also advise you to read this magazine, which is also a worthy source of information. Keep up the good work!\n"
+    }
+   ],
+   "gold": "They decided to live together and rented an apartment not far from McGee's bar."
+  },
+  {
+   "qid": "4.44",
+   "cat": 2,
+   "question": "When did John and his wife go on a European vacation?",
+   "pool": [
+    {
+     "id": "D16:14",
+     "when": "11:41 am on 6 November, 2023",
+     "text": "John: Speaking of special moments, my wife and I just left for our European vacation! It will be short but sweet. You've been before, any recommendations?"
+    },
+    {
+     "id": "D8:27",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "John: Those are awesome! Any other holiday movies do you enjoy watching?"
+    },
+    {
+     "id": "D17:3",
+     "when": "3:36 pm on 11 November, 2023",
+     "text": "John: My wife and I were road tripping out on the European coastline, and it was amazing! The views were spectacular, and we had lots of fun bonding and creating amazing memories. It was such a nice change to my regular life."
+    },
+    {
+     "id": "D27:3",
+     "when": "5:26 pm on 2 January, 2024",
+     "text": "Tim: It's been awesome chatting with fellow travel enthusiasts. Italy is definitely on my list of places to visit. How was your trip there last month?"
+    },
+    {
+     "id": "D28:11",
+     "when": "5:24 pm on 7 January, 2024",
+     "text": "Tim: Wow! How did the game go?"
+    },
+    {
+     "id": "D26:12",
+     "when": "3:35 pm on 26 December, 2023",
+     "text": "Tim: It's true. Facing challenges can be tough, but it can make us stronger. I just visited a travel agency to see what the requirements would be for my next dream trip."
+    },
+    {
+     "id": "D20:35",
+     "when": "9:52 am on 1 December, 2023",
+     "text": "Tim: Looks great! Where did you go camping?"
+    },
+    {
+     "id": "D18:1",
+     "when": "3:59 pm on 16 November, 2023",
+     "text": "Tim: Hey John! Hope you're doing good. Guess what? I went to a castle during my trip to the UK last Friday and it was unbelievable! The architecture and the history were amazing!"
+    },
+    {
+     "id": "D26:2",
+     "when": "3:35 pm on 26 December, 2023",
+     "text": "Tim: Hey John! Sounds awesome! Congrats on how far you've come. How did it go?"
+    },
+    {
+     "id": "D8:30",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Yep, it really does. That tree pic looks awesome! It must add so much holiday cheer to your house. This was ours."
+    }
+   ],
+   "gold": "November, 2023."
+  },
+  {
+   "qid": "3.7",
+   "cat": 2,
+   "question": "When did Joanna finish her first screenplay?",
+   "pool": [
+    {
+     "id": "D4:10",
+     "when": "1:07 pm on 25 February, 2022",
+     "text": "Joanna: Yeah Nate, your cooking is amazing! I can't stop thinking about the screenplay, so I just started writing another one while I wait to hear back about how the first one did."
+    },
+    {
+     "id": "D12:2",
+     "when": "7:49 pm on 20 May, 2022",
+     "text": "Joanna: Hey Nate! Just finished something - pretty wild journey!"
+    },
+    {
+     "id": "D2:3",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Joanna: Woo! I finally finished my first full screenplay and printed it last Friday. I've been working on for a while, such a relief to have it all done!"
+    },
+    {
+     "id": "D27:28",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Joanna: Great to hear! I just finished with the intro to my next movie script, and I decided to include this at the begining."
+    },
+    {
+     "id": "D24:5",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Nate: Glad to hear it! What made you name her Tilly?"
+    },
+    {
+     "id": "D19:16",
+     "when": "10:57 am on 22 August, 2022",
+     "text": "Joanna: That's a great one! Let me know what you think when your finished!"
+    },
+    {
+     "id": "D9:5",
+     "when": "7:44 pm on 21 April, 2022",
+     "text": "Joanna: Yeah, I bet the nerves and excitement are quite a rush! I remember when I did my first play, I was so nervous I forgot my lines. It was embarrassing, but it taught me how important it is to prepare and stay in the moment."
+    },
+    {
+     "id": "D2:6",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Nate: Wow, that's amazing! How do you feel now that it's finished? Do you have any new plans for it?"
+    },
+    {
+     "id": "D28:18",
+     "when": "5:54 pm on 9 November, 2022",
+     "text": "Joanna: Make sure you watch other peoples videos first so you get a handle on what your audience likes! That way your videos don't flop when you post them."
+    },
+    {
+     "id": "D27:30",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Joanna: Yeah, it does! My brother wrote it - he used to make me these cute notes when we were kids. Brings back sweet memories."
+    }
+   ],
+   "gold": "The Friday before 23January, 2022"
+  },
+  {
+   "qid": "6.47",
+   "cat": 2,
+   "question": "When did James ask Samantha to be his girlfriend?",
+   "pool": [
+    {
+     "id": "D19:16",
+     "when": "9:16 am on 10 August, 2022",
+     "text": "James:  She is Samantha. I'll definitely call her!"
+    },
+    {
+     "id": "D26:3",
+     "when": "9:20 am on 3 October, 2022",
+     "text": "John: They asked me to be a programming mentor for game developers. I'll be teaching coding and assisting with projects. I'm really excited to share my knowledge and motivate people who are passionate about gaming."
+    },
+    {
+     "id": "D29:8",
+     "when": "12:37 am on 31 October, 2022",
+     "text": "James: I actually have something new, Samantha and I have decided to move in together!"
+    },
+    {
+     "id": "D23:1",
+     "when": "9:23 pm on 4 September, 2022",
+     "text": "James: Hey John, it's been a few days since we talked. So much has gone on, both good and bad. Yesterday, when we were at the theater, Samantha loves theater, I asked her to become my girlfriend, and she agreed. We have gone through a lot in this short period. There were good and bad, but I'm happy with her. All that ups and downs were a bit overwhelming, but it's part of life. What about you? Anything interesting lately?"
+    },
+    {
+     "id": "D9:24",
+     "when": "7:01 pm on 4 May, 2022",
+     "text": "James: Be sure to tell us your impressions when you try it! And Bon Appetit!"
+    },
+    {
+     "id": "D1:1",
+     "when": "3:47 pm on 17 March, 2022",
+     "text": "John: Hey! Glad to finally talk to you. I want to ask you, what motivates you?"
+    },
+    {
+     "id": "D9:5",
+     "when": "7:01 pm on 4 May, 2022",
+     "text": "John: Yeah, dealing with those bugs can be frustrating. Did you manage to solve the issue?"
+    },
+    {
+     "id": "D30:7",
+     "when": "5:20 pm on 5 November, 2022",
+     "text": "James: Winning must have felt so good. What was it like when you won? What strategies did you use to get ready?"
+    },
+    {
+     "id": "D14:19",
+     "when": "5:07 pm on 16 June, 2022",
+     "text": "James: He has a blast! Always a joy to see him so happy and carefree in his favorite activity."
+    },
+    {
+     "id": "D28:24",
+     "when": "7:36 pm on 21 October, 2022",
+     "text": "John: Oh yeah, that`s funny! Did you have fun with Nintendo when you were a kid?"
+    }
+   ],
+   "gold": "September 3, 2022"
+  },
+  {
+   "qid": "2.53",
+   "cat": 2,
+   "question": "When did John help renovate his hometown community center?",
+   "pool": [
+    {
+     "id": "D28:11",
+     "when": "5:19 pm on 5 August, 2023",
+     "text": "John: I haven't been able to volunteer much lately, but I definitely care about it. Last year, I helped renovate a rundown community center back home. It took a lot of work, but seeing the impact on the community was so worth it."
+    },
+    {
+     "id": "D25:8",
+     "when": "6:21 pm on 22 July, 2023",
+     "text": "Maria: Gonna explore more and volunteer at shelters next month. Can't wait!"
+    },
+    {
+     "id": "D6:5",
+     "when": "2:33 pm on 5 February, 2023",
+     "text": "Maria: Yeah, at the event, I had a conversation with someone named David. Hearing his story of hardship and how he ended up in difficult circumstances was so humbling. It just showed me that everyone has their own story and deserves understanding."
+    },
+    {
+     "id": "D28:10",
+     "when": "5:19 pm on 5 August, 2023",
+     "text": "Maria: Thanks, John! These moments remind me of how important kindness and compassion are. Have you had any volunteer experiences you'd like to share?"
+    },
+    {
+     "id": "D27:10",
+     "when": "6:20 pm on 3 August, 2023",
+     "text": "Maria: That's so moving! How did they react when they saw it?"
+    },
+    {
+     "id": "D8:20",
+     "when": "6:03 pm on 6 March, 2023",
+     "text": "John: Yeah, I chatted with my family and friends about it. They've been supportive and understand why I want to volunteer. I'm really proud to have this opportunity!"
+    },
+    {
+     "id": "D28:12",
+     "when": "5:19 pm on 5 August, 2023",
+     "text": "Maria: John, that's great! Must be really satisfying to witness the positive effect it's having on your hometown."
+    },
+    {
+     "id": "D2:1",
+     "when": "6:10 pm on 22 December, 2022",
+     "text": "Maria: Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it."
+    },
+    {
+     "id": "D1:11",
+     "when": "11:01 am on 17 December, 2022",
+     "text": "Maria: Looks good! How did the extra funding help with building the school?"
+    },
+    {
+     "id": "D7:10",
+     "when": "8:55 pm on 25 February, 2023",
+     "text": "John: Keep up the great work, Maria! It's important to stay positive and thankful, even when life's tough. A little kindness and optimism can go a long way. Sounds like your volunteer work has been very influential - amazing!"
+    }
+   ],
+   "gold": "2022"
+  },
+  {
+   "qid": "0.80",
+   "cat": 2,
+   "question": "When did Melanie buy the figurines?",
+   "pool": [
+    {
+     "id": "D19:2",
+     "when": "9:55 am on 22 October, 2023",
+     "text": "Melanie: Congrats, Caroline! Adoption sounds awesome. I'm so happy for you. These figurines I bought yesterday remind me of family love. Tell me, what's your vision for the future?"
+    },
+    {
+     "id": "D15:19",
+     "when": "3:19 pm on 28 August, 2023",
+     "text": "Caroline: Guitar's mostly my thing. Playing it helps me get my emotions out."
+    },
+    {
+     "id": "D10:15",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Caroline: Cool! What did it look like?"
+    },
+    {
+     "id": "D4:18",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Melanie: Congrats Caroline! Good on you for going after what you really care about."
+    },
+    {
+     "id": "D8:18",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Wow, looks awesome! Did you join in?"
+    },
+    {
+     "id": "D4:11",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Caroline: Lately, I've been looking into counseling and mental health as a career. I want to help people who have gone through the same things as me."
+    },
+    {
+     "id": "D16:17",
+     "when": "12:09 am on 13 September, 2023",
+     "text": "Caroline: Whoa, Mel, that sign looks serious. Did anything happen?"
+    },
+    {
+     "id": "D9:10",
+     "when": "2:31 pm on 17 July, 2023",
+     "text": "Caroline: Seeing my mentee's face light up when they saw the support was the best! Such a special moment."
+    },
+    {
+     "id": "D8:20",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Wow, what an experience! How did it make you feel?"
+    },
+    {
+     "id": "D14:22",
+     "when": "1:33 pm on 25 August, 2023",
+     "text": "Melanie: Wow, that's gorgeous! Where did you find it?"
+    }
+   ],
+   "gold": "21 October 2023"
+  },
+  {
+   "qid": "2.22",
+   "cat": 2,
+   "question": "When did John go to a convention with colleagues?",
+   "pool": [
+    {
+     "id": "D12:7",
+     "when": "7:34 pm on 18 April, 2023",
+     "text": "John: Thanks, Maria! Really appreciate your support and encouragement, it means a lot to me. I've gotten some good feedback on my blog posts so far. It's just a small step, but every step counts."
+    },
+    {
+     "id": "D18:3",
+     "when": "2:47 pm on 12 June, 2023",
+     "text": "Maria: Glad you're finding comfort, John. That mountaineering trip sounds amazing. Did you reach the summit? When I was younger, my family and I went on a road trip to Oregon."
+    },
+    {
+     "id": "D12:9",
+     "when": "7:34 pm on 18 April, 2023",
+     "text": "John: My colleagues and I went to a convention together last month. We're all passionate about using tech for good in our community. It was great to connect with like-minded folks and swap ideas. It's inspiring to see people united in their goal."
+    },
+    {
+     "id": "D11:4",
+     "when": "6:13 pm on 10 April, 2023",
+     "text": "Maria: Wow, great pic! Where did you go on that road trip?"
+    },
+    {
+     "id": "D19:17",
+     "when": "7:20 pm on 16 June, 2023",
+     "text": "Maria: Nice workspace! When do you usually work?"
+    },
+    {
+     "id": "D27:10",
+     "when": "6:20 pm on 3 August, 2023",
+     "text": "Maria: That's so moving! How did they react when they saw it?"
+    },
+    {
+     "id": "D18:2",
+     "when": "2:47 pm on 12 June, 2023",
+     "text": "John: Hey Maria, thanks for your kind words. It's still tough, but I'm finding some comfort in the good memories. Wow, your camping trip sounds awesome! I went on a mountaineering trip last week with some workmates. It was great and helped clear my head. Anything else cool happening in your life?"
+    },
+    {
+     "id": "D19:7",
+     "when": "7:20 pm on 16 June, 2023",
+     "text": "Maria: Wow John! Congrats on the promotion! Must have taken a lot of work. How did you feel when you found out?"
+    },
+    {
+     "id": "D16:1",
+     "when": "1:24 pm on 25 May, 2023",
+     "text": "John: Hey Maria, I've been busy doing the petition I started - it's tricky but it's been cool getting back in touch with my buddies and gaining support. I got this picture of my workmates when we went on a hiking trip, they really make me keep going! What have you been up to? Anything new with your charity?"
+    },
+    {
+     "id": "D4:5",
+     "when": "7:06 pm on 9 January, 2023",
+     "text": "Maria: Yeah John, when stuff like that happens, it's good to tap into our own inner strength. How did you handle it?"
+    }
+   ],
+   "gold": "March 2023"
+  },
+  {
+   "qid": "9.65",
+   "cat": 2,
+   "question": "When did Dave take a photo of a Boston clock tower?",
+   "pool": [
+    {
+     "id": "D27:6",
+     "when": "10:49 am on 29 October, 2023",
+     "text": "Dave: That's Boston, Cal! Check this out, I took this picture last month, and got a great shot - it was stunning!"
+    },
+    {
+     "id": "D27:4",
+     "when": "10:49 am on 29 October, 2023",
+     "text": "Dave: Look at this magnificent sunset I captured on camera. It's truly breathtaking to witness such beautiful sunsets! The sky looks like it's on fire!"
+    },
+    {
+     "id": "D13:7",
+     "when": "5:22 pm on 11 August, 2023",
+     "text": "Dave: I've been working on this car, doing engine swaps and suspension modifications. Now I'm learning about body modifications. Giving this classic muscle car a modern twist is a challenge but so fun!"
+    },
+    {
+     "id": "D3:13",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Calvin: Wow, Dave, that car looks great! Take a look at my car, I put a lot of work into it. Can't wait to see more when I'm in Boston!"
+    },
+    {
+     "id": "D23:16",
+     "when": "9:39 am on 15 October, 2023",
+     "text": "Calvin: C'mon, remember how great you are! Keep going for those dreams. You got this! You know what Dave? Last week, I got a new Ferrari! It's a masterpiece on wheels. Excited for thrilling rides and unforgettable journeys! Perhaps a photo of this unique beauty will lift your mood."
+    },
+    {
+     "id": "D27:7",
+     "when": "10:49 am on 29 October, 2023",
+     "text": "Calvin: Wow, that pic is amazing! In your last photo, is that the clock tower? I was there a few years back, it's such a beautiful city. You're so talented, Dave!"
+    },
+    {
+     "id": "D24:17",
+     "when": "10:11 am on 19 October, 2023",
+     "text": "Calvin: Cool, Dave! I'm actually going to Tokyo next month after the tour ends. Sometimes I wish I could go back to places like the one in the photo below. What a great view!"
+    },
+    {
+     "id": "D27:8",
+     "when": "10:49 am on 29 October, 2023",
+     "text": "Dave: Thanks, Calvin! Your kind words mean a lot. Yep, that's the clock tower in the last photo. I snapped it at sunset and the colors were stunning. Photography helps me capture and appreciate the beauty of nature. It's been an awesome creative outlet and I'm loving it."
+    },
+    {
+     "id": "D1:3",
+     "when": "11:53 am on 23 March, 2023",
+     "text": "Calvin: That event sounds great! Something really exciting happened to me - I just had a big life change! Here's my new mansion - pretty cool huh?"
+    },
+    {
+     "id": "D2:8",
+     "when": "4:45 pm on 26 March, 2023",
+     "text": "Dave: Thanks, Calvin! Doing good. Last weekend, I went to a music festival in Boston - it was awesome! So many cool bands playing and the atmosphere was electric. I love music, it reminded me why I love it. Here's a pic, take a look."
+    }
+   ],
+   "gold": "September 2023"
+  },
+  {
+   "qid": "7.29",
+   "cat": 2,
+   "question": "When did Jolene have a mini-retreat to reflect on her career?",
+   "pool": [
+    {
+     "id": "D4:35",
+     "when": "9:48 am on 4 February, 2023",
+     "text": "Jolene: That's so touching! Do you have any little traditions that you do when you come to reflect on your mom?"
+    },
+    {
+     "id": "D27:1",
+     "when": "2:18 pm on 12 September, 2023",
+     "text": "Jolene: Hey Deb! So sorry for the late reply, been super busy. Last weekend my partner and I traveled to a meditation retreat for a few weeks in Phuket. Amazing experience! Nature, reflection and a break from engineering studies were awesome - it helped me find inner peace."
+    },
+    {
+     "id": "D5:1",
+     "when": "9:03 pm on 9 February, 2023",
+     "text": "Jolene: Hey Deborah! Been a few days since we last talked so I wanted to fill you in on something cool. Last Wednesday I did a mini retreat to assess where I'm at in life. It was a dope experience that totally gave me a new outlook."
+    },
+    {
+     "id": "D20:5",
+     "when": "9:11 am on 21 August, 2023",
+     "text": "Jolene: Do you think she would like it?"
+    },
+    {
+     "id": "D26:11",
+     "when": "7:39 pm on 8 September, 2023",
+     "text": "Deborah: Sounds good, Jolene! When did you have in mind? That cafe rocks."
+    },
+    {
+     "id": "D29:20",
+     "when": "1:24 pm on 17 September, 2023",
+     "text": "Jolene: I think not, I really like it!"
+    },
+    {
+     "id": "D5:2",
+     "when": "9:03 pm on 9 February, 2023",
+     "text": "Deborah: Hey Jolene! Sounds great. Taking time to reflect can be really awesome. Did you gain any new insights from it?"
+    },
+    {
+     "id": "D24:12",
+     "when": "2:14 pm on 3 September, 2023",
+     "text": "Jolene: Yeah! It's my way to de-stress and take a break from life."
+    },
+    {
+     "id": "D4:8",
+     "when": "9:48 am on 4 February, 2023",
+     "text": "Deborah: So, what are your career aspirations now?"
+    },
+    {
+     "id": "D14:2",
+     "when": "9:17 am on 26 June, 2023",
+     "text": "Jolene: Hey Deb! Been super hectic with internship and stuff. That retreat sounds awesome, I could definitely use a break!"
+    }
+   ],
+   "gold": "Wednesday before 9 February, 2023"
+  },
+  {
+   "qid": "2.1",
+   "cat": 2,
+   "question": "When did Maria donate her car?",
+   "pool": [
+    {
+     "id": "D5:11",
+     "when": "1:17 pm on 28 January, 2023",
+     "text": "John: Wow, what a touching moment, Maria. I'm glad you were there for her when she needed someone. I'm sure it made a big impact."
+    },
+    {
+     "id": "D18:12",
+     "when": "2:47 pm on 12 June, 2023",
+     "text": "John: Yeah, plenty of times. It's an awesome way to get away from it all and be at one with nature. I love how uncomplicated it is."
+    },
+    {
+     "id": "D27:10",
+     "when": "6:20 pm on 3 August, 2023",
+     "text": "Maria: That's so moving! How did they react when they saw it?"
+    },
+    {
+     "id": "D8:14",
+     "when": "6:03 pm on 6 March, 2023",
+     "text": "John: That pic is so cool! It looks like something from a storybook. What gave you the idea for this?"
+    },
+    {
+     "id": "D21:5",
+     "when": "8:43 pm on 3 July, 2023",
+     "text": "Maria: A car ran a red light and hit us, but thankfully everyone is okay. Besides that, my cousin just had a tough time recently, so I'm lending a hand in helping her find a new place."
+    },
+    {
+     "id": "D12:15",
+     "when": "7:34 pm on 18 April, 2023",
+     "text": "John: The motivated people around me gave me renewed energy and a purpose. It really inspired me to make a bigger difference."
+    },
+    {
+     "id": "D19:7",
+     "when": "7:20 pm on 16 June, 2023",
+     "text": "Maria: Wow John! Congrats on the promotion! Must have taken a lot of work. How did you feel when you found out?"
+    },
+    {
+     "id": "D30:8",
+     "when": "12:10 am on 11 August, 2023",
+     "text": "John: Definitely, Maria! It was so chill. Being out in nature, away from all the noise and taking some quality time was great. It was a nice break from the everyday hustle and bustle. "
+    },
+    {
+     "id": "D4:5",
+     "when": "7:06 pm on 9 January, 2023",
+     "text": "Maria: Yeah John, when stuff like that happens, it's good to tap into our own inner strength. How did you handle it?"
+    },
+    {
+     "id": "D14:8",
+     "when": "5:04 pm on 6 May, 2023",
+     "text": "Maria: Hey John, I've been doing great lately. I've been involved in some charity work and it's been really rewarding. I feel connected and it's really fulfilling."
+    }
+   ],
+   "gold": "21 December 2022"
+  },
+  {
+   "qid": "2.10",
+   "cat": 2,
+   "question": "When did Maria meet Jean?",
+   "pool": [
+    {
+     "id": "D27:10",
+     "when": "6:20 pm on 3 August, 2023",
+     "text": "Maria: That's so moving! How did they react when they saw it?"
+    },
+    {
+     "id": "D4:16",
+     "when": "7:06 pm on 9 January, 2023",
+     "text": "John: Next week I have a community meeting coming up, we'll be discussing education and infrastructure upgrades."
+    },
+    {
+     "id": "D19:7",
+     "when": "7:20 pm on 16 June, 2023",
+     "text": "Maria: Wow John! Congrats on the promotion! Must have taken a lot of work. How did you feel when you found out?"
+    },
+    {
+     "id": "D23:4",
+     "when": "6:29 pm on 7 July, 2023",
+     "text": "Maria: Hey John, I'm down to join the meeting and contribute to making our community better. Let's do this!"
+    },
+    {
+     "id": "D4:5",
+     "when": "7:06 pm on 9 January, 2023",
+     "text": "Maria: Yeah John, when stuff like that happens, it's good to tap into our own inner strength. How did you handle it?"
+    },
+    {
+     "id": "D9:11",
+     "when": "9:36 am on 2 April, 2023",
+     "text": "Maria: Way to go, John! You're really showing dedication and commitment. Gaining first-hand experience and working to find solutions is awesome!"
+    },
+    {
+     "id": "D9:3",
+     "when": "9:36 am on 2 April, 2023",
+     "text": "Maria: Congrats on finishing your degree, John! It must have been quite the adventure. How did it feel when you achieved such a big goal?"
+    },
+    {
+     "id": "D9:9",
+     "when": "9:36 am on 2 April, 2023",
+     "text": "Maria: Yeah, I remember you mentioning those areas. How have your experiences in the community meeting and involvement shaped your views on them?"
+    },
+    {
+     "id": "D19:17",
+     "when": "7:20 pm on 16 June, 2023",
+     "text": "Maria: Nice workspace! When do you usually work?"
+    },
+    {
+     "id": "D21:1",
+     "when": "8:43 pm on 3 July, 2023",
+     "text": "Maria: Hey John, long time no see! Sorry I didn't get back to you sooner... So much has happened! Check out these kids I met at the shelter!"
+    }
+   ],
+   "gold": "February 24, 2023"
+  },
+  {
+   "qid": "0.2",
+   "cat": 3,
+   "question": "What fields would Caroline be likely to pursue in her educaton?",
+   "pool": [
+    {
+     "id": "D18:7",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Melanie: Thanks! They were scared but we reassured them and explained their brother would be OK. They're tough kids."
+    },
+    {
+     "id": "D8:8",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Thanks, Caroline! We both helped with the painting - it was great bonding over it and chatting about nature. We found these lovely flowers. Appreciating the small things in life, too."
+    },
+    {
+     "id": "D4:14",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Melanie: Woah, Caroline, it sounds like you're doing some impressive work. It's inspiring to see your dedication to helping others. What motivated you to pursue counseling?"
+    },
+    {
+     "id": "D1:9",
+     "when": "1:56 pm on 8 May, 2023",
+     "text": "Caroline: Gonna continue my edu and check out career options, which is pretty exciting!"
+    },
+    {
+     "id": "D11:10",
+     "when": "2:24 pm on 14 August, 2023",
+     "text": "Caroline: My art is about expressing my trans experience. It's my way of showing my story and helping people understand the trans community."
+    },
+    {
+     "id": "D4:11",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Caroline: Lately, I've been looking into counseling and mental health as a career. I want to help people who have gone through the same things as me."
+    },
+    {
+     "id": "D7:8",
+     "when": "4:33 pm on 12 July, 2023",
+     "text": "Melanie: Caroline, so glad you got the support! Your experience really brought you to where you need to be. You're gonna make a huge difference! This book I read last year reminds me to always pursue my dreams, just like you are doing!\ud83c\udf1f"
+    },
+    {
+     "id": "D3:1",
+     "when": "7:55 pm on 9 June, 2023",
+     "text": "Caroline: Hey Melanie! How's it going? I wanted to tell you about my school event last week. It was awesome! I talked about my transgender journey and encouraged students to get involved in the LGBTQ community. It was great to see their reactions. It made me reflect on how far I've come since I started transitioning three years ago."
+    },
+    {
+     "id": "D10:20",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Melanie: I'll never forget the day my youngest took her first steps. Seeing her wobble as she took those initial steps really put into perspective how fleeting life is and how lucky I am to be able to share these moments."
+    },
+    {
+     "id": "D7:7",
+     "when": "4:33 pm on 12 July, 2023",
+     "text": "Caroline: I struggled with mental health, and support I got was really helpful. It made me realize how important it is for others to have a support system. So, I started looking into counseling and mental health career options, so I could help other people on their own journeys like I was helped."
+    }
+   ],
+   "gold": "Psychology, counseling certification"
+  },
+  {
+   "qid": "3.73",
+   "cat": 3,
+   "question": "What state did Joanna visit in summer 2021?",
+   "pool": [
+    {
+     "id": "D4:2",
+     "when": "1:07 pm on 25 February, 2022",
+     "text": "Joanna: No worries, Nate! Glad to hear it. What flavor did you make?"
+    },
+    {
+     "id": "D29:1",
+     "when": "12:06 am on 11 November, 2022",
+     "text": "Joanna: Nate, can you believe it? I'm finally filming my own movie from the road-trip script!"
+    },
+    {
+     "id": "D7:1",
+     "when": "7:37 pm on 15 April, 2022",
+     "text": "Nate: Hey Jo, guess what I did? Dyed my hair last week - come see!"
+    },
+    {
+     "id": "D6:4",
+     "when": "1:43 pm on 24 March, 2022",
+     "text": "Joanna: Thanks, Nate! It went alright. Mixed emotions - definitely excited but also a bit anxious. Keep those fingers crossed!"
+    },
+    {
+     "id": "D13:4",
+     "when": "3:00 pm on 25 May, 2022",
+     "text": "Joanna: Awesome! Did you get to know the couple very well? What were they like?"
+    },
+    {
+     "id": "D3:5",
+     "when": "9:27 am on 7 February, 2022",
+     "text": "Joanna: Looks delish! Glad you tried something new and it went well. What did you think of it?"
+    },
+    {
+     "id": "D16:12",
+     "when": "10:55 am on 24 June, 2022",
+     "text": "Nate: Nice one, Joanna! Hope you and your family like it. Let me know how it went!"
+    },
+    {
+     "id": "D14:4",
+     "when": "5:44 pm on 3 June, 2022",
+     "text": "Nate: Sure, just make sure you keep going and believing in yourself. Did something happen with the company?"
+    },
+    {
+     "id": "D17:3",
+     "when": "2:34 pm on 10 July, 2022",
+     "text": "Nate: Thanks, Joanna! Your support means a lot to me. That road trip sounds great! Where did you go? Did you discover any interesting places?"
+    },
+    {
+     "id": "D25:16",
+     "when": "8:16 pm on 25 October, 2022",
+     "text": "Joanna: Sound fun! Did they have a good time?"
+    }
+   ],
+   "gold": "Indiana"
+  },
+  {
+   "qid": "3.84",
+   "cat": 3,
+   "question": "Was the first half of September 2022 a good month career-wise for Nate and Joanna? Answer yes or no.",
+   "pool": [
+    {
+     "id": "D21:1",
+     "when": "1:43 pm on 14 September, 2022",
+     "text": "Joanna: Hey Nate, long time no see! My laptop crashed last week and I lost all my work - super frustrating! As a writer, my laptop is like half of my lifeline so losing all progress was like a major blow."
+    },
+    {
+     "id": "D1:6",
+     "when": "7:31 pm on 21 January, 2022",
+     "text": "Joanna: Wow, great job! What was is called?"
+    },
+    {
+     "id": "D27:25",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: Yes it is! I'm a big fan of Nintendo games, and I've actually been wanting to play this one for a while because my friends have played it and reccomended it!"
+    },
+    {
+     "id": "D7:8",
+     "when": "7:37 pm on 15 April, 2022",
+     "text": "Joanna: I did! the sky was so gorgeous! Wish I had a vacation lined up, but right now my writing is consuming me. Hoping for some good news soon!"
+    },
+    {
+     "id": "D20:15",
+     "when": "6:03 pm on 5 September, 2022",
+     "text": "Nate: You can use stuff like dairy-free margarine or coconut oil instead of butter, and make sure to check the labels to ensure they're dairy-free. Good luck!"
+    },
+    {
+     "id": "D27:5",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: Thanks, Joanna! I'm really grateful to have a job I enjoy every day. So anyways, anything new going on in your life?"
+    },
+    {
+     "id": "D16:6",
+     "when": "10:55 am on 24 June, 2022",
+     "text": "Nate: Absolutely! There were 7 people that attended, and 6 of them said they'd want to do it again next month!"
+    },
+    {
+     "id": "D26:2",
+     "when": "3:56 pm on 4 November, 2022",
+     "text": "Nate: Wow Joanna, nice work! How did it go with those producer meetings?"
+    },
+    {
+     "id": "D2:25",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Joanna: Writing and hanging with friends! That way I can express myself through stories, or just have a good time with people."
+    },
+    {
+     "id": "D18:6",
+     "when": "6:12 pm on 14 August, 2022",
+     "text": "Nate: Nice work, Joanna! That must feel sureal. Keep it up - you're changing lives!"
+    }
+   ],
+   "gold": "No; because both of them faced setbacks in their career"
+  },
+  {
+   "qid": "3.12",
+   "cat": 3,
+   "question": "What underlying condition might Joanna have based on her allergies?",
+   "pool": [
+    {
+     "id": "D2:22",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Nate: Sorry to hear that. Allergies can be tough. What specifically are you allergic to?"
+    },
+    {
+     "id": "D24:6",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Joanna: I used to have a dog back in Michigan with that name, but then I got allergic and we had to get rid of her. The name helps me remember her back when I used to be able to hold and squeeze animal without an allergic reaction!"
+    },
+    {
+     "id": "D24:5",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Nate: Glad to hear it! What made you name her Tilly?"
+    },
+    {
+     "id": "D24:4",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Joanna: Pets have a way of brightening our days. I still have that stuffed animal dog you gave me! I named her Tilly, and she's always with me while I write."
+    },
+    {
+     "id": "D28:28",
+     "when": "5:54 pm on 9 November, 2022",
+     "text": "Joanna: Can I come over sometime and watch you play with them? From a distance I mean, since I'm allergic."
+    },
+    {
+     "id": "D12:8",
+     "when": "7:49 pm on 20 May, 2022",
+     "text": "Joanna: Unfortunately, allergies make it so I don't really want to get any, and I'm too lazy to research alternative pets for my allergies."
+    },
+    {
+     "id": "D2:20",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Nate: Absolutely! I don't expect to win big here, I just like playing for fun!  You mentioned you were allergic to pets earlier, how bad is it?"
+    },
+    {
+     "id": "D3:6",
+     "when": "9:27 am on 7 February, 2022",
+     "text": "Nate: Super good! It was rich and creamy - might be my new favorite snack!"
+    },
+    {
+     "id": "D2:23",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Joanna: I'm allergic to most reptiles and animals with fur. It can be a bit of a drag, but I find other ways to be happy."
+    },
+    {
+     "id": "D2:14",
+     "when": "2:01 pm on 23 January, 2022",
+     "text": "Nate: Thanks! The turtles might be small, but both sure have big personalities. I really reccomend having something like these little guys for times of stress."
+    }
+   ],
+   "gold": "asthma"
+  },
+  {
+   "qid": "4.32",
+   "cat": 3,
+   "question": "Which US states might Tim be in during September 2023 based on his plans of visiting Universal Studios?",
+   "pool": [
+    {
+     "id": "D10:10",
+     "when": "2:52 pm on 31 August, 2023",
+     "text": "John: Cool! Haven't been there yet, but I've heard great things about Universal Studios. It's definitely on my bucket list. Have you been before?"
+    },
+    {
+     "id": "D27:3",
+     "when": "5:26 pm on 2 January, 2024",
+     "text": "Tim: It's been awesome chatting with fellow travel enthusiasts. Italy is definitely on my list of places to visit. How was your trip there last month?"
+    },
+    {
+     "id": "D10:9",
+     "when": "2:52 pm on 31 August, 2023",
+     "text": "Tim: Thanks! Excited to try this. Love experimenting with spices. By the way, have you been to Universal Studios? Planning a trip there next month."
+    },
+    {
+     "id": "D3:2",
+     "when": "4:21 pm on 16 July, 2023",
+     "text": "Tim: Congrats on your achievement! I'm so proud of you. Last week, I had a nice chat with a Harry Potter fan in California. It was magical!"
+    },
+    {
+     "id": "D11:6",
+     "when": "8:17 pm on 21 September, 2023",
+     "text": "Tim: Sounds awesome. Having friends who share your hobbies can be really fun. Any exciting plans with them?"
+    },
+    {
+     "id": "D8:6",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Nice job! Impressive plan you've got there! You've really thought it out. Why include strength training in your routine?"
+    },
+    {
+     "id": "D14:7",
+     "when": "1:50 pm on 17 October, 2023",
+     "text": "John: Mentoring them has been awesome! Seeing their growth, improvement, and confidence is so fulfilling. I'm glad I could make a positive impact on their lives. Here's a pic of me and some of the younger players at a recent practice."
+    },
+    {
+     "id": "D6:16",
+     "when": "1:08 pm on 11 August, 2023",
+     "text": "Tim: Winning a title and making a difference off the court is inspiring. How do you plan to kick off your charity work?"
+    },
+    {
+     "id": "D2:13",
+     "when": "5:08 pm on 15 June, 2023",
+     "text": "Tim: Definitely, those reminders really help. And there's definitely a chance I'll be visiting more HP spots in the future. It feels like I'm stepping into the books!"
+    },
+    {
+     "id": "D10:15",
+     "when": "2:52 pm on 31 August, 2023",
+     "text": "Tim: Thanks! I'll make sure to have a safe trip."
+    }
+   ],
+   "gold": "California or Florida"
+  },
+  {
+   "qid": "4.53",
+   "cat": 3,
+   "question": "What other exercises can help John with his basketball performance?",
+   "pool": [
+    {
+     "id": "D8:8",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: That makes sense! Your holistic approach seems to have numerous benefits. Does strength training have a positive impact on your basketball performance?"
+    },
+    {
+     "id": "D8:10",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Awesome! Gaining confidence on the court must feel great. It's cool how strength training can benefit you. You're doing great in both basketball and fitness, keep it up!"
+    },
+    {
+     "id": "D14:7",
+     "when": "1:50 pm on 17 October, 2023",
+     "text": "John: Mentoring them has been awesome! Seeing their growth, improvement, and confidence is so fulfilling. I'm glad I could make a positive impact on their lives. Here's a pic of me and some of the younger players at a recent practice."
+    },
+    {
+     "id": "D8:6",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Nice job! Impressive plan you've got there! You've really thought it out. Why include strength training in your routine?"
+    },
+    {
+     "id": "D12:22",
+     "when": "3:00 pm on 2 October, 2023",
+     "text": "John: I really admire his work ethic and dedication to the game, such an inspiration."
+    },
+    {
+     "id": "D29:14",
+     "when": "1:41 pm on 12 January, 2024",
+     "text": "John: No problem! Glad you liked the suggestion. Let me know if you have any other questions or need help with anything."
+    },
+    {
+     "id": "D8:5",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "John: Thanks! Took some trial and error but I figured out a schedule with both basketball stuff and strength training to balance it out. Listening to my body and giving it enough rest made it easier to push myself during practice but also look after me. Here's my workout plan. It helps a lot with staying on track."
+    },
+    {
+     "id": "D24:12",
+     "when": "3:37 pm on 16 December, 2023",
+     "text": "John: It's been tough, but I'm trying to stay active and do my rehab. I do physical therapy exercises every day."
+    },
+    {
+     "id": "D8:7",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "John: Thanks! Strength training is important for basketball because it builds muscle, increases power, and prevents injuries. It also helps me become more explosive, which is essential in games. Plus, it boosts my athleticism overall."
+    },
+    {
+     "id": "D12:25",
+     "when": "3:00 pm on 2 October, 2023",
+     "text": "Tim: Wow! Meeting him and seeing him play must've been awesome. I can only imagine his skills up close."
+    }
+   ],
+   "gold": "Sprinting, long-distance running, and boxing."
+  },
+  {
+   "qid": "3.68",
+   "cat": 3,
+   "question": "How many hikes has Joanna been on?",
+   "pool": [
+    {
+     "id": "D11:8",
+     "when": "3:35 pm on 12 May, 2022",
+     "text": "Nate: I wish I could have been there! Your hikes sound like a blast."
+    },
+    {
+     "id": "D14:19",
+     "when": "5:44 pm on 3 June, 2022",
+     "text": "Joanna: Yep, I'm hiking with some buddies this weekend. We're checking out a new trail with a rad waterfall. Can't wait! Do you have any fun plans?"
+    },
+    {
+     "id": "D20:8",
+     "when": "6:03 pm on 5 September, 2022",
+     "text": "Joanna: Trying out different flavors like chocolate, raspberry, and coconut has been a blast!"
+    },
+    {
+     "id": "D11:3",
+     "when": "3:35 pm on 12 May, 2022",
+     "text": "Joanna: I went hiking and found some more amazing trails in my town. It was such an awesome experience! I think I am an expert hiker now."
+    },
+    {
+     "id": "D18:8",
+     "when": "6:12 pm on 14 August, 2022",
+     "text": "Nate: Thanks, Joanna! Your words mean a lot. Since we last spoke, I started teaching people how to make this. Sharing my love for dairy-free desserts has been fun and rewarding."
+    },
+    {
+     "id": "D8:5",
+     "when": "6:44 pm on 17 April, 2022",
+     "text": "Nate: I'm not really into hiking but I'm curious to see what the trail looks like! I heard there's a nice trail just north of where I live."
+    },
+    {
+     "id": "D27:10",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Joanna: Creating stories and watching them come alive gives me happiness and fulfillment. Writing has been such a blessing for me."
+    },
+    {
+     "id": "D8:4",
+     "when": "6:44 pm on 17 April, 2022",
+     "text": "Joanna: It really is! On a different note, I found an awesome hiking trail in my hometown yesterday! It was gorgeous. Nature is so inspiring, and it's a great way to reset. Do you know of any good hiking spots?"
+    },
+    {
+     "id": "D12:1",
+     "when": "7:49 pm on 20 May, 2022",
+     "text": "Nate: Hey Joanna! How've you been? Been a busy week since we talked."
+    },
+    {
+     "id": "D14:26",
+     "when": "5:44 pm on 3 June, 2022",
+     "text": "Nate: I know right? Have a great hike. Take lots of pics! See ya later!"
+    }
+   ],
+   "gold": "Four"
+  },
+  {
+   "qid": "7.36",
+   "cat": 3,
+   "question": "How old is Jolene?",
+   "pool": [
+    {
+     "id": "D22:28",
+     "when": "5:33 pm on 26 August, 2023",
+     "text": "Jolene: How old is Luna?"
+    },
+    {
+     "id": "D29:9",
+     "when": "1:24 pm on 17 September, 2023",
+     "text": "Deborah: I loved it when she would bake pineapple birthday cakes for me when I was a kid. It always made me feel so special."
+    },
+    {
+     "id": "D22:29",
+     "when": "5:33 pm on 26 August, 2023",
+     "text": "Deborah: She is younger, she is 5 years old."
+    },
+    {
+     "id": "D29:6",
+     "when": "1:24 pm on 17 September, 2023",
+     "text": "Jolene: Visiting your mom's old home sounds like it was really special. Is there something special you remember about her?"
+    },
+    {
+     "id": "D28:26",
+     "when": "3:09 pm on 15 September, 2023",
+     "text": "Jolene: It`s Susie! I've had her for two years now. "
+    },
+    {
+     "id": "D2:29",
+     "when": "9:49 am on 27 January, 2023",
+     "text": "Deborah: Do you only play old games or try new ones?"
+    },
+    {
+     "id": "D16:6",
+     "when": "9:26 am on 1 August, 2023",
+     "text": "Jolene: I adopted her two years ago when I was feeling lonely and wanted some company."
+    },
+    {
+     "id": "D23:17",
+     "when": "11:46 am on 30 August, 2023",
+     "text": "Jolene: We had a great time visiting an old temple. The stairs were amazing!"
+    },
+    {
+     "id": "D17:6",
+     "when": "8:50 pm on 12 August, 2023",
+     "text": "Jolene: Thanks, Deb! I was inspired by my love for space and engines, so I designed these notebooks with elements like galaxies and circuitry. I think they turned out really cool!"
+    },
+    {
+     "id": "D22:27",
+     "when": "5:33 pm on 26 August, 2023",
+     "text": "Deborah: Yes, I really love cats, and they also need a home, love, and care! Moreover, Max is already old, he is 8 years old."
+    }
+   ],
+   "gold": "likely no more than 30; since she's in school"
+  },
+  {
+   "qid": "8.71",
+   "cat": 3,
+   "question": "Which major holiday season conincides with Evan's wedding?",
+   "pool": [
+    {
+     "id": "D23:21",
+     "when": "1:32 pm on 6 January, 2024",
+     "text": "Evan: Wow Sam! Weddings are indeed special. This looks great, yum!"
+    },
+    {
+     "id": "D21:2",
+     "when": "4:25 pm on 26 December, 2023",
+     "text": "Evan: Hey Sam! Long time no see! Been up and down lately, got married last week - how about you?"
+    },
+    {
+     "id": "D23:20",
+     "when": "1:32 pm on 6 January, 2024",
+     "text": "Sam: No, I didn't make it. This is actually a pic from my cousin's wedding. It's super special."
+    },
+    {
+     "id": "D21:4",
+     "when": "4:25 pm on 26 December, 2023",
+     "text": "Evan: Yes, that's her, I don't know why we didn't get married before, because I was in love with her at first sight!"
+    },
+    {
+     "id": "D22:10",
+     "when": "11:00 am on 31 December, 2023",
+     "text": "Evan: For sure, and nature has been a great healer. Speaking of which, I\u2019ve got to share some of these new healthy snacks I\u2019ve been trying."
+    },
+    {
+     "id": "D22:4",
+     "when": "11:00 am on 31 December, 2023",
+     "text": "Evan: Yeah, we were fine, thanks. Just a minor accident, but it put a bit of a damper on telling my work friends about getting married. They\u2019ve been a great support, though."
+    },
+    {
+     "id": "D24:19",
+     "when": "12:17 am on 10 January, 2024",
+     "text": "Evan: Yoga's definitely a great start, Sam. It's helped me with stress and staying flexible, which is perfect alongside the diet. And yes, The Godfather is a legendary thing to watch, can be re-watched many times!"
+    },
+    {
+     "id": "D9:13",
+     "when": "10:18 am on 27 August, 2023",
+     "text": "Sam: Sounds like fun! Which lake do you recommend? I'd love to explore some of the local trails."
+    },
+    {
+     "id": "D11:1",
+     "when": "8:57 pm on 6 October, 2023",
+     "text": "Sam: Hey Evan, long time no see! I've started eating healthier - what's new with you? Picked up any new hobbies?"
+    },
+    {
+     "id": "D23:16",
+     "when": "1:32 pm on 6 January, 2024",
+     "text": "Sam: That's a great discipline, Evan! We're keeping it light tonight, just some homemade lasagna. Can't compete with your ginger snap limit though!"
+    }
+   ],
+   "gold": "Christmas"
+  },
+  {
+   "qid": "8.38",
+   "cat": 3,
+   "question": "What role does nature and the outdoors play in Evan and Sam's mental well-being?",
+   "pool": [
+    {
+     "id": "D8:22",
+     "when": "6:17 pm on 19 August, 2023",
+     "text": "Evan: Thanks Sam! I aim to capture the vibe of nature in my paintings, conveying the peacefulness of being outdoors."
+    },
+    {
+     "id": "D15:2",
+     "when": "2:56 pm on 25 October, 2023",
+     "text": "Evan: I hear you, Sam. It's important to have people who encourage you, but not stress you out. By the way, I just got back from my morning walk. It really helps to start the day actively."
+    },
+    {
+     "id": "D25:13",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Sam: Definitely, I couldn't agree more. There's something about being outdoors that rejuvenates you. I'm planning to spend more time in nature myself!"
+    },
+    {
+     "id": "D22:8",
+     "when": "11:00 am on 31 December, 2023",
+     "text": "Evan: Definitely, nature brings peace and clarity - it's a great experience."
+    },
+    {
+     "id": "D25:6",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Evan: Nice pic! Does being out in the countryside help you relax and get some fresh air away from the city?"
+    },
+    {
+     "id": "D2:14",
+     "when": "7:11 pm on 24 May, 2023",
+     "text": "Sam: Cheers, Evan! I won't stress - just gonna enjoy it."
+    },
+    {
+     "id": "D25:7",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Sam: Yeah, being in nature really helps me relax and get some fresh air away from the city."
+    },
+    {
+     "id": "D8:20",
+     "when": "6:17 pm on 19 August, 2023",
+     "text": "Evan: I love painting landscapes. Nature's beauty captivates me and brings me peace. Here's one of my recent works."
+    },
+    {
+     "id": "D25:11",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Sam: Wow, that sounds amazing. Being in nature is so calming, right?"
+    },
+    {
+     "id": "D16:23",
+     "when": "9:13 pm on 9 November, 2023",
+     "text": "Sam: Absolutely, Evan! A trip there sounds like the perfect way to de-stress."
+    }
+   ],
+   "gold": "Nature and outdoor activities seem to be significant stress relievers and sources of joy for both Evan and Sam. These activities likely contribute positively to their mental well-being."
+  },
+  {
+   "qid": "3.60",
+   "cat": 3,
+   "question": "What Console does Nate own?",
+   "pool": [
+    {
+     "id": "D22:21",
+     "when": "11:15 am on 6 October, 2022",
+     "text": "Joanna: Thanks Nate! I absolutley love DIYs, and I know she does too."
+    },
+    {
+     "id": "D27:23",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: Yep! I'm currently playing this awesome fantasy RPG called \"Xeonoblade Chronicles\" and it's been a blast! I highly reccomend it if you've never played it before. "
+    },
+    {
+     "id": "D16:10",
+     "when": "10:55 am on 24 June, 2022",
+     "text": "Nate: Sure thing! I can give it to you tomorrow, how does that sound?"
+    },
+    {
+     "id": "D27:25",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: Yes it is! I'm a big fan of Nintendo games, and I've actually been wanting to play this one for a while because my friends have played it and reccomended it!"
+    },
+    {
+     "id": "D27:29",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: That letter is really awesome! Does it remind you of your childhood?"
+    },
+    {
+     "id": "D9:10",
+     "when": "7:44 pm on 21 April, 2022",
+     "text": "Nate: I love fantasy and sci-fi movies, they're a great escape and get my imagination going. Playing video games is a great way to express my creativity and passion."
+    },
+    {
+     "id": "D4:16",
+     "when": "1:07 pm on 25 February, 2022",
+     "text": "Joanna: Thanks, Nate! It was inspired by personal experiences and my own journey of self-discovery."
+    },
+    {
+     "id": "D28:6",
+     "when": "5:54 pm on 9 November, 2022",
+     "text": "Joanna: Sounds great, Nate! Making a switch could open up new opportunities. Wishing you luck with picking the right team!"
+    },
+    {
+     "id": "D27:30",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Joanna: Yeah, it does! My brother wrote it - he used to make me these cute notes when we were kids. Brings back sweet memories."
+    },
+    {
+     "id": "D23:7",
+     "when": "10:58 am on 9 October, 2022",
+     "text": "Nate: We played this game Catan - it's a great strategy game where you build settlements and trade resources. I love it!"
+    }
+   ],
+   "gold": "A Nintendo Switch; since the game \"Xenoblade 2\" is made for this console."
+  },
+  {
+   "qid": "9.7",
+   "cat": 3,
+   "question": "Does Dave's shop employ a lot of people?",
+   "pool": [
+    {
+     "id": "D4:17",
+     "when": "6:24 pm on 1 May, 2023",
+     "text": "Dave: I will! By the way, This is a photo of my shop. Come by sometime, if you can!"
+    },
+    {
+     "id": "D20:1",
+     "when": "8:57 pm on 22 September, 2023",
+     "text": "Dave: Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!"
+    },
+    {
+     "id": "D28:14",
+     "when": "5:46 pm on 2 November, 2023",
+     "text": "Dave: Thanks, Calvin! It means a lot that you enjoy my blog. This car mod was a lot of work, but I think it was worth it in the end."
+    },
+    {
+     "id": "D4:7",
+     "when": "6:24 pm on 1 May, 2023",
+     "text": "Dave: I'm obsessed with classic cars. They have a unique charm. I was so thrilled to restore one last year\u2014nothing like bringing it back to life! Take a look at the engine of the restored car."
+    },
+    {
+     "id": "D28:10",
+     "when": "5:46 pm on 2 November, 2023",
+     "text": "Dave: Thanks, Calvin! It's awesome people are checking out my blog and asking me for advice. I recently posted about how I made this car look like a beast, and it was great to hear it inspired others to start their own DIY projects."
+    },
+    {
+     "id": "D25:6",
+     "when": "2:17 pm on 23 October, 2023",
+     "text": "Calvin: Yeah, having a strong support system is really helpful. My friends and team keep me on track."
+    },
+    {
+     "id": "D30:12",
+     "when": "10:54 am on 17 November, 2023",
+     "text": "Calvin: Yeah, nature really does the trick. Its beauty helps us appreciate life when it's tough. Like a breath of fresh air!"
+    },
+    {
+     "id": "D13:11",
+     "when": "5:22 pm on 11 August, 2023",
+     "text": "Dave: Thanks, Calvin! It's all about those small details that make it unique and personalized."
+    },
+    {
+     "id": "D29:7",
+     "when": "9:15 pm on 13 November, 2023",
+     "text": "Calvin: Having supportive people is key for me to grow as an artist. They motivate me to get better and stay true to myself. Having support is vital, especially in this tough music industry. Take a look at this photo!"
+    },
+    {
+     "id": "D9:11",
+     "when": "3:15 pm on 21 June, 2023",
+     "text": "Calvin: Thanks, Dave! Excited to drive again. Appreciate your help! Look what a wonderful view from living room!"
+    }
+   ],
+   "gold": "Yes"
+  },
+  {
+   "qid": "5.52",
+   "cat": 3,
+   "question": "What is something that Andrew could do to make birdwatching hobby to fit in his city schedule?",
+   "pool": [
+    {
+     "id": "D20:18",
+     "when": "7:09 pm on 1 October, 2023",
+     "text": "Audrey: Sounds great! I'm gonna check my schedule and get back to you. I can't wait for some birdwatching."
+    },
+    {
+     "id": "D19:15",
+     "when": "5:53 pm on 24 September, 2023",
+     "text": "Andrew: Yeah! They really do bring so much into our lives - it's amazing to watch them interact. Here's something I've been taking care of lately. Look at those flowers!"
+    },
+    {
+     "id": "D24:5",
+     "when": "6:12 pm on 19 October, 2023",
+     "text": "Audrey: That's awesome! What is his name?"
+    },
+    {
+     "id": "D4:15",
+     "when": "5:41 pm on 3 May, 2023",
+     "text": "Audrey: Not much has changed since we last talked. I'm busy taking care of my pets and spending time with them. It's really fulfilling."
+    },
+    {
+     "id": "D24:16",
+     "when": "6:12 pm on 19 October, 2023",
+     "text": "Andrew: Haha is nowhere near the city. Wish I could take them to a place like this, far from the city."
+    },
+    {
+     "id": "D15:3",
+     "when": "9:58 pm on 16 August, 2023",
+     "text": "Audrey: Sounds great! I'd love to have more, but four is enough for now. They keep me busy and I want to make sure I give each of them the attention they deserve - four dogs is already a lot! I took them all to the vet and got them checked up, it was such a havoc that next time I'll bring them one by one."
+    },
+    {
+     "id": "D14:9",
+     "when": "11:05 am on 4 August, 2023",
+     "text": "Andrew: That sounds awesome! Being able to just be in nature and appreciate it is really cool. I wish I could do that more often."
+    },
+    {
+     "id": "D4:25",
+     "when": "5:41 pm on 3 May, 2023",
+     "text": "Audrey: The hats don't bother them, they just put them on for fun and treats. And the dog park is great place to start! They can run and mingle with other pooches. It's such a fun spot for playdates!"
+    },
+    {
+     "id": "D24:18",
+     "when": "6:12 pm on 19 October, 2023",
+     "text": "Andrew: Well if that's what you want, then let's find something just as nice for our hike."
+    },
+    {
+     "id": "D13:4",
+     "when": "3:52 pm on 27 July, 2023",
+     "text": "Audrey: Never been to an animal shelter before, but it must be great! My four fur babies are more important to me than anything! Here's a pic of us from a fun day out at the park."
+    }
+   ],
+   "gold": "Install a bird feeder outside where he can see the birds without going outdoors."
+  },
+  {
+   "qid": "4.34",
+   "cat": 3,
+   "question": "What could John do after his basketball career?",
+   "pool": [
+    {
+     "id": "D11:14",
+     "when": "8:17 pm on 21 September, 2023",
+     "text": "Tim: Wow, that looks amazing! What do you love most about your basketball career?"
+    },
+    {
+     "id": "D8:6",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Nice job! Impressive plan you've got there! You've really thought it out. Why include strength training in your routine?"
+    },
+    {
+     "id": "D14:7",
+     "when": "1:50 pm on 17 October, 2023",
+     "text": "John: Mentoring them has been awesome! Seeing their growth, improvement, and confidence is so fulfilling. I'm glad I could make a positive impact on their lives. Here's a pic of me and some of the younger players at a recent practice."
+    },
+    {
+     "id": "D15:13",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "Tim: Nice job, John! What did you write on that whiteboard?"
+    },
+    {
+     "id": "D28:8",
+     "when": "5:24 pm on 7 January, 2024",
+     "text": "John: Wow, that's awesome! I could stop by there after my season."
+    },
+    {
+     "id": "D28:13",
+     "when": "5:24 pm on 7 January, 2024",
+     "text": "Tim: Great job organizing the event. That's really making a difference!"
+    },
+    {
+     "id": "D12:22",
+     "when": "3:00 pm on 2 October, 2023",
+     "text": "John: I really admire his work ethic and dedication to the game, such an inspiration."
+    },
+    {
+     "id": "D6:16",
+     "when": "1:08 pm on 11 August, 2023",
+     "text": "Tim: Winning a title and making a difference off the court is inspiring. How do you plan to kick off your charity work?"
+    },
+    {
+     "id": "D15:27",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "Tim: That looks fun! What else do you do with them?"
+    },
+    {
+     "id": "D29:10",
+     "when": "1:41 pm on 12 January, 2024",
+     "text": "John: Great going! Taking initiative is a must if you wanna achieve your goals. I'm excited to hear about all your future adventures!"
+    }
+   ],
+   "gold": "become a basketball coach since he likes giving back and leadership"
+  },
+  {
+   "qid": "0.22",
+   "cat": 3,
+   "question": "Would Caroline likely have Dr. Seuss books on her bookshelf?",
+   "pool": [
+    {
+     "id": "D4:11",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Caroline: Lately, I've been looking into counseling and mental health as a career. I want to help people who have gone through the same things as me."
+    },
+    {
+     "id": "D6:4",
+     "when": "8:18 pm on 6 July, 2023",
+     "text": "Melanie: That's awesome, Caroline! Congrats on following your dreams. Yesterday I took the kids to the museum - it was so cool spending time with them and seeing their eyes light up!"
+    },
+    {
+     "id": "D7:10",
+     "when": "4:33 pm on 12 July, 2023",
+     "text": "Melanie: Wow, Caroline! Books have such an awesome power! Which one has been your favorite guide?"
+    },
+    {
+     "id": "D8:2",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Hey Caroline, it's been super busy here. So much since we talked! Last Fri I finally took my kids to a pottery workshop. We all made our own pots, it was fun and therapeutic!"
+    },
+    {
+     "id": "D18:7",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Melanie: Thanks! They were scared but we reassured them and explained their brother would be OK. They're tough kids."
+    },
+    {
+     "id": "D10:8",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Melanie: Wow, fantastic, Caroline! Bet the atmosphere was incredible. Oh yeah, we went to the beach recently. It was awesome! The kids had such a blast."
+    },
+    {
+     "id": "D4:18",
+     "when": "10:37 am on 27 June, 2023",
+     "text": "Melanie: Congrats Caroline! Good on you for going after what you really care about."
+    },
+    {
+     "id": "D8:32",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Yeah, Caroline, my family's been great - their love and support really helped me through tough times. It's awesome! We even went on another camping trip in the forest."
+    },
+    {
+     "id": "D6:7",
+     "when": "8:18 pm on 6 July, 2023",
+     "text": "Caroline: Being a mom is awesome. I'm creating a library for when I have kids. I'm really looking forward to reading to them and opening up their minds."
+    },
+    {
+     "id": "D18:5",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Melanie: Yeah, you're right, Caroline. Family's super important to me. Especially after the accident, I've thought a lot about how much I need them. They mean the world to me and I'm so thankful to have them. Thankfully, they enjoyed the Grand Canyon a lot!"
+    }
+   ],
+   "gold": "Yes, since she collects classic children's books"
+  },
+  {
+   "qid": "4.129",
+   "cat": 4,
+   "question": "How will John share the honey garlic chicken recipe with the other person?",
+   "pool": [
+    {
+     "id": "D15:32",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "John: Definitely! I make this yummy honey garlic chicken with roasted veg a lot. It's one of my favorites. I'm always trying out new recipes, so let me know if you want suggestions!"
+    },
+    {
+     "id": "D15:13",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "Tim: Nice job, John! What did you write on that whiteboard?"
+    },
+    {
+     "id": "D10:5",
+     "when": "2:52 pm on 31 August, 2023",
+     "text": "Tim: Wow, that looks great! How did you make it? Do you have a recipe you can share?"
+    },
+    {
+     "id": "D15:34",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "John: Sure thing! I can write it down for you and mail it to you."
+    },
+    {
+     "id": "D28:20",
+     "when": "5:24 pm on 7 January, 2024",
+     "text": "John: Will do! Thanks for the recommendation!"
+    },
+    {
+     "id": "D4:2",
+     "when": "4:17 pm on 2 August, 2023",
+     "text": "John: Hey Tim! Congrats on the opportunity to write about what you're into! How did it happen?"
+    },
+    {
+     "id": "D3:23",
+     "when": "4:21 pm on 16 July, 2023",
+     "text": "John: Thanks! Can't wait for the seafood too. I love the ocean."
+    },
+    {
+     "id": "D18:2",
+     "when": "3:59 pm on 16 November, 2023",
+     "text": "John: Hey Tim! That's awesome! Yeah, it was really cool. Oh man, it's been a tough week for me with this injury. But I'm staying positive. How about you? How's your week been?"
+    },
+    {
+     "id": "D3:29",
+     "when": "4:21 pm on 16 July, 2023",
+     "text": "John: Yup! Being out in the water can be amazing. The waves, the wind, it's super exciting and free-feeling. Nature's pretty special."
+    },
+    {
+     "id": "D15:33",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "Tim: Mmm, that sounds delicious, John! Can I get the recipe for it?"
+    }
+   ],
+   "gold": "write it down and mail it"
+  },
+  {
+   "qid": "5.67",
+   "cat": 4,
+   "question": "Where does Andrew want to live to give their dog a large, open space to run around?",
+   "pool": [
+    {
+     "id": "D5:7",
+     "when": "10:47 am on 6 May, 2023",
+     "text": "Andrew: I'm looking for a place near a park or woods, so I can stay close to nature and give the dog a large open space to run around"
+    },
+    {
+     "id": "D9:1",
+     "when": "1:51 pm on 26 June, 2023",
+     "text": "Audrey: Woohoo! I got a new place with a bigger backyard for the pooches! Take a look!"
+    },
+    {
+     "id": "D23:5",
+     "when": "4:22 pm on 13 October, 2023",
+     "text": "Andrew: So this new spot just opened the other day. It's awesome with a sick view and vibe."
+    },
+    {
+     "id": "D20:28",
+     "when": "7:09 pm on 1 October, 2023",
+     "text": "Audrey: Yeah! Taking care of the nature is like taking care of our house."
+    },
+    {
+     "id": "D11:5",
+     "when": "9:48 am on 8 July, 2023",
+     "text": "Andrew: Yeah it's tough. I found a few parks where you can take your pup on a leash, but it's not the same as having an open area where they can run and play. If I find something, I'll let you know. "
+    },
+    {
+     "id": "D9:17",
+     "when": "1:51 pm on 26 June, 2023",
+     "text": "Audrey: Oh wow those flowers look beautiful. Well aside from moving to a new house, its just me getting unboxing all the packed boxes. What about you?"
+    },
+    {
+     "id": "D1:5",
+     "when": "1:10 pm on 27 March, 2023",
+     "text": "Audrey: Sure! See them with their new collars, cute right?"
+    },
+    {
+     "id": "D21:9",
+     "when": "4:18 pm on 4 October, 2023",
+     "text": "Andrew: Yeah true. I should get some more plants for my house. Can't beat being outside tho, but they can still bring some peace. I'll look into it. Thanks for the tip!"
+    },
+    {
+     "id": "D5:6",
+     "when": "10:47 am on 6 May, 2023",
+     "text": "Audrey: Guessing it's tough to find housing. Any particular part of town you want to live in?"
+    },
+    {
+     "id": "D2:5",
+     "when": "2:42 pm on 2 April, 2023",
+     "text": "Audrey: Pixie's fitting in great! It took her a few days to get used to the other dogs, but now they're awesome friends. They love playing and exploring the house - so cute!\n"
+    }
+   ],
+   "gold": "near a park or woods"
+  },
+  {
+   "qid": "2.121",
+   "cat": 4,
+   "question": "How did the flood impact the homes in John's old area?",
+   "pool": [
+    {
+     "id": "D23:1",
+     "when": "6:29 pm on 7 July, 2023",
+     "text": "John: Maria, since we talked, it's been tough. My old area was hit by a nasty flood last week. The infrastructure wasn't great so lots of homes were ruined. It's reminding me we need to fix things up in our community."
+    },
+    {
+     "id": "D13:26",
+     "when": "3:18 pm on 4 May, 2023",
+     "text": "Maria: Yeah, it was great. It helped me grow and made me appreciate life more. Taking a step back can really show us the beauty of life."
+    },
+    {
+     "id": "D14:21",
+     "when": "5:04 pm on 6 May, 2023",
+     "text": "John: Sure, Maria! Let's work together to make a real difference. Our neighborhood deserves it! I want to work on improving my old area, West County, too. "
+    },
+    {
+     "id": "D19:23",
+     "when": "7:20 pm on 16 June, 2023",
+     "text": "Maria: Yeah, John! I have a picture from a vacation in Florida. The colors were amazing, and I had a feeling of gratitude just sitting there with my family. It's in moments like these we make the best memories, ya know?"
+    },
+    {
+     "id": "D21:15",
+     "when": "8:43 pm on 3 July, 2023",
+     "text": "Maria: I appreciate your kindness and care. It's a wonderful quality to have."
+    },
+    {
+     "id": "D4:21",
+     "when": "7:06 pm on 9 January, 2023",
+     "text": "Maria: Yeah, let's do it, John! Working together, we can bring positive changes to the neighborhood as a team."
+    },
+    {
+     "id": "D1:11",
+     "when": "11:01 am on 17 December, 2022",
+     "text": "Maria: Looks good! How did the extra funding help with building the school?"
+    },
+    {
+     "id": "D14:23",
+     "when": "5:04 pm on 6 May, 2023",
+     "text": "John: Yeah, Maria, let's keep working together to make our neighborhood something to be proud of! We'll keep going and never give up."
+    },
+    {
+     "id": "D8:22",
+     "when": "6:03 pm on 6 March, 2023",
+     "text": "John: Cool, Maria! You've built some awesome connections and you're making a big impact at the homeless shelter - nice work! How did you manage to do that?"
+    },
+    {
+     "id": "D18:7",
+     "when": "2:47 pm on 12 June, 2023",
+     "text": "Maria: I felt like I was in a fairy tale! The water sounded so calming and the surroundings were beautiful. It was truly magical!"
+    }
+   ],
+   "gold": "Lots of homes were ruined."
+  },
+  {
+   "qid": "2.101",
+   "cat": 4,
+   "question": "What event is Maria getting ready for at the shelter on May 25, 2023?",
+   "pool": [
+    {
+     "id": "D11:16",
+     "when": "6:13 pm on 10 April, 2023",
+     "text": "Maria: We organized a meal for the shelter residents and I helped with getting everything ready. It was cool to see everyone together, eating and supporting each other."
+    },
+    {
+     "id": "D25:8",
+     "when": "6:21 pm on 22 July, 2023",
+     "text": "Maria: Gonna explore more and volunteer at shelters next month. Can't wait!"
+    },
+    {
+     "id": "D16:2",
+     "when": "1:24 pm on 25 May, 2023",
+     "text": "Maria: Hey John! Cool that it's going well - you and your friends look like a great team! I'm busy at the shelter getting ready for a fundraiser next week. Hopefully, I can raise enough to cover basic needs for the homeless."
+    },
+    {
+     "id": "D16:3",
+     "when": "1:24 pm on 25 May, 2023",
+     "text": "John: Wow, Maria! Raising money is crucial for those in need. Is there any way I can help out with your fundraiser?"
+    },
+    {
+     "id": "D20:7",
+     "when": "12:21 am on 27 June, 2023",
+     "text": "Maria: Volunteering at the shelter made me feel great to help, even if just for a bit."
+    },
+    {
+     "id": "D16:4",
+     "when": "1:24 pm on 25 May, 2023",
+     "text": "Maria: Thanks, John! Appreciate your help. We need to get the word out about the chili cook-off at the fundraiser. Here's the poster!"
+    },
+    {
+     "id": "D28:10",
+     "when": "5:19 pm on 5 August, 2023",
+     "text": "Maria: Thanks, John! These moments remind me of how important kindness and compassion are. Have you had any volunteer experiences you'd like to share?"
+    },
+    {
+     "id": "D8:20",
+     "when": "6:03 pm on 6 March, 2023",
+     "text": "John: Yeah, I chatted with my family and friends about it. They've been supportive and understand why I want to volunteer. I'm really proud to have this opportunity!"
+    },
+    {
+     "id": "D29:8",
+     "when": "8:06 pm on 9 August, 2023",
+     "text": "John: Definitely, Maria! Getting sponsors was difficult. I had to reach out to several businesses through different means, but it paid off. We ended up with some awesome sponsors that made the event a hit."
+    },
+    {
+     "id": "D15:18",
+     "when": "7:38 pm on 20 May, 2023",
+     "text": "Maria: Yep, John! Keep going and we'll make a difference! I'm currently planning a ring-toss tournament for the homeless shelter's fundraiser later this month, I can't wait to see the impact it will make. "
+    }
+   ],
+   "gold": "fundraiser"
+  },
+  {
+   "qid": "3.158",
+   "cat": 4,
+   "question": "What kind of cake did Joanna share a photo of that she likes making for birthdays and special days?",
+   "pool": [
+    {
+     "id": "D21:15",
+     "when": "1:43 pm on 14 September, 2022",
+     "text": "Joanna: I make it with almond flour, coconut oil, chocolate and raspberries. It's my favorite for birthdays and special days."
+    },
+    {
+     "id": "D4:3",
+     "when": "1:07 pm on 25 February, 2022",
+     "text": "Nate: I whipped up some chocolate and vanilla swirl."
+    },
+    {
+     "id": "D21:13",
+     "when": "1:43 pm on 14 September, 2022",
+     "text": "Joanna: Hey Nate, I love making this dairy-free chocolate cake with raspberries. It's so moist and delicious - perfect sweetness level."
+    },
+    {
+     "id": "D21:11",
+     "when": "1:43 pm on 14 September, 2022",
+     "text": "Joanna: Hey Nate, my favorite dairy-free treat is this amazing chocolate raspberry tart. It has an almond flour crust, chocolate ganache, and fresh raspberries - it's delicious!"
+    },
+    {
+     "id": "D21:12",
+     "when": "1:43 pm on 14 September, 2022",
+     "text": "Nate: That looks amazing, Joanna! I need to try baking that. What other treats do you like making?"
+    },
+    {
+     "id": "D10:9",
+     "when": "11:54 am on 2 May, 2022",
+     "text": "Joanna: Not much is new other than the screenplay. Been working on some projects and testing out dairy-free dessert recipes for friends and fam. Here's a pic of a cake I made recently!"
+    },
+    {
+     "id": "D20:6",
+     "when": "6:03 pm on 5 September, 2022",
+     "text": "Joanna: Been tweaking a dessert recipe to make it yummier and more accessible."
+    },
+    {
+     "id": "D24:4",
+     "when": "2:01 pm on 21 October, 2022",
+     "text": "Joanna: Pets have a way of brightening our days. I still have that stuffed animal dog you gave me! I named her Tilly, and she's always with me while I write."
+    },
+    {
+     "id": "D18:8",
+     "when": "6:12 pm on 14 August, 2022",
+     "text": "Nate: Thanks, Joanna! Your words mean a lot. Since we last spoke, I started teaching people how to make this. Sharing my love for dairy-free desserts has been fun and rewarding."
+    },
+    {
+     "id": "D21:14",
+     "when": "1:43 pm on 14 September, 2022",
+     "text": "Nate: That cake looks amazing, Joanna! How did you make it?"
+    }
+   ],
+   "gold": "chocolate cake with raspberries"
+  },
+  {
+   "qid": "0.148",
+   "cat": 4,
+   "question": "What was Melanie's reaction to her children enjoying the Grand Canyon?",
+   "pool": [
+    {
+     "id": "D18:5",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Melanie: Yeah, you're right, Caroline. Family's super important to me. Especially after the accident, I've thought a lot about how much I need them. They mean the world to me and I'm so thankful to have them. Thankfully, they enjoyed the Grand Canyon a lot!"
+    },
+    {
+     "id": "D18:17",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Melanie: Thanks, Caroline! Yup, we just did it yesterday! The kids loved it and it was a nice way to relax after the road trip."
+    },
+    {
+     "id": "D6:4",
+     "when": "8:18 pm on 6 July, 2023",
+     "text": "Melanie: That's awesome, Caroline! Congrats on following your dreams. Yesterday I took the kids to the museum - it was so cool spending time with them and seeing their eyes light up!"
+    },
+    {
+     "id": "D12:21",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Caroline: Yeah, Mel! Life's all about creating memories. Can't wait for the trip!"
+    },
+    {
+     "id": "D10:8",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Melanie: Wow, fantastic, Caroline! Bet the atmosphere was incredible. Oh yeah, we went to the beach recently. It was awesome! The kids had such a blast."
+    },
+    {
+     "id": "D18:10",
+     "when": "6:55 pm on 20 October, 2023",
+     "text": "Caroline: Our loved ones give us strength to tackle any challenge - it's amazing!"
+    },
+    {
+     "id": "D8:2",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Hey Caroline, it's been super busy here. So much since we talked! Last Fri I finally took my kids to a pottery workshop. We all made our own pots, it was fun and therapeutic!"
+    },
+    {
+     "id": "D8:4",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: The kids loved it! They were so excited to get their hands dirty and make something with clay. It was special to watch their creativity and imagination come to life, they made this!"
+    },
+    {
+     "id": "D8:32",
+     "when": "1:51 pm on 15 July, 2023",
+     "text": "Melanie: Yeah, Caroline, my family's been great - their love and support really helped me through tough times. It's awesome! We even went on another camping trip in the forest."
+    },
+    {
+     "id": "D17:26",
+     "when": "10:31 am on 13 October, 2023",
+     "text": "Melanie: Yep, Caroline. Life's about learning and exploring. Glad we can be on this trip together."
+    }
+   ],
+   "gold": "She was happy and thankful"
+  },
+  {
+   "qid": "4.99",
+   "cat": 4,
+   "question": "What tradition does Tim mention they love during Thanksgiving?",
+   "pool": [
+    {
+     "id": "D8:24",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: During Thanksgiving, we usually watch a few movies. We love \"Home Alone\" - it always brings lots of laughs!"
+    },
+    {
+     "id": "D8:23",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "John: Thanksgiving dinner with family sounds great! Do you have any favorite movies you watch together?"
+    },
+    {
+     "id": "D8:22",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Thanksgiving's always special for us. We love prepping the feast and talking about what we're thankful for. Plus, watching some movies afterwards - the best!"
+    },
+    {
+     "id": "D15:28",
+     "when": "5:51 pm on 21 October, 2023",
+     "text": "John: What people usually do when you hang out with friends and family - movies, dinner out. And what are your favorite activities for fun?"
+    },
+    {
+     "id": "D1:10",
+     "when": "7:48 pm on 21 May, 2023",
+     "text": "Tim: Sounds good! What challenges have you encountered during your pre-season training?"
+    },
+    {
+     "id": "D8:20",
+     "when": "4:29 pm on 21 August, 2023",
+     "text": "Tim: Family time means a lot to me. This photo is from a special day when we all got together to eat. It was a great day full of love and laughter!"
+    },
+    {
+     "id": "D21:4",
+     "when": "5:34 pm on 6 December, 2023",
+     "text": "John: I've been playing professionally for just under a year now. It's been a wild ride."
+    },
+    {
+     "id": "D19:15",
+     "when": "10:22 am on 21 November, 2023",
+     "text": "Tim: Yes, they are still my favorites - I love how they take me to other places. What other books do you like?"
+    },
+    {
+     "id": "D24:12",
+     "when": "3:37 pm on 16 December, 2023",
+     "text": "John: It's been tough, but I'm trying to stay active and do my rehab. I do physical therapy exercises every day."
+    },
+    {
+     "id": "D12:7",
+     "when": "3:00 pm on 2 October, 2023",
+     "text": "Tim: Wow! Your wedding day must've been so special. Love sure does bring us joy, huh? Any favorite memories from the big day?"
+    }
+   ],
+   "gold": "Prepping the feast and talking about what they're thankful for"
+  },
+  {
+   "qid": "3.196",
+   "cat": 4,
+   "question": "What did Nate take to the beach in Tampa?",
+   "pool": [
+    {
+     "id": "D29:6",
+     "when": "12:06 am on 11 November, 2022",
+     "text": "Nate: Wow Joanna, that must have been so exciting! It's incredible when you get those moments of joy. Anyway, I took my turtles to the beach in Tampa yesterday! They always bring me peace in the craziness of life."
+    },
+    {
+     "id": "D27:33",
+     "when": "8:10 pm on 7 November, 2022",
+     "text": "Nate: Totally! I had a special day when I took my pets to the park. They were amazed and seeing their happy faces made it a memorable day. Mixing the new with the old is priceless - I treasure every memory!"
+    },
+    {
+     "id": "D11:6",
+     "when": "3:35 pm on 12 May, 2022",
+     "text": "Nate: Wow, looks great! Where did you take this picture? I love the dark sky and green scenery."
+    },
+    {
+     "id": "D17:2",
+     "when": "2:34 pm on 10 July, 2022",
+     "text": "Joanna: Congrats, Nate! That's awesome! So proud of you. Your hard work really paid off - keep it up! BTW, I took a road trip for research for my next movie while you were winning. Much-needed break and a chance to explore new places and get inspired."
+    },
+    {
+     "id": "D13:4",
+     "when": "3:00 pm on 25 May, 2022",
+     "text": "Joanna: Awesome! Did you get to know the couple very well? What were they like?"
+    },
+    {
+     "id": "D29:1",
+     "when": "12:06 am on 11 November, 2022",
+     "text": "Joanna: Nate, can you believe it? I'm finally filming my own movie from the road-trip script!"
+    },
+    {
+     "id": "D11:4",
+     "when": "3:35 pm on 12 May, 2022",
+     "text": "Nate: Sounds great, Jo! Happy you had an awesome experience. Did you happen to take any photos of it?"
+    },
+    {
+     "id": "D19:21",
+     "when": "10:57 am on 22 August, 2022",
+     "text": "Nate: Enjoy it! Have a good day."
+    },
+    {
+     "id": "D4:2",
+     "when": "1:07 pm on 25 February, 2022",
+     "text": "Joanna: No worries, Nate! Glad to hear it. What flavor did you make?"
+    },
+    {
+     "id": "D25:15",
+     "when": "8:16 pm on 25 October, 2022",
+     "text": "Nate: I was bored today, so I just took my turtles out for a walk."
+    }
+   ],
+   "gold": "turtles"
+  },
+  {
+   "qid": "9.154",
+   "cat": 4,
+   "question": "What event did Calvin attend in Boston?",
+   "pool": [
+    {
+     "id": "D30:3",
+     "when": "10:54 am on 17 November, 2023",
+     "text": "Dave: Calvin, that event looks amazing! You all look awesome. Who did you have the most interesting chat with?"
+    },
+    {
+     "id": "D2:8",
+     "when": "4:45 pm on 26 March, 2023",
+     "text": "Dave: Thanks, Calvin! Doing good. Last weekend, I went to a music festival in Boston - it was awesome! So many cool bands playing and the atmosphere was electric. I love music, it reminded me why I love it. Here's a pic, take a look."
+    },
+    {
+     "id": "D3:4",
+     "when": "4:15 pm on 20 April, 2023",
+     "text": "Dave: Wow, Calvin, sounds great! What did you learn from it?"
+    },
+    {
+     "id": "D23:9",
+     "when": "9:39 am on 15 October, 2023",
+     "text": "Dave: The Fireworks headlined the festival."
+    },
+    {
+     "id": "D19:1",
+     "when": "12:13 am on 15 September, 2023",
+     "text": "Dave: Hey Calvin! Long time no talk! Got some cool news to share - last night was a blast! My band and I were jamming and the music just kept flowing. We had so much fun rehearsing! Also, last weekend, I had the opportunity to attend a rock concert here in Boston. Just take a look at what an amazing atmosphere it was!"
+    },
+    {
+     "id": "D7:12",
+     "when": "6:06 pm on 31 May, 2023",
+     "text": "Dave: Wow, I bet it feels awesome. The connection between artist and audience must be so powerful. Look at the atmosphere in this photo, it's just off the charts!"
+    },
+    {
+     "id": "D28:15",
+     "when": "5:46 pm on 2 November, 2023",
+     "text": "Calvin: Wow Dave, those headlights look great! What did you do to get them looking so good?"
+    },
+    {
+     "id": "D7:13",
+     "when": "6:06 pm on 31 May, 2023",
+     "text": "Calvin: Yeah, Dave! That feeling is amazing. Everyone is part of it, it's like one big harmony."
+    },
+    {
+     "id": "D30:22",
+     "when": "10:54 am on 17 November, 2023",
+     "text": "Calvin: Thanks, Dave! I'll catch you when I'm in Boston. Cheers!"
+    },
+    {
+     "id": "D15:8",
+     "when": "11:06 am on 22 August, 2023",
+     "text": "Calvin: It was a dream come true, Dave! The festival had buzzing energy and a super upbeat crowd. We all felt connected, it was amazing!"
+    }
+   ],
+   "gold": "Fancy gala"
+  },
+  {
+   "qid": "7.127",
+   "cat": 4,
+   "question": "Who are the musicians mentioned by Jolene that she enjoys listening to during her yoga practice?",
+   "pool": [
+    {
+     "id": "D11:8",
+     "when": "4:03 pm on 28 March, 2023",
+     "text": "Deborah: I find instrumental tracks with mellow melodies and rhythms help create a peaceful vibe. One of my favorites is a track called \"Savana.\" What songs/artists do you like listening to during your practice?"
+    },
+    {
+     "id": "D11:7",
+     "when": "4:03 pm on 28 March, 2023",
+     "text": "Jolene: I find music helps me. Any favorite tracks?"
+    },
+    {
+     "id": "D11:9",
+     "when": "4:03 pm on 28 March, 2023",
+     "text": "Jolene: I love listening to Nils Frahm and Olafur Arnalds during my practice. Their music is so calming and puts me in a different headspace. Do you have any recommendations for other similar artists or tracks I should check out?"
+    },
+    {
+     "id": "D7:16",
+     "when": "4:50 pm on 25 February, 2023",
+     "text": "Deborah:  Always rooting for you. Remember to listen to your heart and take good care. Here's a photo I took while reflecting outdoors. It's a reminder to find peace even in chaos."
+    },
+    {
+     "id": "D8:8",
+     "when": "7:18 pm on 2 March, 2023",
+     "text": "Jolene: I did take Seraphim to the park last Sunday. She loved it and here's a pic."
+    },
+    {
+     "id": "D21:3",
+     "when": "9:34 am on 24 August, 2023",
+     "text": "Deborah: Life's been super meaningful lately. Nature and self-reflection have helped me see how beautiful every moment is. We can really grow and learn when we listen to ourselves. What's been up with you lately? Any insights or experiences?\n"
+    },
+    {
+     "id": "D26:4",
+     "when": "7:39 pm on 8 September, 2023",
+     "text": "Jolene: My partner and I plan a camping trip to connect with nature and practice yoga."
+    },
+    {
+     "id": "D28:18",
+     "when": "3:09 pm on 15 September, 2023",
+     "text": "Jolene: I find calm when I do yoga or meditate. I use essential oils and put on some soft, soothing music in the background to create a peaceful atmosphere. It really helps me chill out and center myself."
+    },
+    {
+     "id": "D22:13",
+     "when": "5:33 pm on 26 August, 2023",
+     "text": "Deborah: Sounds great, Jolene! Research is key to success. Little steps and being up for challenges make you stronger. I'm here for you. Connecting to yourself helps tackle any issue. Here's a photo that reminds me of the beauty of nature during a yoga session."
+    },
+    {
+     "id": "D20:11",
+     "when": "9:11 am on 21 August, 2023",
+     "text": "Jolene: Yep Deb, slowing down and enjoying simple moments can bring a lot of balance and happiness. I'm trying to do more yoga and meditation myself to help relax and stay focused. Are there any calming habits that you practice to feel balanced?"
+    }
+   ],
+   "gold": "Nils Frahm and Olafur Arnalds"
+  },
+  {
+   "qid": "7.110",
+   "cat": 4,
+   "question": "What idea did Jolene have to help underprivileged kids learn about STEM subjects on 9 February, 2023?",
+   "pool": [
+    {
+     "id": "D5:7",
+     "when": "9:03 pm on 9 February, 2023",
+     "text": "Jolene:  Green tech could really make a difference in disadvantaged areas. I'd like to look into it and see how I can contribute. Hey, speaking of helping out, I had an idea: a volunteer program where engineers teach STEM to underprivileged kids. What do you think of that?"
+    },
+    {
+     "id": "D2:27",
+     "when": "9:49 am on 27 January, 2023",
+     "text": "Deborah: Did your boyfriend teach you to play?"
+    },
+    {
+     "id": "D2:18",
+     "when": "9:49 am on 27 January, 2023",
+     "text": "Jolene: What other hobbies did your mother have?"
+    },
+    {
+     "id": "D23:21",
+     "when": "11:46 am on 30 August, 2023",
+     "text": "Jolene:  By the way, what did that paper have written on it in the photo?"
+    },
+    {
+     "id": "D15:24",
+     "when": "7:37 pm on 9 July, 2023",
+     "text": "Jolene: Animals teach us a lot about love and gratitude, and they bring so much joy. "
+    },
+    {
+     "id": "D24:7",
+     "when": "2:14 pm on 3 September, 2023",
+     "text": "Deborah: Cool that they shared that with you. Did you learn on your own or did they teach you?"
+    },
+    {
+     "id": "D4:24",
+     "when": "9:48 am on 4 February, 2023",
+     "text": "Deborah: That sounds cool, Jolene. Stories can be so powerful - they can teach us, motivate us, and bring us together. "
+    },
+    {
+     "id": "D26:7",
+     "when": "7:39 pm on 8 September, 2023",
+     "text": "Deborah: I'd love to learn more about how you do it."
+    },
+    {
+     "id": "D13:21",
+     "when": "3:56 pm on 6 June, 2023",
+     "text": "Jolene: No idea how I would've survived without them!"
+    },
+    {
+     "id": "D23:2",
+     "when": "11:46 am on 30 August, 2023",
+     "text": "Deborah: That yoga pose looks great. Must've been a cool experience for the two of you. What did the trip teach you?"
+    }
+   ],
+   "gold": "A volunteer program where engineers teach STEM to underprivileged kids"
+  },
+  {
+   "qid": "0.85",
+   "cat": 4,
+   "question": "What are Caroline's plans for the summer?",
+   "pool": [
+    {
+     "id": "D2:7",
+     "when": "1:14 pm on 25 May, 2023",
+     "text": "Melanie: Thanks, Caroline. It's still a work in progress, but I'm doing my best. My kids are so excited about summer break! We're thinking about going camping next month. Any fun plans for the summer?"
+    },
+    {
+     "id": "D17:20",
+     "when": "10:31 am on 13 October, 2023",
+     "text": "Melanie: Wow, sounds amazing! What was the event like? Those posters are great!"
+    },
+    {
+     "id": "D12:21",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Caroline: Yeah, Mel! Life's all about creating memories. Can't wait for the trip!"
+    },
+    {
+     "id": "D13:5",
+     "when": "3:31 pm on 23 August, 2023",
+     "text": "Caroline: He's so cute! What\u2019s the funniest thing Oliver's done? And sure, check out this pic of him eating parsley! Veggies are his fave!"
+    },
+    {
+     "id": "D17:26",
+     "when": "10:31 am on 13 October, 2023",
+     "text": "Melanie: Yep, Caroline. Life's about learning and exploring. Glad we can be on this trip together."
+    },
+    {
+     "id": "D12:16",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Melanie: That was a blast! So much fun with the whole gang! Wanna do a family outing this summer?"
+    },
+    {
+     "id": "D6:1",
+     "when": "8:18 pm on 6 July, 2023",
+     "text": "Caroline: Hey Mel! Long time no talk. Lots has been going on since then!"
+    },
+    {
+     "id": "D12:17",
+     "when": "1:50 pm on 17 August, 2023",
+     "text": "Caroline: Right, it was so much fun! We could do a family outting, or wanna plan something special for this summer, just us two? It'd be a great chance to catch up and explore nature! What do you think?"
+    },
+    {
+     "id": "D17:9",
+     "when": "10:31 am on 13 October, 2023",
+     "text": "Caroline: Oh man, sorry to hear that, Melanie. I hope you're okay. Pottery's a great way to relax, so it must have been tough taking a break. Need any help?"
+    },
+    {
+     "id": "D10:11",
+     "when": "8:56 pm on 20 July, 2023",
+     "text": "Caroline: Sounds special, those beach trips! Do you have any other summer traditions you all do together? Create those memories!"
+    }
+   ],
+   "gold": "researching adoption agencies"
+  },
+  {
+   "qid": "7.120",
+   "cat": 4,
+   "question": "What did Jolene and Deb discuss as a helpful strategy for studying and time management?",
+   "pool": [
+    {
+     "id": "D8:18",
+     "when": "7:18 pm on 2 March, 2023",
+     "text": "Jolene: Thanks, Deb. Any tips on studying or time management?"
+    },
+    {
+     "id": "D18:3",
+     "when": "2:58 pm on 16 August, 2023",
+     "text": "Jolene: Thanks, Deb! I've been trying out some time management strategies recently and started using a bullet journal. It's been really helpful for tracking my tasks and staying organized."
+    },
+    {
+     "id": "D4:14",
+     "when": "9:48 am on 4 February, 2023",
+     "text": "Deborah: We were trying out different dance poses, like Warrior II, which builds strength and boosts focus."
+    },
+    {
+     "id": "D22:14",
+     "when": "5:33 pm on 26 August, 2023",
+     "text": "Jolene: It helps with challenges, giving balance and strength. Any tips for staying relaxed while studying?"
+    },
+    {
+     "id": "D10:5",
+     "when": "5:35 pm on 22 March, 2023",
+     "text": "Deborah: I create a daily schedule or to-do list. Here's my example for today."
+    },
+    {
+     "id": "D19:5",
+     "when": "12:52 am on 19 August, 2023",
+     "text": "Deborah:  I reached out to different nearby businesses and places to make it happen. We had yoga, food stalls, and even some live music - it was amazing! As for balancing hobbies and studies, I find it helpful to prioritize and manage my time effectively. Making a schedule and setting aside specific time for studying and pursuing hobbies can go a long way in maintaining balance."
+    },
+    {
+     "id": "D13:26",
+     "when": "3:56 pm on 6 June, 2023",
+     "text": "Deborah:  If you need more tips or help, just let me know. Take care!"
+    },
+    {
+     "id": "D7:15",
+     "when": "4:50 pm on 25 February, 2023",
+     "text": "Jolene: Thanks, Deb! Your support really means a lot. I'm gonna keep pushing forward and continue taking time for myself."
+    },
+    {
+     "id": "D9:16",
+     "when": "11:22 am on 13 March, 2023",
+     "text": "Jolene: Let's find a time to chat - I'll check my schedule and get back to you."
+    },
+    {
+     "id": "D2:18",
+     "when": "9:49 am on 27 January, 2023",
+     "text": "Jolene: What other hobbies did your mother have?"
+    }
+   ],
+   "gold": "breaking tasks into smaller pieces and setting goals, using planners or schedulers"
+  },
+  {
+   "qid": "8.96",
+   "cat": 4,
+   "question": "What does the bonsai tree symbolize for Evan?",
+   "pool": [
+    {
+     "id": "D5:15",
+     "when": "7:52 pm on 7 August, 2023",
+     "text": "Evan: Yep, that's it. Find something that motivates you and makes you happy, whether it's large or tiny. It'll help us conquer the struggles we encounter."
+    },
+    {
+     "id": "D19:13",
+     "when": "1:45 pm on 9 December, 2023",
+     "text": "Evan: Thanks, Sam! Your support means a lot. I'll keep you updated. Take care, bye!"
+    },
+    {
+     "id": "D25:6",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Evan: Nice pic! Does being out in the countryside help you relax and get some fresh air away from the city?"
+    },
+    {
+     "id": "D17:27",
+     "when": "7:30 pm on 21 November, 2023",
+     "text": "Sam: Take care, buddy. Hang in there!"
+    },
+    {
+     "id": "D25:14",
+     "when": "9:37 pm on 11 January, 2024",
+     "text": "Evan: Got it. When health stuff cramps your style, it sucks. But small moments outdoors can make a big impact. This photo reminds me of last spring when I was feeling a bit down, but the vibrant colors brought a smile to my face, even if just for a moment. Remember to find joy in the little things."
+    },
+    {
+     "id": "D3:18",
+     "when": "3:55 pm on 6 June, 2023",
+     "text": "Sam: Yeah, I hope so, take care of yourself."
+    },
+    {
+     "id": "D8:22",
+     "when": "6:17 pm on 19 August, 2023",
+     "text": "Evan: Thanks Sam! I aim to capture the vibe of nature in my paintings, conveying the peacefulness of being outdoors."
+    },
+    {
+     "id": "D6:19",
+     "when": "4:09 pm on 13 August, 2023",
+     "text": "Evan: Go to bed already, bud! And take care!"
+    },
+    {
+     "id": "D21:2",
+     "when": "4:25 pm on 26 December, 2023",
+     "text": "Evan: Hey Sam! Long time no see! Been up and down lately, got married last week - how about you?"
+    },
+    {
+     "id": "D15:17",
+     "when": "2:56 pm on 25 October, 2023",
+     "text": "Sam: Your support means everything. Here's to moving forward!"
+    }
+   ],
+   "gold": "strength and resilience"
+  },
+  {
+   "qid": "8.126",
+   "cat": 4,
+   "question": "What gift did Evan receive from a close friend?",
+   "pool": [
+    {
+     "id": "D20:17",
+     "when": "6:48 pm on 17 December, 2023",
+     "text": "Evan: That's a close friend of mine who helped me get this painting published in the exhibition!"
+    },
+    {
+     "id": "D1:16",
+     "when": "1:47 pm on 18 May, 2023",
+     "text": "Evan: My friend got me into it and gave me some advice, and I was hooked right away!"
+    },
+    {
+     "id": "D16:10",
+     "when": "9:13 pm on 9 November, 2023",
+     "text": "Evan: It's a 1968 Kustom K-200A vintage guitar and I got it as a gift from a close friend. It's been a tough time for me since we last caught up; I lost my job last month, which has been pretty rough. But I really appreciate your support through all this."
+    },
+    {
+     "id": "D12:13",
+     "when": "3:09 pm on 8 October, 2023",
+     "text": "Sam: Thanks Evan! Your words gave me a boost. I'm staying motivated and believing in myself."
+    },
+    {
+     "id": "D24:13",
+     "when": "12:17 am on 10 January, 2024",
+     "text": "Evan: What advice are you planning to get from the doctor?"
+    },
+    {
+     "id": "D13:2",
+     "when": "4:07 pm on 14 October, 2023",
+     "text": "Sam: Hey Evan! It's been a rough week - I gave in and bought some unhealthy snacks. I feel kinda guilty. How's it going for you? That painting is awesome! Did you paint it?"
+    },
+    {
+     "id": "D21:15",
+     "when": "4:25 pm on 26 December, 2023",
+     "text": "Sam: That's stunning! What emotions did you create this painting with?"
+    },
+    {
+     "id": "D8:14",
+     "when": "6:17 pm on 19 August, 2023",
+     "text": "Evan: Thanks, Sam! It all started when a friend of mine gave me this painting one day, it inspired me a lot and that's when I started painting. And I joined the classes to find like-minded people and show them what I can do, you can always improve your skills."
+    },
+    {
+     "id": "D11:8",
+     "when": "8:57 pm on 6 October, 2023",
+     "text": "Evan: It's been great! I find painting to be a great stress reliever. Here's what I did last week."
+    },
+    {
+     "id": "D16:18",
+     "when": "9:13 pm on 9 November, 2023",
+     "text": "Evan: Yeah, it's this peaceful place close to my home. I often go there to relax and unwind."
+    }
+   ],
+   "gold": "1968 Kustom K-200A vintage guitar"
+  }
+ ],
+ "judge": {
+  "4.41": "CORRECT",
+  "6.34": "PARTIAL",
+  "9.47": "WRONG",
+  "0.39": "PARTIAL",
+  "8.50": "PARTIAL",
+  "4.35": "PARTIAL",
+  "0.66": "PARTIAL",
+  "3.27": "CORRECT",
+  "2.28": "CORRECT",
+  "6.56": "PARTIAL",
+  "8.55": "ABSTAIN",
+  "4.30": "PARTIAL",
+  "7.8": "PARTIAL",
+  "9.60": "PARTIAL",
+  "2.19": "PARTIAL",
+  "9.10": "CORRECT",
+  "3.72": "WRONG",
+  "0.10": "CORRECT",
+  "3.32": "ABSTAIN",
+  "6.61": "CORRECT",
+  "4.44": "CORRECT",
+  "3.7": "CORRECT",
+  "6.47": "CORRECT",
+  "2.53": "CORRECT",
+  "0.80": "CORRECT",
+  "2.22": "CORRECT",
+  "9.65": "CORRECT",
+  "7.29": "CORRECT",
+  "2.1": "ABSTAIN",
+  "2.10": "ABSTAIN",
+  "0.2": "CORRECT",
+  "3.73": "ABSTAIN",
+  "3.84": "CORRECT",
+  "3.12": "CORRECT",
+  "4.32": "CORRECT",
+  "4.53": "WRONG",
+  "3.68": "WRONG",
+  "7.36": "ABSTAIN",
+  "8.71": "CORRECT",
+  "8.38": "CORRECT",
+  "3.60": "CORRECT",
+  "9.7": "ABSTAIN",
+  "5.52": "ABSTAIN",
+  "4.34": "CORRECT",
+  "0.22": "CORRECT",
+  "4.129": "CORRECT",
+  "5.67": "CORRECT",
+  "2.121": "CORRECT",
+  "2.101": "CORRECT",
+  "3.158": "CORRECT",
+  "0.148": "CORRECT",
+  "4.99": "WRONG",
+  "3.196": "CORRECT",
+  "9.154": "ABSTAIN",
+  "7.127": "CORRECT",
+  "7.110": "CORRECT",
+  "0.85": "WRONG",
+  "7.120": "PARTIAL",
+  "8.96": "ABSTAIN",
+  "8.126": "CORRECT"
+ }
+}

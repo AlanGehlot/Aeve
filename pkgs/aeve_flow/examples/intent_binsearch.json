@@ -1,0 +1,23 @@
+{
+  "_note": "Authored by the BIG model (played by Claude). The values here are decided from KNOWLEDGE of binary search — NOT copied from the buggy file (the file says `<`; this intent says the guard must be `<=`). That independence is what lets the overlap catch the bug. Request-scoped: only the promotion-relevant... er, search-relevant nodes, so it stays a few hundred output tokens.",
+  "requirement": "Iterative binary_search must find every element of a sorted array. The search continues while the interval is non-empty — the guard is inclusive (low <= high) — and it returns the index on an exact match (val == query).",
+  "language": "python",
+  "expectations": [
+    {
+      "id": "loop-guard",
+      "kind": "compare",
+      "match": { "scope": "binary_search", "left": "low" },
+      "expect": { "op": "<=" },
+      "severity": "logic",
+      "note": "Binary search's interval is inclusive on both ends; with `<` a single-element interval is skipped and some elements are never found. Scoped to binary_search so it does not match `low > high` in the recursive variant."
+    },
+    {
+      "id": "hit-check",
+      "kind": "compare",
+      "match": { "path": "binary_search/if@41/cond" },
+      "expect": { "op": "==" },
+      "severity": "logic",
+      "note": "Path-addressed expectation: the hit test is exact equality. Present and correct -> OK. Demonstrates the other addressing mode."
+    }
+  ]
+}

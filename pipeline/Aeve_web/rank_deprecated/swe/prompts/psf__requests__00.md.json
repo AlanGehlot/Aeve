@@ -1,0 +1,22 @@
+{
+  "127": {
+    "dirs": ["requests"],
+    "terms": ["session", "resolve", "redirects", "request", "method", "original", "copy", "post", "get", "iteration"]
+  },
+  "128": {
+    "dirs": ["requests"],
+    "terms": ["method", "builtin", "str", "sessions", "binary", "string", "encode", "list", "convert", "value"]
+  },
+  "129": {
+    "dirs": ["requests", "requests/packages/urllib3"],
+    "terms": ["urllib3", "exceptions", "api", "hide", "wrap", "decode", "timeout", "proxy", "packages", "error"]
+  },
+  "130": {
+    "dirs": ["requests"],
+    "terms": ["content", "text", "iter", "decode", "unicode", "bytes", "json", "application", "request"]
+  },
+  "131": {
+    "dirs": ["requests"],
+    "terms": ["lists", "dict", "values", "hooks", "argument", "request", "register", "hook", "session", "send"]
+  }
+}

@@ -1,0 +1,1262 @@
+{
+ "0": {
+  "s": "The scout's directory prediction was demoted from a hard exclusion to a score multiplier (x2 or x3) so the full 1450-file candidate pool stays intact and subtle bugs are not filtered out before ranking.",
+  "t": [
+   "soft filtering",
+   "ranking weight",
+   "candidate recall",
+   "search scope",
+   "retrieval tuning",
+   "false negatives"
+  ]
+ },
+ "1": {
+  "s": "A weight sweep showed the smallest directory multiplier wins (no gate 13/20, x2 14/18, x3 12/18, x5 11/18), proving a model guessing folders from names is weak evidence, so the folder prior was rebuilt from the inverted index instead.",
+  "t": [
+   "hyperparameter sweep",
+   "diminishing returns",
+   "evidence vs guessing",
+   "inverted index",
+   "prior probability",
+   "zero-cost heuristic"
+  ]
+ },
+ "2": {
+  "s": "Merging the scout's folder guess with the dictionary-derived dense directories into a single search scope was chosen as the untested middle path between precision and coverage.",
+  "t": [
+   "hybrid retrieval",
+   "scope selection",
+   "precision recall tradeoff",
+   "signal fusion",
+   "ablation arm"
+  ]
+ },
+ "3": {
+  "s": "The lookup mechanism was spelled out: three indexes (token-to-locations postings, English-word-to-identifier bridge, and document frequency) turn a bug report into project vocabulary, then each folder accumulates rarity-weighted score so common identifiers contribute almost nothing.",
+  "t": [
+   "index structures",
+   "idf weighting",
+   "natural language to code",
+   "posting lists",
+   "vocabulary mapping",
+   "scoring formula"
+  ]
+ },
+ "4": {
+  "s": "The linker returned nothing on the TypeScript repo because it and everything downstream globs only .py files and swallows parse errors, so the containment maps were absent (0 vs 1,763) rather than degraded, silently no-oping every non-Python project.",
+  "t": [
+   "language support gap",
+   "silent failure",
+   "exception swallowing",
+   "cross-language portability",
+   "AST parsing",
+   "empty result bug"
+  ]
+ },
+ "5": {
+  "s": "Rather than patch around it, parsing support was extended to six languages, surfacing four defects including a longstanding graph bug that had been labeling Python classes as functions.",
+  "t": [
+   "multi-language parser",
+   "generalization over hack",
+   "latent defect",
+   "symbol classification",
+   "refactor scope"
+  ]
+ },
+ "6": {
+  "s": "A blunt verdict on the TypeScript numbers: median rank 140 of 6,450 and 9/20 in the top 100 is coin-flip quality, and all the scope tuning only shuffled which 400 candidates were shown without improving the ordering itself.",
+  "t": [
+   "honest assessment",
+   "median rank",
+   "ordering quality",
+   "does not generalize",
+   "small repo overfit",
+   "next bottleneck"
+  ]
+ },
+ "7": {
+  "s": "Before a blind run on pagefind, a contamination risk was disclosed up front: staged file metadata revealed modification timestamps that could hint which files were edited, though the pipeline itself reads only content.",
+  "t": [
+   "experimental integrity",
+   "information leakage",
+   "metadata side channel",
+   "blind evaluation",
+   "self-disclosure",
+   "benchmark validity"
+  ]
+ },
+ "8": {
+  "s": "Clarified that files were being copied into the container for indexing, not read into context, and recommended rewriting every file's timestamp before future runs since the mtime leak taints the result.",
+  "t": [
+   "context isolation",
+   "corpus staging",
+   "timestamp normalization",
+   "result trustworthiness",
+   "tooling workaround"
+  ]
+ },
+ "9": {
+  "s": "On pagefind's 20 injected bugs the system named the right file 16/20 and the exact mechanism 13/20, and crucially every case flagged as confirmed was correct while every miss was left unconfirmed.",
+  "t": [
+   "calibration",
+   "abstention",
+   "precision at one",
+   "unseen repo",
+   "self-assessment reliability",
+   "actionable output"
+  ]
+ },
+ "10": {
+  "s": "The real compression figure emerged: 1,449 functions narrowed to a pool whose deepest correct answer sat at rank 84, meaning ~100 candidates provably contain the answer, versus rank 830 on the larger TypeScript corpus where the 400 cap was actually binding.",
+  "t": [
+   "search space reduction",
+   "headroom",
+   "guaranteed coverage",
+   "pool size tuning",
+   "worst case depth",
+   "corpus comparison"
+  ]
+ },
+ "11": {
+  "s": "Asked whether the work is life-changing, the answer was no yet: a fast free language-agnostic narrowing stage with perfect calibration is real engineering, but every tested defect is a single-line mutation, the easiest bug class, and the sample is tiny.",
+  "t": [
+   "reality check",
+   "synthetic benchmark limits",
+   "external validity",
+   "sample size",
+   "novelty claim",
+   "commercial significance"
+  ]
+ },
+ "12": {
+  "s": "Conceded that focusing on top-1 accuracy undersold the consistent 100% presence rate across runs, and moved to compile the exact record instead of arguing from memory.",
+  "t": [
+   "metric choice",
+   "recall vs precision",
+   "correcting oneself",
+   "evidence gathering"
+  ]
+ },
+ "13": {
+  "s": "Publishing was deferred until a naive keyword-search baseline exists, since the inevitable first reply is 'what does grep get' and a headline presence number without a control reads as unfalsifiable.",
+  "t": [
+   "baseline comparison",
+   "publication readiness",
+   "skeptical audience",
+   "methodology critique",
+   "control experiment",
+   "framing"
+  ]
+ },
+ "14": {
+  "s": "A frontier agent burned ~5M tokens and 15 minutes to locate one bug while this pipeline used 12.3k tokens per case, reframing the project as a localizer that costs almost nothing rather than one that is more accurate.",
+  "t": [
+   "cost per task",
+   "token efficiency",
+   "positioning",
+   "agent loop overhead",
+   "value proposition",
+   "unit economics"
+  ]
+ },
+ "15": {
+  "s": "A proper head-to-head on the same 20 bugs came out an accuracy tie (16/20 file both ways, 12 vs 13 exact) with time roughly equal, collapsing the earlier extrapolated 400x cost advantage to about 24x.",
+  "t": [
+   "head to head evaluation",
+   "retracted claim",
+   "parity",
+   "extrapolation error",
+   "cost multiple",
+   "defensible numbers"
+  ]
+ },
+ "16": {
+  "s": "A Rust rewrite was scoped honestly: only 43% of the 24-minute run is local compute, so the floor is ~14 minutes pinned by model latency, and cutting model calls is the cheaper target than rewriting.",
+  "t": [
+   "amdahl limit",
+   "performance ceiling",
+   "latency budget",
+   "rewrite justification",
+   "optimization priority",
+   "profiling"
+  ]
+ },
+ "17": {
+  "s": "None of the 246k tokens were cached because every call sends a different prompt, which means the figure is an honest floor but also drops the advantage to ~12x once the competitor's cache reads are priced at a tenth.",
+  "t": [
+   "prompt caching",
+   "billing model",
+   "apples to apples",
+   "cost normalization",
+   "argument robustness"
+  ]
+ },
+ "18": {
+  "s": "A 12x saving on a task costing a couple dollars is not a business; the buyers who care about inference cost are companies running coding agents at scale, which points to licensing or acquisition and requires a recognized benchmark rather than self-injected mutations.",
+  "t": [
+   "market fit",
+   "who pays",
+   "go to market",
+   "credibility",
+   "recognized benchmark",
+   "monetization path"
+  ]
+ },
+ "19": {
+  "s": "An inventory of every corpus run so far was laid out (Python 20/20, backup repo 11/20, TypeScript retrieval-only, Rust/Svelte 16/20, plus transfer tests), exposing two gaps: the largest repo never got past phase 1 and a real benchmark suite already sits on the user's disk.",
+  "t": [
+   "experiment log",
+   "coverage gaps",
+   "unfinished work",
+   "evaluation roadmap",
+   "real world bugs",
+   "corpus inventory"
+  ]
+ },
+ "20": {
+  "s": "Memory of a finished large-repo run was corrected: only the scout stage completed all 20 cases while the ranking, mapping and answer stages never ran, so every quoted number there is retrieval-only with no end-to-end score.",
+  "t": [
+   "misremembered result",
+   "partial run",
+   "no score exists",
+   "provenance of numbers",
+   "pipeline stages"
+  ]
+ },
+ "21": {
+  "s": "The run was restarted from scratch on the newer engine because the file-selection fix changes which files even count as the corpus.",
+  "t": [
+   "clean rerun",
+   "invalidated results",
+   "engine version drift",
+   "reproducibility"
+  ]
+ },
+ "22": {
+  "s": "Redundancy in the final prompt was confirmed: 58% of it was the same file printed repeatedly, one file appearing ten times across cases.",
+  "t": [
+   "duplication waste",
+   "prompt bloat",
+   "deduplication opportunity",
+   "diagnosis confirmed"
+  ]
+ },
+ "23": {
+  "s": "Cross-case file deduplication was added so that 900 candidates across 20 cases could fit in a single prompt at all.",
+  "t": [
+   "context window limit",
+   "shared evidence",
+   "batching feasibility",
+   "prompt packing"
+  ]
+ },
+ "24": {
+  "s": "The larger 900-candidate configuration was launched for all 20 cases together, with deduplication as the enabling prerequisite.",
+  "t": [
+   "batch execution",
+   "pool size increase",
+   "run configuration"
+  ]
+ },
+ "25": {
+  "s": "A misread score was corrected: the low figure counted only self-verified answers from the local tool, not accuracy, since verification happens downstream at the model.",
+  "t": [
+   "metric misinterpretation",
+   "self verification",
+   "labeling error",
+   "architecture semantics"
+  ]
+ },
+ "26": {
+  "s": "Batching failed to reduce cost because prompts were delivered as a file the subagent read in 13-15 chunks, each chunk staying in context and being resent, making cost grow quadratically in the number of reads.",
+  "t": [
+   "quadratic blowup",
+   "harness overhead",
+   "prompt delivery mechanism",
+   "context resend",
+   "subagent cost",
+   "unexpected bottleneck"
+  ]
+ },
+ "27": {
+  "s": "The suggestion to hand a bounded 900-file pool straight to conventional grep-style tools with no ranking was judged the strongest idea of the conversation, pending a check that the bound is tight enough.",
+  "t": [
+   "simpler alternative",
+   "bounded search",
+   "hand off to agent",
+   "idea evaluation",
+   "ranking optional"
+  ]
+ },
+ "28": {
+  "s": "Explained that all execution happens in a cloud container with the repo copied in at the start, so the laptop can be closed, and agreed that shipping a structural map instead of full file contents is the cheaper half of the plan.",
+  "t": [
+   "remote execution",
+   "offline machine",
+   "repository map",
+   "payload reduction",
+   "infrastructure clarification"
+  ]
+ },
+ "29": {
+  "s": "Per-bug costs compared across designs showed map-plus-tools batching at 5.3k per bug versus 18.1k for cached per-case calls, establishing that batching beats caching whenever a batch exists and caching is only the fallback for reports arriving one at a time.",
+  "t": [
+   "batching vs caching",
+   "cost per unit",
+   "design comparison",
+   "not additive",
+   "unknown tool overhead",
+   "throughput economics"
+  ]
+ },
+ "30": {
+  "s": "Collapsing all cases into one agent instead of separate ones cut the map to 27k tokens total (1.4k per bug) because the union deduplicates 762 shared files.",
+  "t": [
+   "single agent",
+   "union deduplication",
+   "shared context savings",
+   "cost halved"
+  ]
+ },
+ "31": {
+  "s": "The agent's minimal two-tool-calls-per-case behavior traced back to an explicit economy instruction in the prompt, and the earlier context-resend overhead claim was withdrawn as unsupported by the actual per-call token averages.",
+  "t": [
+   "prompt induced behavior",
+   "instruction side effect",
+   "retracted assumption",
+   "measurement uncertainty",
+   "overconfidence",
+   "experiment design flaw"
+  ]
+ },
+ "32": {
+  "s": "The batched prompt was still secretly case-by-case because it forbade using one case's files as evidence for another, so the loop is being inverted to file-major, reading each file once and testing all 20 reports against it.",
+  "t": [
+   "loop inversion",
+   "file major processing",
+   "amortized reading",
+   "instruction contradiction",
+   "true batching"
+  ]
+ },
+ "33": {
+  "s": "Admitted uncertainty about what the token counter actually measures after being sloppy about it twice, and moved to lay out only what is verifiably known.",
+  "t": [
+   "instrumentation ambiguity",
+   "epistemic honesty",
+   "unreliable telemetry",
+   "accounting audit"
+  ]
+ },
+ "34": {
+  "s": "Four concessions at once: token totals are not turns times context because output is truncated, most of the count is cheap cache reads so every quoted spend is an upper bound, the tool-enabled run had live repository access unlike the others, and the repeated reads are explained.",
+  "t": [
+   "upper bound not cost",
+   "truncation effect",
+   "inconsistent experiment conditions",
+   "overfitting to few points",
+   "cost accounting correction"
+  ]
+ },
+ "35": {
+  "s": "The 330KB prompt turned out to be 99.3% source code (5,881 lines shown from 85 files) because naming an exact line requires showing the line, and the names-only map version scored far worse for a third of the size.",
+  "t": [
+   "evidence vs index",
+   "payload composition",
+   "precision requires context",
+   "size floor",
+   "fundamental tradeoff",
+   "line level localization"
+  ]
+ },
+ "36": {
+  "s": "Clarified that the code-heavy payload comes from the final answering stage needing to read source, and began mapping where the model is actually invoked and what each stage costs.",
+  "t": [
+   "stage cost breakdown",
+   "where the model is used",
+   "pipeline accounting"
+  ]
+ },
+ "37": {
+  "s": "Two corrections accepted: the structural tree is the actual deliverable rather than raw code excerpts, and the candidate cap should apply as a union across all cases rather than per case.",
+  "t": [
+   "deliverable definition",
+   "cap semantics",
+   "shared budget",
+   "scope of limit",
+   "product vs experiment"
+  ]
+ },
+ "38": {
+  "s": "The scout works as two name-only model calls, the first seeing the nested folder tree with file counts and the second seeing filenames inside the chosen folders, merged with the second's picks ranked ahead since it saw more, and its output now weights rather than gates the pool.",
+  "t": [
+   "two stage selection",
+   "coarse to fine",
+   "merge ordering",
+   "names without code",
+   "weighting not filtering",
+   "how it works"
+  ]
+ },
+ "39": {
+  "s": "The 2-6 folder cap was identified as vestigial from the gating era and slated for removal now that a wrong folder costs only rank, and the proposed inversion (feed dictionary-derived files through the link graph to the scout for verification) starts with checking whether the dictionary alone already ranks correctly.",
+  "t": [
+   "vestigial constraint",
+   "obsolete limit",
+   "verification instead of generation",
+   "cheap ablation first",
+   "pipeline reordering",
+   "baseline check"
+  ]
+ },
+ "120": {
+  "s": "The benchmark corpus was invalid because tags had been generated by word-frequency extraction from each memory's own body, guaranteeing lexical overlap that let BM25 win for free and left the semantic bridge nothing to bridge; the write path (summarizer.py) was also skipped, with raw user turns used as summaries instead of content-shaped records.",
+  "t": [
+   "evaluation leakage",
+   "lexical overlap bias",
+   "keyword search baseline",
+   "synthetic dataset flaw",
+   "semantic gap",
+   "memory ingestion pipeline",
+   "invalid experiment rerun"
+  ]
+ },
+ "40": {
+  "s": "Printing the repository folder tree once per case burned 39,546 tokens for 20 bugs; hoisting it into a single shared block cut scout step 1 to 2,564 tokens with identical information.",
+  "t": [
+   "prompt deduplication",
+   "redundant context",
+   "token cost reduction",
+   "shared preamble",
+   "scout stage",
+   "per-bug economics"
+  ]
+ },
+ "41": {
+  "s": "Before any benchmark could be trusted, the instruction text still described the old per-case layout and had to be rewritten so the model would not hunt for a tree that no longer sits above each report.",
+  "t": [
+   "stale instructions",
+   "prompt template drift",
+   "measure before claiming",
+   "regression risk",
+   "evaluation hygiene"
+  ]
+ },
+ "42": {
+  "s": "The new layout prints one folder tree per prompt with all twenty reports listed beneath it, grouped by repository so a mixed-corpus batch still gets one tree each, keyed on the tree rather than the case.",
+  "t": [
+   "batched prompt layout",
+   "shared context window",
+   "multi-repository grouping",
+   "deduplication key",
+   "prompt structure"
+  ]
+ },
+ "43": {
+  "s": "Measured side by side, the single-tree batch was 15.3x cheaper and also named the gold folder 8/20 instead of 6/20, with one invalid directory out of 120 as the only regression, plausibly because seeing all reports together lets the model contrast subsystems.",
+  "t": [
+   "A/B measurement",
+   "unexpected accuracy gain",
+   "cross-case reasoning",
+   "cost per case",
+   "directory validity",
+   "honest attribution"
+  ]
+ },
+ "44": {
+  "s": "Only 9% of the 25,776-token generator is cacheable, worth a 1.08x saving, because batching already consumed the redundancy that prompt caching would have eaten \u2014 the two are substitutes, not complements.",
+  "t": [
+   "prompt caching",
+   "cache hit rate",
+   "diminishing returns",
+   "optimization overlap",
+   "report-independent content"
+  ]
+ },
+ "45": {
+  "s": "Scout step 2's 12,446 tokens came from 178 folder listings of which only 98 were distinct, a 1.8x duplication that deduplication should cut to roughly 5,400 and push the generator under 1k per bug.",
+  "t": [
+   "duplicate listings",
+   "union optimization",
+   "token breakdown",
+   "second stage scout",
+   "waste analysis"
+  ]
+ },
+ "46": {
+  "s": "Batching step 2 was the first change that cost something: 1.8x cheaper and gold folders rose 6 to 8, but gold files fell 6 to 5 because ranked filename picks get muddier when chosen from a 98-folder pool instead of a focused view.",
+  "t": [
+   "tradeoff",
+   "precision regression",
+   "ranked selection",
+   "breadth versus focus",
+   "small sample noise",
+   "not dressing up results"
+  ]
+ },
+ "47": {
+  "s": "The step-2 comparison was confounded \u2014 it consumed the new batched step-1 output, so only 2 of 20 inputs matched and the folder sets overlapped 74%, making the valid claim an end-to-end chain result of 5.4x cheaper rather than a layout verdict.",
+  "t": [
+   "confounded experiment",
+   "experimental control",
+   "attribution error",
+   "end to end evaluation",
+   "self correction"
+  ]
+ },
+ "48": {
+  "s": "A fresh uncached generator run costs 20,424 input tokens for 20 bugs, about 1,021 each, explicitly excluding roughly 5k of JSON output, the ~97k pass-2 localisation, and two minutes of local CPU per case.",
+  "t": [
+   "cost accounting",
+   "hidden costs",
+   "wall clock time",
+   "uncached baseline",
+   "scope of the claim"
+  ]
+ },
+ "49": {
+  "s": "The 59x cost advantage over a 1.5M-token Gemini agent survives only as a narrow claim about producing a bound containing the answer 16/20; making Aeve actually finish the localisation costs 123k for a 12x edge and drops to 5-6/20.",
+  "t": [
+   "competitive benchmark",
+   "retrieval economics",
+   "apples to apples",
+   "deliverable mismatch",
+   "publishable claim",
+   "caveat"
+  ]
+ },
+ "50": {
+  "s": "Conceding that the agent had to read those files anyway to patch them reframed the comparison as search cost versus search-plus-comprehension-plus-fix, and the 900-function tree is only 1.8x tighter than the files it sits in, so its value is naming rather than volume.",
+  "t": [
+   "marginal cost",
+   "framing error",
+   "function level granularity",
+   "fair baseline",
+   "comprehension overhead"
+  ]
+ },
+ "51": {
+  "s": "Rather than accept the claim of 95% guaranteed presence in the 900-function pool, the day's own OpenMAIC numbers showing 16/20 were checked first.",
+  "t": [
+   "verify before agreeing",
+   "presence rate",
+   "claim checking",
+   "evidence over assertion"
+  ]
+ },
+ "52": {
+  "s": "OpenMAIC reaches full 20/20 presence with no gate and no multipliers, but dirs x2 plus the corpus prior push cases 3, 4, 6 and 14 past the 900 cap, so the cheapest generator is also the most accurate one.",
+  "t": [
+   "ranking multipliers",
+   "recall loss",
+   "pool cutoff",
+   "reweighting side effect",
+   "simplest configuration wins"
+  ]
+ },
+ "53": {
+  "s": "Removing directional signal risks holding presence while rank degrades, as the median moving from 140 to 180 already hinted, so the alternative was queued for a proper run instead of an argument.",
+  "t": [
+   "signal removal risk",
+   "precision versus recall",
+   "corpus noise",
+   "skeptical prediction",
+   "planned experiment"
+  ]
+ },
+ "54": {
+  "s": "The logs showed nothing broken \u2014 178k/38k/128k candidate lines scored and the pool filled to 900 \u2014 the gold simply was not in it, so the next question is where those cases rank without the cap.",
+  "t": [
+   "triage",
+   "not a harness bug",
+   "uncapped ranking",
+   "diagnose before fixing",
+   "log inspection"
+  ]
+ },
+ "55": {
+  "s": "Dropping the scope gate silently disabled the vocabulary bridge twice over: the dead-word detector tested each term against the whole 1,478-file corpus so nothing ever registered as dead, and the identifier list stayed empty because the inside scope was None.",
+  "t": [
+   "dead word detection",
+   "scope gate removal",
+   "always true test",
+   "vocabulary bridge misfire",
+   "empty identifier list",
+   "cascading side effect"
+  ]
+ },
+ "56": {
+  "s": "Three vocabulary mechanisms were separated \u2014 the local land_english seam running fine, the query expander off because its environment flag was unset, and the gated dead-word bridge as the only one actually killed.",
+  "t": [
+   "mechanism separation",
+   "feature flag disabled",
+   "synonym expansion",
+   "project dictionary",
+   "misattributed breakage"
+  ]
+ },
+ "57": {
+  "s": "Since the linker rewrite made gate_defs functional in the soft path for the first time, the detector was checked on a single case before committing to a forty-minute full run.",
+  "t": [
+   "incremental verification",
+   "avoid long runs",
+   "soft weighting path",
+   "linker rewrite",
+   "cheap sanity check"
+  ]
+ },
+ "58": {
+  "s": "Phase 1 was relaunched with all three language-crossing stages live: the local seam, the expander routed through the project dictionary, and a working dead-word detector feeding the bridge.",
+  "t": [
+   "full pipeline run",
+   "enable all stages",
+   "dictionary routing",
+   "dead word detector",
+   "rerun"
+  ]
+ },
+ "59": {
+  "s": "The eight missing cases were starved rather than narrowed \u2014 six lost 96-100% of their candidate lines, one dropping from 130,954 scored lines to 15 \u2014 while cases 12, 13 and 16 collapsed the same way and landed at ranks 1, 2 and 6, making aggressive filtering a coin flip.",
+  "t": [
+   "over filtering",
+   "candidate starvation",
+   "recall collapse",
+   "high variance outcome",
+   "filter aggressiveness",
+   "log forensics"
+  ]
+ },
+ "60": {
+  "s": "The previous diagnosis was retracted before asserting a new one, since the spy only observes and returns its input unchanged, so it cannot be what starved the search.",
+  "t": [
+   "wrong root cause",
+   "passive instrumentation",
+   "architecture versus implementation blame",
+   "recheck before asserting"
+  ]
+ },
+ "61": {
+  "s": "With the batched scout in play, case 3's prefer list came back headed by allowlist.ts \u2014 the gold file no earlier scout run had ever named.",
+  "t": [
+   "gold file surfaced",
+   "batched scout benefit",
+   "preferred file ranking",
+   "qualitative evidence"
+  ]
+ },
+ "62": {
+  "s": "Case 4's gold file quota.ts is present but sits at rank 6,304 of 8,884, not a cap problem but zero vocabulary overlap between 'people chatting forever without paying' and the code that enforces limits.",
+  "t": [
+   "vocabulary mismatch",
+   "semantic gap",
+   "user language versus code identifiers",
+   "ranking failure",
+   "billing quota"
+  ]
+ },
+ "63": {
+  "s": "The LLM's identifiers are admitted at land_english after expansion rather than before it, so a one-time per-repository project summary is both the fix for that ordering and the only genuinely cacheable artifact in the pipeline.",
+  "t": [
+   "pipeline ordering",
+   "project profile",
+   "cacheable per repository",
+   "expansion before landing",
+   "report independent artifact"
+  ]
+ },
+ "64": {
+  "s": "The project profile reached the bridge but never the query rewrite \u2014 the bridge's job was only picking identifiers from names, so the report still enters the expander in the user's own wording.",
+  "t": [
+   "query rewriting",
+   "unused context",
+   "profile placement",
+   "straight no",
+   "expansion input"
+  ]
+ },
+ "65": {
+  "s": "The identifier list is truncated at 300 entries off an alphabetically sorted array, an a-through-c cutoff bug from an earlier session still live in the shipped path.",
+  "t": [
+   "truncation bug",
+   "alphabetical sort bias",
+   "recurring defect",
+   "top-N cutoff",
+   "silent data loss"
+  ]
+ },
+ "66": {
+  "s": "Rarity turned out to be the wrong ranking signal \u2014 9,718 rarer names sit ahead of quota because the rarest tokens are one-off locals \u2014 so the menu is ranked by component-ness, meaning file stems and class names instead.",
+  "t": [
+   "ranking signal choice",
+   "rare token heuristic fails",
+   "component naming",
+   "file stems and classes",
+   "candidate menu"
+  ]
+ },
+ "67": {
+  "s": "The flang signal-handler crash report hands over Intrinsics.cpp:434, genSignal and the assertion text, so it was split into a blind symptom-only run, with a note that the crash site is likely not the fix site since the handler was never declared as a procedure.",
+  "t": [
+   "leaked answer",
+   "blind evaluation",
+   "test validity",
+   "crash site versus fix site",
+   "stack trace report",
+   "fortran lowering"
+  ]
+ },
+ "68": {
+  "s": "The llvm flang corpus checked out at 899 source files and 391k lines with the crash site present, so the case was set up using the issue exactly as filed.",
+  "t": [
+   "corpus verification",
+   "real github issue",
+   "unmodified report",
+   "C++ codebase",
+   "test setup"
+  ]
+ },
+ "69": {
+  "s": "The llvm run demonstrated non-rigidity \u2014 first C++ corpus, first .h and .td files, first crash-dump-shaped report, same config and zero knobs \u2014 but stressed nothing about retrieval difficulty because the report handed over the file and function.",
+  "t": [
+   "generalization evidence",
+   "unfamiliar language",
+   "zero configuration",
+   "tree-sitter parsing",
+   "easy target caveat",
+   "scope of proof"
+  ]
+ },
+ "70": {
+  "s": "The confirmed flag is purely a model self-report with no compile, test or assertion re-check behind it; the only mechanical guards are the prompt-consistency check that discards answers naming files the prompt never showed, and the evidence annotator's fact notes.",
+  "t": [
+   "unverified confirmation",
+   "self reporting",
+   "hallucinated file names",
+   "mechanical guardrails",
+   "trust boundary",
+   "verification gap"
+  ]
+ },
+ "71": {
+  "s": "The WearOS MicroG bounty is a feature request with no defect to localize, so the only honest deliverable is attachment points \u2014 the registered but unimplemented Wearable stubs, their manifest entries and the service enum they hang off.",
+  "t": [
+   "feature request versus bug",
+   "no ground truth",
+   "attachment points",
+   "stub implementations",
+   "scope limits",
+   "bounty hunting"
+  ]
+ },
+ "72": {
+  "s": "Upstream GmsCore master was cloned instead of staging 5,296 local files through the bridge, since upstream is the better reference for a where-does-this-attach question anyway.",
+  "t": [
+   "corpus sourcing",
+   "upstream clone",
+   "avoid file transfer",
+   "setup decision",
+   "android play services"
+  ]
+ },
+ "73": {
+  "s": "Git history offers two distinct signals: blame recency as a multiplier for 'this used to work' reports, sitting where dirs and the corpus prior do as a weight and never a gate, and commit messages as a free local dictionary pairing English descriptions with the exact code they changed.",
+  "t": [
+   "version control signal",
+   "blame recency weight",
+   "commit messages as corpus",
+   "user language to code mapping",
+   "weight not gate",
+   "free local signal"
+  ]
+ },
+ "74": {
+  "s": "An agent's retrieval cost is structural rather than a matter of discipline, since every grep and read accumulates and is re-sent on the next tool call, while local selection happens outside the model's context and is paid once \u2014 and testing the git ideas needs a benchmark with both real history and known answers.",
+  "t": [
+   "context re-transmission",
+   "agent token overhead",
+   "structural asymmetry",
+   "benchmark construction need",
+   "ground truth with history"
+  ]
+ },
+ "75": {
+  "s": "The flang benchmark is already built from 595k commits of real history \u2014 21 issues with original text as blind reports, fix SHAs and single changed files as gold \u2014 though a few cases name the gold in the report and others have almost no searchable Fortran vocabulary.",
+  "t": [
+   "benchmark construction",
+   "ground truth dataset",
+   "weak test cases",
+   "answer leakage",
+   "realistic misdirection",
+   "decision pending"
+  ]
+ },
+ "76": {
+  "s": "Two blockers surfaced testing commit-derived signal: LLVM's root LICENSE.TXT made the file selector classify the entire tree as vendored, and an unfiltered git log over 595k commits blew the subprocess timeout.",
+  "t": [
+   "vendored detection false positive",
+   "license heuristic",
+   "subprocess timeout",
+   "large repository scaling",
+   "tooling bug"
+  ]
+ },
+ "77": {
+  "s": "The git-signal run was killed with nothing lost \u2014 the benchmark cases, gitsig.py and the file_mul channel in web_locator all persist on disk and can be resumed later.",
+  "t": [
+   "work preserved",
+   "interrupted run",
+   "resumable state",
+   "git signal module",
+   "context switch"
+  ]
+ },
+ "78": {
+  "s": "The VS Code unfocused-scroll case stalled on folder access, and since the report itself says no fix exists and blames Electron/Chromium, there is no gold file \u2014 the only honest score is whether the search lands on the wheel-event path rather than scrollbar rendering or viewport math.",
+  "t": [
+   "no gold file",
+   "qualitative scoring",
+   "upstream dependency bug",
+   "folder access permission",
+   "plausibility evaluation",
+   "input event handling"
+  ]
+ },
+ "79": {
+  "s": "The Chromium clone so far is 19 MB of metadata with zero files on disk, and since the full 430k-file tree exceeds 7.2 GB, sparse checkout targets ui, content, cc and blink/renderer \u2014 broad layers chosen deliberately without scroll or input in their names.",
+  "t": [
+   "sparse checkout",
+   "disk space constraint",
+   "subsystem selection",
+   "avoiding selection bias",
+   "corpus setup versus searching"
+  ]
+ },
+ "80": {
+  "s": "Chromium's 28,413 indexable files cost ~10 minutes of real CPU to index from scratch (~30-45s per 1,000 files), but most of the elapsed time came from three full re-runs after garbage output plus sleep-and-poll cycles forced by the 2-minute shell timeout.",
+  "t": [
+   "indexing throughput",
+   "wall clock vs cpu",
+   "wasted rework",
+   "large repository scale",
+   "shell timeout polling",
+   "cost attribution"
+  ]
+ },
+ "81": {
+  "s": "Sharding and score normalisation were self-inflicted fixes for an out-of-memory crash that only happened because the scout stage was skipped, though the run did surface two genuine defects: filesel mishandling test-file naming conventions and tsgraph choking on data-grammar files like JSON.",
+  "t": [
+   "candidate narrowing",
+   "premature optimization",
+   "skipped pipeline stage",
+   "test file exclusion",
+   "non-code file pollution",
+   "root cause"
+  ]
+ },
+ "82": {
+  "s": "Profiling on 751 files of cc/ showed the bottleneck is transient build-time RAM, not disk or speed: a 25 MB pickled index peaked at 3,659 MB to construct (~4.9 MB per file), and the tree-sitter parse cache was cleared as the suspect at only 165 MB for 64 trees.",
+  "t": [
+   "peak memory",
+   "resource profiling",
+   "allocation overhead",
+   "parser cache exonerated",
+   "disk vs ram",
+   "bottleneck identification"
+  ]
+ },
+ "83": {
+  "s": "Deciding between a Rust rewrite, RAM-capped batching, and a disk-backed cache was deferred until measuring whether the 3.6 GB peak is transient build overhead or the steady-state size of the index itself.",
+  "t": [
+   "measure before optimizing",
+   "design fork",
+   "on-disk cache",
+   "batch processing",
+   "rewrite decision",
+   "diagnosis first"
+  ]
+ },
+ "84": {
+  "s": "The two conflicting figures were the same index in two forms: 33 KB per file on disk (~760 MB for Chromium) versus 3.5 MB per file as live Python objects (~80 GB extrapolated), so loading rather than storing is what breaks a 7 GB machine.",
+  "t": [
+   "serialized vs in-memory",
+   "object overhead",
+   "extrapolated estimate",
+   "machine limits",
+   "misunderstanding cleared",
+   "python memory model"
+  ]
+ },
+ "85": {
+  "s": "Three attributes account for 24.5 MB of 29 MB and 5.3 M of 5.7 M objects \u2014 lines, post, and lindex \u2014 proving there is no leak, only per-object headers, which flat Rust arrays with u32-interned tokens and offset vectors would collapse.",
+  "t": [
+   "memory breakdown",
+   "interning",
+   "flat arrays",
+   "no leak",
+   "inverted index layout",
+   "rewrite justification"
+  ]
+ },
+ "86": {
+  "s": "The local D:\\Aeve copies were stale because the aeve_engine tarball was never extracted, leaving the thinking/ directory missing the session's work, so the full engine was resent.",
+  "t": [
+   "stale local copy",
+   "unextracted archive",
+   "file sync",
+   "backup drift",
+   "workspace mismatch"
+  ]
+ },
+ "87": {
+  "s": "All 14 transferred files matched by md5, with a follow-up check that CRLF line-ending conversion had not altered content and the files still parsed.",
+  "t": [
+   "checksum verification",
+   "line endings",
+   "byte integrity",
+   "cross platform transfer",
+   "parse smoke test"
+  ]
+ },
+ "88": {
+  "s": "Aeve_web/web_locator.py turned out to be an intentional shim rather than a stale duplicate, while three files in l2d_harness were genuinely behind and were updated preserving each file's own line endings.",
+  "t": [
+   "shim vs duplicate",
+   "selective sync",
+   "harness drift",
+   "line ending preservation",
+   "false positive"
+  ]
+ },
+ "89": {
+  "s": "l2d_harness legitimately holds corpus-specific bug-injection and scoring assets, but scout, assemble, meta and drive were coupled to it by loading cases50.json at module import time, so importing them fails anywhere the benchmark fixture is absent.",
+  "t": [
+   "import time side effects",
+   "benchmark coupling",
+   "fixture dependency",
+   "separation of concerns",
+   "portability break",
+   "module level globals"
+  ]
+ },
+ "90": {
+  "s": "Migration and deletion were blocked because device_bash would not start and device_commit_files can only write, and find_bug proved to be a registered agent tool with six touch points spanning executor, schema JSON, and two orchestrator allow-lists.",
+  "t": [
+   "tool removal surface",
+   "registered tool wiring",
+   "cannot delete remotely",
+   "device bridge failure",
+   "partial migration",
+   "cleanup blocked"
+  ]
+ },
+ "91": {
+  "s": "A smoke test caught _engine() prepending a guessed engine path ahead of a module's own directory, which made Aeve_web/meta.py import thinking/rig.py instead of its sibling.",
+  "t": [
+   "sys.path ordering",
+   "wrong module imported",
+   "shadowed dependency",
+   "smoke test catch",
+   "path resolution bug"
+  ]
+ },
+ "92": {
+  "s": "The harness folder was triaged into three groups: genuine benchmark assets that stay, six pipeline files now duplicated in Aeve_web and safe to delete, and stale copies where the Aeve_web version already carries later fixes like the _engine repair.",
+  "t": [
+   "duplicate file triage",
+   "stale copies",
+   "canonical source",
+   "folder cleanup plan",
+   "divergent versions"
+  ]
+ },
+ "93": {
+  "s": "The 540 MB push persists after deleting the file because git sends history and the 474 MB blob still lives in an earlier commit, compounded by conceptnet .gz files existing only as 137-byte LFS pointers since .gitattributes tracks dll/pkl/tmp but not gz.",
+  "t": [
+   "git history rewrite",
+   "large blob in history",
+   "lfs pointer mismatch",
+   "gitattributes tracking",
+   "push failure",
+   "repository size"
+  ]
+ },
+ "94": {
+  "s": "With device_bash unavailable, root-directory cleanup was handed over as a generated script rather than performed directly, starting from an inventory of what the root actually contains.",
+  "t": [
+   "script instead of action",
+   "remote execution unavailable",
+   "directory tidy",
+   "manual handoff",
+   "inventory first"
+  ]
+ },
+ "95": {
+  "s": "The post structure was found to be pure redundancy \u2014 every entry is derivable from lines and lindex \u2014 meaning the largest structure at 7.2 MB pickled and 2.72 M live objects can simply be dropped instead of ported.",
+  "t": [
+   "redundant data structure",
+   "derivable index",
+   "delete instead of port",
+   "memory reduction",
+   "schema simplification"
+  ]
+ },
+ "96": {
+  "s": "Porting all 15,868 lines of Aeve_web hits a wall because roughly 40% of it (tokenising, tsgraph, linker, cpg, c2e_scm) runs on tree-sitter highlights.scm queries for 366 languages, and the crate's zero-dependency rule forbids compiling C grammars.",
+  "t": [
+   "port scope estimate",
+   "language grammar dependency",
+   "zero dependency policy",
+   "toolchain constraint",
+   "partial rewrite boundary",
+   "msvc requirement"
+  ]
+ },
+ "97": {
+  "s": "The rank/ package was confirmed dead \u2014 nothing imports symbolic, align, evaluate or autotune, and the README describing it is stale \u2014 while cpg.py is still live via stage_b, and the MSVC objection collapsed because a .pdb in the release build proves the toolchain is already installed.",
+  "t": [
+   "dead code confirmation",
+   "stale documentation",
+   "import graph check",
+   "toolchain already present",
+   "corrected assumption",
+   "scope reduction"
+  ]
+ },
+ "98": {
+  "s": "Timing cc/ showed 76% of the 43-second build is Python assembling dicts (already replaced by a 1.9 s Rust build), 21% is tree-sitter parsing, and once the dict work is gone parsing becomes the dominant cost.",
+  "t": [
+   "phase timing breakdown",
+   "moving bottleneck",
+   "prebuilt index latency",
+   "amdahl",
+   "vector db alternative",
+   "speedup projection"
+  ]
+ },
+ "99": {
+  "s": "Rust's tree-sitter ecosystem has ~142 grammar crates covering every language the corpora actually use (fortran being the only absent one, and never indexed), so the feared loss of 300 languages was a long tail no real source tree contains.",
+  "t": [
+   "language coverage",
+   "corrected estimate",
+   "grammar availability",
+   "long tail irrelevance",
+   "build time tradeoff",
+   "binary size"
+  ]
+ },
+ "100": {
+  "s": "The strongest evidence for the tool is cost asymmetry, not accuracy: on 20 blind injected bugs in pagefind it matched a strong commercial agent's 16 file / ~13 exact hits while spending an order of magnitude fewer tokens, plus one genuine unseen-codebase find of a reference-identity comparison in WearableImpl.java:343.",
+  "t": [
+   "competitive benchmark",
+   "token efficiency",
+   "real bug discovery",
+   "maturity assessment",
+   "reference vs value equality",
+   "head to head evaluation"
+  ]
+ },
+ "101": {
+  "s": "The 20,424-token figure is verifiably OpenMAIC's generator stage alone (scout 2,587 + 7,094 plus a 10,743 union-900 tree, ~1,021 per bug after batching cut 259,075 to 20,424), whereas 246k covered pagefind end-to-end including the phase-2 pass that ships source to the model.",
+  "t": [
+   "token accounting",
+   "stage boundary confusion",
+   "batching savings",
+   "unverifiable claim",
+   "prompt size",
+   "apples to oranges"
+  ]
+ },
+ "102": {
+  "s": "Pairing the new batched token cost with pagefind accuracy from the old per-case era would splice two different tools into one claim, especially since the four misses were all .svelte files dropped by the map pass that this session's filesel and data-grammar fixes may have moved either way.",
+  "t": [
+   "invalid comparison",
+   "stale baseline",
+   "publication risk",
+   "rerun required",
+   "svelte files dropped",
+   "measurement hygiene"
+  ]
+ },
+ "103": {
+  "s": "In the memory system the embedder covers exactly one failure mode \u2014 a query sharing no vocabulary with its answer \u2014 and is skipped entirely below the 800-entry full_scan threshold, which is the same vocabulary-gap job Aeve_web's phase-1 swap seam was built to solve.",
+  "t": [
+   "embedding replacement",
+   "vocabulary mismatch",
+   "lexical gap",
+   "fts5 prefilter",
+   "recall loss",
+   "architecture reuse"
+  ]
+ },
+ "104": {
+  "s": "Six Rust index files were written to D:\\Aeve byte-identical, with SCHEMA bumped 13 to 14 so the first Python run rebuilds every cached index and the splitext fix actually takes effect instead of being masked by stale cache.",
+  "t": [
+   "schema version bump",
+   "cache invalidation",
+   "deliberate rebuild",
+   "file delivery verified",
+   "build instructions",
+   "stale cache masking"
+  ]
+ },
+ "105": {
+  "s": "The hybrid re-run was routed through the container by staging the pagefind corpus from a connected folder, since the device bridge was still down.",
+  "t": [
+   "workaround routing",
+   "connected folder",
+   "corpus staging",
+   "bridge outage",
+   "documentation request"
+  ]
+ },
+ "106": {
+  "s": "Multithreading has not been added, and the right place for it is the emitter rather than the builder, since emit.py calling declared_in pushed cc/ from 1.6 s to ~10 s while the Rust build holds at 0.28 s.",
+  "t": [
+   "parallelism placement",
+   "thread count autoscaling",
+   "bottleneck shifted",
+   "emitter vs builder",
+   "output corruption risk",
+   "concurrency safety"
+  ]
+ },
+ "107": {
+  "s": "An open regression was fixed ahead of the remaining work, and a failed trace was explained by the token's source spelling differing from its lowercased indexed form.",
+  "t": [
+   "case normalization",
+   "token lookup failure",
+   "regression first",
+   "search miss explained",
+   "identifier casing"
+  ]
+ },
+ "108": {
+  "s": "Eight files were delivered with rig.py written to both Aeve_web and thinking, and cleanup was handed off as tidy_aeve_web.ps1 which moves 1.46 GB of score dumps plus the dead rank/ into _garbage_bin, singling out a 1,441 MB raw_scores_massive.json as the next push failure.",
+  "t": [
+   "cleanup script",
+   "duplicate module locations",
+   "oversized artifact",
+   "future push failure",
+   "garbage bin",
+   "stale directory"
+  ]
+ },
+ "109": {
+  "s": "Scripts were standardised into script_temp, with the earlier script_tmp flagged as the stale twin to delete, because deletion and moving remain impossible from this side while device_bash refuses to start.",
+  "t": [
+   "naming collision",
+   "script location convention",
+   "stale duplicate folder",
+   "write only access",
+   "manual step required"
+  ]
+ },
+ "110": {
+  "s": "The Rust code lives in D:\\Aeve\\c2e_index\\src (format, main, read, score) as a separate crate beside Aeve_web rather than replacing it, with emit.py and webindex.py deliberately kept in the crate folder as the two Python halves that feed and read the index.",
+  "t": [
+   "crate layout",
+   "hybrid architecture",
+   "responsibility split",
+   "where files live",
+   "python rust boundary",
+   "not a replacement"
+  ]
+ },
+ "111": {
+  "s": "Before proposing a directory layout, the existing root was inspected because the obvious flattening carries a trap.",
+  "t": [
+   "repository layout",
+   "root clutter",
+   "look before restructuring",
+   "hidden pitfall",
+   "folder hierarchy"
+  ]
+ },
+ "112": {
+  "s": "Reducing the root to essentially the license alone requires rebuilding the layout and then running an import test across every module to fix the breakage, since a PowerShell move script cannot repair import paths.",
+  "t": [
+   "import path repair",
+   "restructuring verification",
+   "script insufficient",
+   "module import test",
+   "minimal root",
+   "refactor safety"
+  ]
+ },
+ "113": {
+  "s": "The old README was preserved as ARCHITECTURE_phases.md for its still-correct Phase-1 sections and README.md was rewritten to the current state \u2014 Rust versus Python split, measurements, bugs found on both sides, and open items \u2014 before turning to the memory system.",
+  "t": [
+   "session handover",
+   "documentation refresh",
+   "historical doc preserved",
+   "state capture",
+   "continuity notes",
+   "open items"
+  ]
+ },
+ "114": {
+  "s": "The memory system was assessed as a competent hybrid retriever on a single flat entries table with FTS5 triggers, FAISS plus sparse RRF fusion and a cross-encoder decider, but as a component judged against packaged products it lacks the two features the market has converged on.",
+  "t": [
+   "competitive analysis",
+   "market maturity",
+   "hybrid retrieval",
+   "reciprocal rank fusion",
+   "cross encoder rerank",
+   "product vs library"
+  ]
+ },
+ "115": {
+  "s": "A full Rust rewrite of the memory system is impossible because litellm, ONNX/ollama embedders and the async FastAPI surface must stay in Python, so the same split as Aeve applies \u2014 Rust owns storage and retrieval math \u2014 and the cheap token-web experiment should decide the architecture first.",
+  "t": [
+   "language split",
+   "async runtime constraint",
+   "llm client dependency",
+   "experiment before rewrite",
+   "storage layer in rust",
+   "scope realism"
+  ]
+ },
+ "116": {
+  "s": "The synthetic benchmark is a well-built needle-in-distractors set: 999 filler entries plus 303 near-duplicates in eight deliberately overlapping clusters around three tetris needles, where the only discriminator is a single rare token \u2014 exactly what idf and concentration target.",
+  "t": [
+   "evaluation dataset design",
+   "distractor clusters",
+   "rare term discrimination",
+   "inverse document frequency",
+   "needle in haystack",
+   "synthetic corpus"
+  ]
+ },
+ "117": {
+  "s": "The earlier result was only a floor measurement using the raw index with no query expansion, swap seam or vocabulary bridge, so the full lane's capabilities were checked before drawing conclusions.",
+  "t": [
+   "baseline caveat",
+   "query expansion",
+   "incomplete configuration",
+   "underclaimed result",
+   "full pipeline test"
+  ]
+ },
+ "118": {
+  "s": "To test expansion honestly, the harder case was built from queries that are meaningless without context, with prior-turn tags supplied as that context and the bridge run on a cheap fast model.",
+  "t": [
+   "contextless queries",
+   "conversational context",
+   "prior turn tags",
+   "cheap model viability",
+   "harder evaluation",
+   "coreference"
+  ]
+ },
+ "119": {
+  "s": "Beating BM25 does not justify deleting the embedder \u2014 that requires beating BM25 plus embeddings \u2014 but if the three-way measurement holds, the read path collapses to conversation tags for free plus one small bridge call, dropping ONNX, FAISS and the cross-encoder entirely.",
+  "t": [
+   "claim scoping",
+   "three way comparison",
+   "removing local models",
+   "simplified read path",
+   "bm25 baseline",
+   "premature deletion"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "search_memory",
+  "description": "Search Aeve's long-term memory of past tasks in this project by natural-language query. Use this when the user refers to something done earlier ('like we did before', 'the thing from yesterday', 'why did we choose X'), or when you suspect this problem has been solved here already. Returns matching memory entries with their ids; pass an id to fetch_memory for the full transcript. This is the correct way to inspect memory - never use ls/grep/read on the memory database or the memory folder.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "What to look for, phrased as the thing you want to find rather than as a question. E.g. 'console Tetris implementation in C++' rather than 'did we build tetris?'"
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Maximum entries to return. Defaults to 5."
+      }
+    },
+    "required": [
+      "query"
+    ]
+  }
+}

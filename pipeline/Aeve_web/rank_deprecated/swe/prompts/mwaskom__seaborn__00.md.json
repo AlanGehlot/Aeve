@@ -1,0 +1,18 @@
+{
+  "120": {
+    "dirs": ["seaborn", "seaborn/_core"],
+    "terms": ["pairplot", "hue", "order", "isnan", "core", "list", "subset", "values", "species", "types", "safe"]
+  },
+  "121": {
+    "dirs": ["seaborn/_core", "seaborn/_stats"],
+    "terms": ["polyfit", "plot", "line", "regression", "missing", "data", "stats", "groupby", "nan", "fit", "predict"]
+  },
+  "122": {
+    "dirs": ["seaborn/_core"],
+    "terms": ["plot", "color", "boolean", "bar", "mapping", "scales", "subtract", "setup", "variables", "coordinate", "identity"]
+  },
+  "123": {
+    "dirs": ["seaborn"],
+    "terms": ["pairplot", "multiindex", "dataframe", "keyerror", "axisgrid", "columns", "index", "vars", "grid", "diag", "hist"]
+  }
+}

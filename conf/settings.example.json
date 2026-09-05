@@ -1,0 +1,52 @@
+{
+    "models": {
+        "router_model": "gemini/gemini-3.6-flash",
+        "thinking_model": "gemini/gemini-3.1-pro-preview",
+        "flagship_model": "anthropic/claude-sonnet-5",
+        "editor_model": "",
+        "code_embedder": "ollama/jina/jina-embeddings-v2-base-en",
+        "vector_model": "all-MiniLM-L6-v2",
+        "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "api_base": "",
+        "max_context_chars": 0
+    },
+    "behaviour": {
+        "deliberation": "auto",
+        "learn_directives": true,
+        "streaming": true,
+        "auto_approve": "off",
+        "rate_limit_rpm": 0,
+        "profiling": true,
+        "plan_direct": true,
+        "build_selfcheck": true,
+        "verify": "auto",
+        "verify_max_rounds": 2,
+        "verify_max_retries": 2,
+        "verify_edits": true,
+        "git_auto_commit": true,
+        "checkpoints": true,
+        "plan_gate": "auto",
+        "active_set": true
+    },
+    "memory": {
+        "retrieval": "select",
+        "rerank": false,
+        "full_scan_max": 800,
+        "prefilter_k": 150,
+        "semantic_prefilter": true,
+        "semantic_tier": "accurate",
+        "semantic_model": "google/embeddinggemma-300m"
+    },
+    "api_keys": {
+        "ANTHROPIC_API_KEY": "",
+        "OPENAI_API_KEY": "",
+        "GEMINI_API_KEY": "",
+        "OPENROUTER_API_KEY": "",
+        "DEEPINFRA_API_KEY": ""
+    },
+    "mcp": {
+        "config_path": "mcp_config.json"
+    },
+    "projects": [],
+    "active_project_id": null
+}

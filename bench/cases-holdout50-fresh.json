@@ -1,0 +1,1326 @@
+[
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my role it behaves as though I left the box blank when I did not",
+  "symptoms": {
+   "dev": "In role/requirement.py, role yaml parse comes up empty every time even though everything is connected.",
+   "user": "My role role requirement comes up empty every time even though everything is connected.",
+   "vague": "my role it behaves as though I left the box blank when I did not",
+   "terse": "role yaml parse on my role comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "parse",
+    "yaml"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "parse",
+    "yaml"
+   ]
+  },
+  "file": "lib/ansible/playbook/role/requirement.py",
+  "qname": "RoleRequirement.role_yaml_parse",
+  "line": 82,
+  "before": "if name is None:",
+  "after": "if name is not None:"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my filter green where it should be red, and red where it should be green",
+  "symptoms": {
+   "dev": "In filter/core.py, to bool shows the opposite of what is actually happening.",
+   "user": "My filter core shows the opposite of what is actually happening.",
+   "vague": "my filter green where it should be red, and red where it should be green",
+   "terse": "to bool on my filter shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "bool"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "bool"
+   ]
+  },
+  "file": "lib/ansible/plugins/filter/core.py",
+  "qname": "to_bool",
+  "line": 118,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my facts ignores what I put in and carries on with whatever it had before",
+  "symptoms": {
+   "dev": "In facts/utils.py, get file content comes up empty every time even though everything is connected.",
+   "user": "My facts utils comes up empty every time even though everything is connected.",
+   "vague": "my facts ignores what I put in and carries on with whatever it had before",
+   "terse": "get file content on my facts comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "content",
+    "file",
+    "get"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "content",
+    "file",
+    "get"
+   ]
+  },
+  "file": "lib/ansible/module_utils/facts/utils.py",
+  "qname": "get_file_content",
+  "line": 58,
+  "before": "if datafile is not None:",
+  "after": "if datafile is None:"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my modules what it claims disagrees with what I can see with my own eyes",
+  "symptoms": {
+   "dev": "In modules/find.py, pfilter always reports off and never shows as enabled no matter what I do.",
+   "user": "My modules find always reports off and never shows as enabled no matter what I do.",
+   "vague": "my modules what it claims disagrees with what I can see with my own eyes",
+   "terse": "pfilter on my modules always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "pfilter"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "pfilter"
+   ]
+  },
+  "file": "lib/ansible/modules/find.py",
+  "qname": "pfilter",
+  "line": 307,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my common my saved choices never seem to take effect",
+  "symptoms": {
+   "dev": "In common/respawn.py, probe interpreters for module acts like it was never set up, but it is set up.",
+   "user": "My common respawn acts like it was never set up, but it is set up.",
+   "vague": "my common my saved choices never seem to take effect",
+   "terse": "probe interpreters for module on my common acts like it was never set up, but it is set up."
+  },
+  "leaks": {
+   "dev": [
+    "for",
+    "interpreters",
+    "probe"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "for",
+    "interpreters",
+    "probe"
+   ]
+  },
+  "file": "lib/ansible/module_utils/common/respawn.py",
+  "qname": "probe_interpreters_for_module",
+  "line": 87,
+  "before": "if env is None:",
+  "after": "if env is not None:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my common one bad input and the whole run stops dead",
+  "symptoms": {
+   "dev": "In common/network.py, is netmask throws a traceback instead of failing quietly.",
+   "user": "My common network throws a traceback instead of failing quietly.",
+   "vague": "my common one bad input and the whole run stops dead",
+   "terse": "is netmask on my common throws a traceback instead of failing quietly."
+  },
+  "leaks": {
+   "dev": [
+    "netmask"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "netmask"
+   ]
+  },
+  "file": "lib/ansible/module_utils/common/network.py",
+  "qname": "is_netmask",
+  "line": 28,
+  "before": "except ValueError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my inventory my saved choices never seem to take effect",
+  "symptoms": {
+   "dev": "In inventory/script.py, parse comes up empty every time even though everything is connected.",
+   "user": "My inventory inventory module script comes up empty every time even though everything is connected.",
+   "vague": "my inventory my saved choices never seem to take effect",
+   "terse": "parse on my inventory comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "parse"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "parse"
+   ]
+  },
+  "file": "lib/ansible/plugins/inventory/script.py",
+  "qname": "InventoryModule.parse",
+  "line": 238,
+  "before": "if data_from_meta is None:",
+  "after": "if data_from_meta is not None:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my plugins one bad input and the whole run stops dead",
+  "symptoms": {
+   "dev": "In plugins/list.py, list plugins from paths crashes instead of handling the problem, I get an unhandled error in the log.",
+   "user": "My plugins list crashes instead of handling the problem, I get an unhandled error in the log.",
+   "vague": "my plugins one bad input and the whole run stops dead",
+   "terse": "list plugins from paths on my plugins crashes instead of handling the problem, I get an unhandled error in the log."
+  },
+  "leaks": {
+   "dev": [
+    "from",
+    "paths"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "from",
+    "paths"
+   ]
+  },
+  "file": "lib/ansible/plugins/list.py",
+  "qname": "_list_plugins_from_paths",
+  "line": 118,
+  "before": "except KeyError as e:",
+  "after": "except IndexError as e:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my inventory it behaves as though I left the box blank when I did not",
+  "symptoms": {
+   "dev": "In inventory/yaml.py, parse group acts like it was never set up, but it is set up.",
+   "user": "My inventory inventory module yaml acts like it was never set up, but it is set up.",
+   "vague": "my inventory it behaves as though I left the box blank when I did not",
+   "terse": "parse group on my inventory acts like it was never set up, but it is set up."
+  },
+  "leaks": {
+   "dev": [
+    "group",
+    "parse"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "group",
+    "parse"
+   ]
+  },
+  "file": "lib/ansible/plugins/inventory/yaml.py",
+  "qname": "InventoryModule._parse_group",
+  "line": 133,
+  "before": "if group_data is not None:",
+  "after": "if group_data is None:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my powershell whatever I enter, nothing downstream reflects it",
+  "symptoms": {
+   "dev": "In powershell/module_manifest.py, get powershell script behaves as if nothing is configured, even though it definitely is.",
+   "user": "My powershell module manifest behaves as if nothing is configured, even though it definitely is.",
+   "vague": "my powershell whatever I enter, nothing downstream reflects it",
+   "terse": "get powershell script on my powershell behaves as if nothing is configured, even though it definitely is."
+  },
+  "leaks": {
+   "dev": [
+    "get",
+    "script"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "get",
+    "script"
+   ]
+  },
+  "file": "lib/ansible/executor/powershell/module_manifest.py",
+  "qname": "_get_powershell_script",
+  "line": 365,
+  "before": "if code is None:",
+  "after": "if code is not None:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my other my saved choices never seem to take effect",
+  "symptoms": {
+   "dev": "In other/facter.py, find facter comes up empty every time even though everything is connected.",
+   "user": "My other fact collector facter comes up empty every time even though everything is connected.",
+   "vague": "my other my saved choices never seem to take effect",
+   "terse": "find facter on my other comes up empty every time even though everything is connected."
+  },
+  "leaks": {
+   "dev": [
+    "find"
+   ],
+   "user": [
+    "collector",
+    "fact"
+   ],
+   "vague": [],
+   "terse": [
+    "find"
+   ]
+  },
+  "file": "lib/ansible/module_utils/facts/other/facter.py",
+  "qname": "FacterFactCollector.find_facter",
+  "line": 34,
+  "before": "if cfacter_path is not None:",
+  "after": "if cfacter_path is None:"
+ },
+ {
+  "kind": "inverted_none_guard",
+  "symptom": "my action whatever I enter, nothing downstream reflects it",
+  "symptoms": {
+   "dev": "In action/set_stats.py, run keeps falling back to the default like my settings are ignored.",
+   "user": "My action action module set stats keeps falling back to the default like my settings are ignored.",
+   "vague": "my action whatever I enter, nothing downstream reflects it",
+   "terse": "run on my action keeps falling back to the default like my settings are ignored."
+  },
+  "leaks": {
+   "dev": [
+    "run"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "run"
+   ]
+  },
+  "file": "lib/ansible/plugins/action/set_stats.py",
+  "qname": "ActionModule.run",
+  "line": 33,
+  "before": "if task_vars is None:",
+  "after": "if task_vars is not None:"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my executor one item at the very edge is always wrong",
+  "symptoms": {
+   "dev": "In executor/module_common.py, get module metadata is off by one - it includes one extra item, or skips the boundary one.",
+   "user": "My executor module common is off by one - it includes one extra item, or skips the boundary one.",
+   "vague": "my executor one item at the very edge is always wrong",
+   "terse": "get module metadata on my executor is off by one - it includes one extra item, or skips the boundary one."
+  },
+  "leaks": {
+   "dev": [
+    "get",
+    "metadata"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "get",
+    "metadata"
+   ]
+  },
+  "file": "lib/ansible/executor/module_common.py",
+  "qname": "_get_module_metadata",
+  "line": 793,
+  "before": "if len(metadata_nodes) > 1:",
+  "after": "if len(metadata_nodes) >= 1:"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my common the tally disagrees with what I can count myself",
+  "symptoms": {
+   "dev": "In common/validation.py, check mutually exclusive drops the first result and I never see it.",
+   "user": "My common validation drops the first result and I never see it.",
+   "vague": "my common the tally disagrees with what I can count myself",
+   "terse": "check mutually exclusive on my common drops the first result and I never see it."
+  },
+  "leaks": {
+   "dev": [
+    "check",
+    "exclusive",
+    "mutually"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "check",
+    "exclusive",
+    "mutually"
+   ]
+  },
+  "file": "lib/ansible/module_utils/common/validation.py",
+  "qname": "check_mutually_exclusive",
+  "line": 56,
+  "before": "if count > 1:",
+  "after": "if count >= 1:"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my cli one item at the very edge is always wrong",
+  "symptoms": {
+   "dev": "In cli/_ssh_askpass.py, main is off by one - it includes one extra item, or skips the boundary one.",
+   "user": "My cli ssh askpass is off by one - it includes one extra item, or skips the boundary one.",
+   "vague": "my cli one item at the very edge is always wrong",
+   "terse": "main on my cli is off by one - it includes one extra item, or skips the boundary one."
+  },
+  "leaks": {
+   "dev": [
+    "main"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "main"
+   ]
+  },
+  "file": "lib/ansible/cli/_ssh_askpass.py",
+  "qname": "main",
+  "line": 15,
+  "before": "if len(sys.argv) > 1:",
+  "after": "if len(sys.argv) >= 1:"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my executor it moves in the reverse direction to the one I asked for",
+  "symptoms": {
+   "dev": "In executor/task_queue_manager.py, cleanup processes the timing is shifted the opposite way from what it should be.",
+   "user": "My executor task queue manager the timing is shifted the opposite way from what it should be.",
+   "vague": "my executor it moves in the reverse direction to the one I asked for",
+   "terse": "cleanup processes on my executor the timing is shifted the opposite way from what it should be."
+  },
+  "leaks": {
+   "dev": [
+    "cleanup",
+    "processes"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "cleanup",
+    "processes"
+   ]
+  },
+  "file": "lib/ansible/executor/task_queue_manager.py",
+  "qname": "TaskQueueManager._cleanup_processes",
+  "line": 444,
+  "before": "for attempts_remaining in range(C.WORKER_SHUTDOWN_POLL_COUNT - 1, -1, -1):",
+  "after": "for attempts_remaining in range(C.WORKER_SHUTDOWN_POLL_COUNT + 1, -1, -1):"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my module utils the total is never quite right, always neighbouring",
+  "symptoms": {
+   "dev": "In module utils/api.py, rate limit the last entry is missing from what it gives me.",
+   "user": "My module utils api the last entry is missing from what it gives me.",
+   "vague": "my module utils the total is never quite right, always neighbouring",
+   "terse": "rate limit on my module utils the last entry is missing from what it gives me."
+  },
+  "leaks": {
+   "dev": [
+    "limit",
+    "rate"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "limit",
+    "rate"
+   ]
+  },
+  "file": "lib/ansible/module_utils/api.py",
+  "qname": "rate_limit",
+  "line": 88,
+  "before": "if left > 0:",
+  "after": "if left >= 0:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my  internal a small failure turns into a total failure",
+  "symptoms": {
+   "dev": "In internal/_plugin_info.py, normalize plugin type an error escapes and takes the whole thing down.",
+   "user": "My internal plugin info an error escapes and takes the whole thing down.",
+   "vague": "my  internal a small failure turns into a total failure",
+   "terse": "normalize plugin type on my internal an error escapes and takes the whole thing down."
+  },
+  "leaks": {
+   "dev": [
+    "normalize",
+    "type"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "normalize",
+    "type"
+   ]
+  },
+  "file": "lib/ansible/module_utils/_internal/_plugin_info.py",
+  "qname": "normalize_plugin_type",
+  "line": 37,
+  "before": "except ValueError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my network the tally disagrees with what I can count myself",
+  "symptoms": {
+   "dev": "In network/linux.py, get default interfaces returns one row too many every time.",
+   "user": "My network network linux returns one row too many every time.",
+   "vague": "my network the tally disagrees with what I can count myself",
+   "terse": "get default interfaces on my network returns one row too many every time."
+  },
+  "leaks": {
+   "dev": [
+    "default",
+    "get",
+    "interfaces"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "default",
+    "get",
+    "interfaces"
+   ]
+  },
+  "file": "lib/ansible/module_utils/facts/network/linux.py",
+  "qname": "LinuxNetwork.get_default_interfaces",
+  "line": 126,
+  "before": "if len(words) > 0 and words[0] == command[v][-1]:",
+  "after": "if len(words) >= 0 and words[0] == command[v][-1]:"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my  yaml correcting it makes it worse by the same amount again",
+  "symptoms": {
+   "dev": "In yaml/_constructor.py, node position info is out by one in the wrong direction.",
+   "user": "My yaml ansible instrumented constructor is out by one in the wrong direction.",
+   "vague": "my  yaml correcting it makes it worse by the same amount again",
+   "terse": "node position info on my yaml is out by one in the wrong direction."
+  },
+  "leaks": {
+   "dev": [
+    "info",
+    "node",
+    "position"
+   ],
+   "user": [
+    "instrumented"
+   ],
+   "vague": [],
+   "terse": [
+    "info",
+    "node",
+    "position"
+   ]
+  },
+  "file": "lib/ansible/_internal/_yaml/_constructor.py",
+  "qname": "AnsibleInstrumentedConstructor._node_position_info",
+  "line": 165,
+  "before": "return self._origin.replace(line_num=node.start_mark.line + self._origin.line_num, col_num=node.start_mark.column + 1)",
+  "after": "return self._origin.replace(line_num=node.start_mark.line + self._origin.line_num, col_num=node.start_mark.column - 1)"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my cli the tally disagrees with what I can count myself",
+  "symptoms": {
+   "dev": "In cli/__init__.py, validate conflicts returns one row too many every time.",
+   "user": "My cli cli returns one row too many every time.",
+   "vague": "my cli the tally disagrees with what I can count myself",
+   "terse": "validate conflicts on my cli returns one row too many every time."
+  },
+  "leaks": {
+   "dev": [
+    "conflicts",
+    "validate"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "conflicts",
+    "validate"
+   ]
+  },
+  "file": "lib/ansible/cli/__init__.py",
+  "qname": "CLI.validate_conflicts",
+  "line": 369,
+  "before": "if op.forks < 1:",
+  "after": "if op.forks <= 1:"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my executor the indicator reads the wrong way round",
+  "symptoms": {
+   "dev": "In executor/play_iterator.py, eq shows the opposite of what is actually happening.",
+   "user": "My executor host state play iterator shows the opposite of what is actually happening.",
+   "vague": "my executor the indicator reads the wrong way round",
+   "terse": "eq on my executor shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [],
+   "user": [
+    "host",
+    "state"
+   ],
+   "vague": [],
+   "terse": []
+  },
+  "file": "lib/ansible/executor/play_iterator.py",
+  "qname": "HostState.__eq__",
+  "line": 115,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my dependency resolution it tells me one thing while the hardware plainly does another",
+  "symptoms": {
+   "dev": "In dependency resolution/reporters.py, maybe log rejection message shows the opposite of what is actually happening.",
+   "user": "My dependency resolution collection dependency reporter reporters shows the opposite of what is actually happening.",
+   "vague": "my dependency resolution it tells me one thing while the hardware plainly does another",
+   "terse": "maybe log rejection message on my dependency resolution shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "log",
+    "maybe",
+    "message",
+    "rejection"
+   ],
+   "user": [
+    "collection",
+    "reporter"
+   ],
+   "vague": [],
+   "terse": [
+    "log",
+    "maybe",
+    "message",
+    "rejection"
+   ]
+  },
+  "file": "lib/ansible/galaxy/dependency_resolution/reporters.py",
+  "qname": "CollectionDependencyReporter._maybe_log_rejection_message",
+  "line": 77,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my utils what it claims disagrees with what I can see with my own eyes",
+  "symptoms": {
+   "dev": "In utils/display.py, is controller traceback enabled always reports off and never shows as enabled no matter what I do.",
+   "user": "My utils display always reports off and never shows as enabled no matter what I do.",
+   "vague": "my utils what it claims disagrees with what I can see with my own eyes",
+   "terse": "is controller traceback enabled on my utils always reports off and never shows as enabled no matter what I do."
+  },
+  "leaks": {
+   "dev": [
+    "controller",
+    "enabled",
+    "traceback"
+   ],
+   "user": [
+    "enabled"
+   ],
+   "vague": [
+    "enabled"
+   ],
+   "terse": [
+    "controller",
+    "enabled",
+    "traceback"
+   ]
+  },
+  "file": "lib/ansible/utils/display.py",
+  "qname": "_is_controller_traceback_enabled",
+  "line": 85,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my action instead of recovering it simply gives up",
+  "symptoms": {
+   "dev": "In action/template.py, run crashes instead of handling the problem, I get an unhandled error in the log.",
+   "user": "My action action module template crashes instead of handling the problem, I get an unhandled error in the log.",
+   "vague": "my action instead of recovering it simply gives up",
+   "terse": "run on my action crashes instead of handling the problem, I get an unhandled error in the log."
+  },
+  "leaks": {
+   "dev": [
+    "run"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "run"
+   ]
+  },
+  "file": "lib/ansible/plugins/action/template.py",
+  "qname": "ActionModule.run",
+  "line": 60,
+  "before": "except TypeError as e:",
+  "after": "except IndexError as e:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my cache instead of recovering it simply gives up",
+  "symptoms": {
+   "dev": "In cache/__init__.py, init throws a traceback instead of failing quietly.",
+   "user": "My cache file cache module throws a traceback instead of failing quietly.",
+   "vague": "my cache instead of recovering it simply gives up",
+   "terse": "init on my cache throws a traceback instead of failing quietly."
+  },
+  "leaks": {
+   "dev": [],
+   "user": [
+    "file",
+    "module"
+   ],
+   "vague": [],
+   "terse": []
+  },
+  "file": "lib/ansible/plugins/cache/__init__.py",
+  "qname": "BaseFileCacheModule.__init__",
+  "line": 91,
+  "before": "except KeyError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my playbook one bad input and the whole run stops dead",
+  "symptoms": {
+   "dev": "In playbook/included_file.py, process include results blows up when the device is unreachable rather than retrying.",
+   "user": "My playbook included file blows up when the device is unreachable rather than retrying.",
+   "vague": "my playbook one bad input and the whole run stops dead",
+   "terse": "process include results on my playbook blows up when the device is unreachable rather than retrying."
+  },
+  "leaks": {
+   "dev": [
+    "include",
+    "process",
+    "results"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "include",
+    "process",
+    "results"
+   ]
+  },
+  "file": "lib/ansible/playbook/included_file.py",
+  "qname": "IncludedFile.process_include_results",
+  "line": 109,
+  "before": "except KeyError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my parsing one item at the very edge is always wrong",
+  "symptoms": {
+   "dev": "In parsing/quoting.py, is quoted is off by one - it includes one extra item, or skips the boundary one.",
+   "user": "My parsing quoting is off by one - it includes one extra item, or skips the boundary one.",
+   "vague": "my parsing one item at the very edge is always wrong",
+   "terse": "is quoted on my parsing is off by one - it includes one extra item, or skips the boundary one."
+  },
+  "leaks": {
+   "dev": [
+    "quoted"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "quoted"
+   ]
+  },
+  "file": "lib/ansible/parsing/quoting.py",
+  "qname": "is_quoted",
+  "line": 22,
+  "before": "return len(data) > 1 and data[0] == data[-1] and data[0] in ('\"', \"'\") and data[-2] != '\\\\'",
+  "after": "return len(data) >= 1 and data[0] == data[-1] and data[0] in ('\"', \"'\") and data[-2] != '\\\\'"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my cli-doc it moves in the reverse direction to the one I asked for",
+  "symptoms": {
+   "dev": "In cli doc/build.py, populate subparser actions everything lands earlier than it should instead of later.",
+   "user": "My cli doc build everything lands earlier than it should instead of later.",
+   "vague": "my cli-doc it moves in the reverse direction to the one I asked for",
+   "terse": "populate subparser actions on my cli doc everything lands earlier than it should instead of later."
+  },
+  "leaks": {
+   "dev": [
+    "actions",
+    "populate",
+    "subparser"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "actions",
+    "populate",
+    "subparser"
+   ]
+  },
+  "file": "packaging/cli-doc/build.py",
+  "qname": "populate_subparser_actions",
+  "line": 210,
+  "before": "return depth + 1",
+  "after": "return depth - 1"
+ },
+ {
+  "kind": "off_by_one",
+  "symptom": "my  errors the tally disagrees with what I can count myself",
+  "symptoms": {
+   "dev": "In errors/_error_utils.py, from origin is off by one - it includes one extra item, or skips the boundary one.",
+   "user": "My errors source context error utils is off by one - it includes one extra item, or skips the boundary one.",
+   "vague": "my  errors the tally disagrees with what I can count myself",
+   "terse": "from origin on my errors is off by one - it includes one extra item, or skips the boundary one."
+  },
+  "leaks": {
+   "dev": [
+    "from",
+    "origin"
+   ],
+   "user": [
+    "context",
+    "source"
+   ],
+   "vague": [],
+   "terse": [
+    "from",
+    "origin"
+   ]
+  },
+  "file": "lib/ansible/_internal/_errors/_error_utils.py",
+  "qname": "SourceContext.from_origin",
+  "line": 119,
+  "before": "if not target_line_num or target_line_num < 1:",
+  "after": "if not target_line_num or target_line_num <= 1:"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my connection it quotes me a number from a different item",
+  "symptoms": {
+   "dev": "In connection/psrp.py, put file the reading it shows is for the wrong property.",
+   "user": "My connection connection psrp the reading it shows is for the wrong property.",
+   "vague": "my connection it quotes me a number from a different item",
+   "terse": "put file on my connection the reading it shows is for the wrong property."
+  },
+  "leaks": {
+   "dev": [
+    "file",
+    "put"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "file",
+    "put"
+   ]
+  },
+  "file": "lib/ansible/plugins/connection/psrp.py",
+  "qname": "Connection.put_file",
+  "line": 539,
+  "before": "remote_sha1 = put_output.get(\"sha1\")",
+  "after": "remote_sha1 = put_output.get(\"Path\")"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my lookup instead of recovering it simply gives up",
+  "symptoms": {
+   "dev": "In lookup/password.py, parse content blows up when the device is unreachable rather than retrying.",
+   "user": "My lookup password blows up when the device is unreachable rather than retrying.",
+   "vague": "my lookup instead of recovering it simply gives up",
+   "terse": "parse content on my lookup blows up when the device is unreachable rather than retrying."
+  },
+  "leaks": {
+   "dev": [
+    "content",
+    "parse"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "content",
+    "parse"
+   ]
+  },
+  "file": "lib/ansible/plugins/lookup/password.py",
+  "qname": "_parse_content",
+  "line": 210,
+  "before": "except ValueError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "wrong_exception",
+  "symptom": "my role a small failure turns into a total failure",
+  "symptoms": {
+   "dev": "In role/__init__.py, hash params an error escapes and takes the whole thing down.",
+   "user": "My role integration an error escapes and takes the whole thing down.",
+   "vague": "my role a small failure turns into a total failure",
+   "terse": "hash params on my role an error escapes and takes the whole thing down."
+  },
+  "leaks": {
+   "dev": [
+    "hash",
+    "params"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "hash",
+    "params"
+   ]
+  },
+  "file": "lib/ansible/playbook/role/__init__.py",
+  "qname": "hash_params",
+  "line": 87,
+  "before": "except TypeError:",
+  "after": "except IndexError:"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my modules the sums come out mirrored",
+  "symptoms": {
+   "dev": "In modules/apt_repository.py, main the timing is shifted the opposite way from what it should be.",
+   "user": "My modules apt repository the timing is shifted the opposite way from what it should be.",
+   "vague": "my modules the sums come out mirrored",
+   "terse": "main on my modules the timing is shifted the opposite way from what it should be."
+  },
+  "leaks": {
+   "dev": [
+    "main"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "main"
+   ]
+  },
+  "file": "lib/ansible/modules/apt_repository.py",
+  "qname": "main",
+  "line": 793,
+  "before": "f\"Failed to update cache after {retry + 1} due \"",
+  "after": "f\"Failed to update cache after {retry - 1} due \""
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my dependency resolution it tells me one thing while the hardware plainly does another",
+  "symptoms": {
+   "dev": "In dependency resolution/providers.py, is satisfied by says inactive when the thing is clearly running.",
+   "user": "My dependency resolution collection dependency provider providers says inactive when the thing is clearly running.",
+   "vague": "my dependency resolution it tells me one thing while the hardware plainly does another",
+   "terse": "is satisfied by on my dependency resolution says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "satisfied"
+   ],
+   "user": [
+    "collection",
+    "provider"
+   ],
+   "vague": [],
+   "terse": [
+    "satisfied"
+   ]
+  },
+  "file": "lib/ansible/galaxy/dependency_resolution/providers.py",
+  "qname": "CollectionDependencyProvider.is_satisfied_by",
+  "line": 406,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my action it tells me one thing while the hardware plainly does another",
+  "symptoms": {
+   "dev": "In action/__init__.py, remote file exists says inactive when the thing is clearly running.",
+   "user": "My action action says inactive when the thing is clearly running.",
+   "vague": "my action it tells me one thing while the hardware plainly does another",
+   "terse": "remote file exists on my action says inactive when the thing is clearly running."
+  },
+  "leaks": {
+   "dev": [
+    "exists",
+    "file",
+    "remote"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "exists",
+    "file",
+    "remote"
+   ]
+  },
+  "file": "lib/ansible/plugins/action/__init__.py",
+  "qname": "ActionBase._remote_file_exists",
+  "line": 313,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my module utils it moves in the reverse direction to the one I asked for",
+  "symptoms": {
+   "dev": "In module utils/basic.py, heuristic log sanitize everything lands earlier than it should instead of later.",
+   "user": "My module utils basic everything lands earlier than it should instead of later.",
+   "vague": "my module utils it moves in the reverse direction to the one I asked for",
+   "terse": "heuristic log sanitize on my module utils everything lands earlier than it should instead of later."
+  },
+  "leaks": {
+   "dev": [
+    "heuristic",
+    "log",
+    "sanitize"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "heuristic",
+    "log",
+    "sanitize"
+   ]
+  },
+  "file": "lib/ansible/module_utils/basic.py",
+  "qname": "heuristic_log_sanitize",
+  "line": 293,
+  "before": "output.insert(0, data[begin:sep + 1])",
+  "after": "output.insert(0, data[begin:sep - 1])"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my modules it moves in the reverse direction to the one I asked for",
+  "symptoms": {
+   "dev": "In modules/blockinfile.py, main is out by one in the wrong direction.",
+   "user": "My modules blockinfile is out by one in the wrong direction.",
+   "vague": "my modules it moves in the reverse direction to the one I asked for",
+   "terse": "main on my modules is out by one in the wrong direction."
+  },
+  "leaks": {
+   "dev": [
+    "main"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "main"
+   ]
+  },
+  "file": "lib/ansible/modules/blockinfile.py",
+  "qname": "main",
+  "line": 372,
+  "before": "lines[n0 - 1] += line_separator",
+  "after": "lines[n0 + 1] += line_separator"
+ },
+ {
+  "kind": "boolean_flipped",
+  "symptom": "my  profiles what it claims disagrees with what I can see with my own eyes",
+  "symptoms": {
+   "dev": "In profiles/_legacy.py, allow trust shows the opposite of what is actually happening.",
+   "user": "My profiles variable visitor legacy shows the opposite of what is actually happening.",
+   "vague": "my  profiles what it claims disagrees with what I can see with my own eyes",
+   "terse": "allow trust on my profiles shows the opposite of what is actually happening."
+  },
+  "leaks": {
+   "dev": [
+    "allow",
+    "trust"
+   ],
+   "user": [
+    "variable",
+    "visitor"
+   ],
+   "vague": [],
+   "terse": [
+    "allow",
+    "trust"
+   ]
+  },
+  "file": "lib/ansible/_internal/_json/_profiles/_legacy.py",
+  "qname": "_LegacyVariableVisitor._allow_trust",
+  "line": 64,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my action the sums come out mirrored",
+  "symptoms": {
+   "dev": "In action/copy.py, walk dirs everything lands earlier than it should instead of later.",
+   "user": "My action copy everything lands earlier than it should instead of later.",
+   "vague": "my action the sums come out mirrored",
+   "terse": "walk dirs on my action everything lands earlier than it should instead of later."
+  },
+  "leaks": {
+   "dev": [
+    "dirs",
+    "walk"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "dirs",
+    "walk"
+   ]
+  },
+  "file": "lib/ansible/plugins/action/copy.py",
+  "qname": "_walk_dirs",
+  "line": 158,
+  "before": "offset = len(real_dir) + 1",
+  "after": "offset = len(real_dir) - 1"
+ },
+ {
+  "kind": "arithmetic_flipped",
+  "symptom": "my cli the adjustment goes the wrong way",
+  "symptoms": {
+   "dev": "In cli/inventory.py, graph group everything lands earlier than it should instead of later.",
+   "user": "My cli cli inventory everything lands earlier than it should instead of later.",
+   "vague": "my cli the adjustment goes the wrong way",
+   "terse": "graph group on my cli everything lands earlier than it should instead of later."
+  },
+  "leaks": {
+   "dev": [
+    "graph",
+    "group"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "graph",
+    "group"
+   ]
+  },
+  "file": "lib/ansible/cli/inventory.py",
+  "qname": "InventoryCLI._graph_group",
+  "line": 241,
+  "before": "depth = depth + 1",
+  "after": "depth = depth - 1"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my action the label and the value underneath it do not match",
+  "symptoms": {
+   "dev": "In action/package.py, run the reading it shows is for the wrong property.",
+   "user": "My action action module package the reading it shows is for the wrong property.",
+   "vague": "my action the label and the value underneath it do not match",
+   "terse": "run on my action the reading it shows is for the wrong property."
+  },
+  "leaks": {
+   "dev": [
+    "run"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "run"
+   ]
+  },
+  "file": "lib/ansible/plugins/action/package.py",
+  "qname": "ActionModule.run",
+  "line": 71,
+  "before": "if facts.get(\"failed\", False):",
+  "after": "if facts.get(\"ansible_facts\", False):"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my connection I am being shown a measurement I did not ask for",
+  "symptoms": {
+   "dev": "In connection/winrm.py, put file picks up the wrong attribute and shows that instead.",
+   "user": "My connection connection winrm picks up the wrong attribute and shows that instead.",
+   "vague": "my connection I am being shown a measurement I did not ask for",
+   "terse": "put file on my connection picks up the wrong attribute and shows that instead."
+  },
+  "leaks": {
+   "dev": [
+    "file",
+    "put"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "file",
+    "put"
+   ]
+  },
+  "file": "lib/ansible/plugins/connection/winrm.py",
+  "qname": "Connection.put_file",
+  "line": 822,
+  "before": "remote_sha1 = put_output.get(\"sha1\")",
+  "after": "remote_sha1 = put_output.get(\"Path\")"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my six it quotes me a number from a different item",
+  "symptoms": {
+   "dev": "In six/__init__.py, print displays a value that belongs to a different field.",
+   "user": "My six integration displays a value that belongs to a different field.",
+   "vague": "my six it quotes me a number from a different item",
+   "terse": "print on my six displays a value that belongs to a different field."
+  },
+  "leaks": {
+   "dev": [
+    "print"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "print"
+   ]
+  },
+  "file": "lib/ansible/module_utils/six/__init__.py",
+  "qname": "print_",
+  "line": 842,
+  "before": "fp = kwargs.get(\"file\", sys.stdout)",
+  "after": "fp = kwargs.get(\"flush\", sys.stdout)"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my modules it quotes me a number from a different item",
+  "symptoms": {
+   "dev": "In modules/known_hosts.py, enforce state the reading it shows is for the wrong property.",
+   "user": "My modules known hosts the reading it shows is for the wrong property.",
+   "vague": "my modules it quotes me a number from a different item",
+   "terse": "enforce state on my modules the reading it shows is for the wrong property."
+  },
+  "leaks": {
+   "dev": [
+    "enforce",
+    "state"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "enforce",
+    "state"
+   ]
+  },
+  "file": "lib/ansible/modules/known_hosts.py",
+  "qname": "enforce_state",
+  "line": 123,
+  "before": "key = params.get(\"key\", None)",
+  "after": "key = params.get(\"absent\", None)"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my modules the label and the value underneath it do not match",
+  "symptoms": {
+   "dev": "In modules/mount_facts.py, gen aix filesystems entries is showing some other setting instead of the right one.",
+   "user": "My modules mount facts is showing some other setting instead of the right one.",
+   "vague": "my modules the label and the value underneath it do not match",
+   "terse": "gen aix filesystems entries on my modules is showing some other setting instead of the right one."
+  },
+  "leaks": {
+   "dev": [
+    "aix",
+    "entries",
+    "filesystems",
+    "gen"
+   ],
+   "user": [],
+   "vague": [],
+   "terse": [
+    "aix",
+    "entries",
+    "filesystems",
+    "gen"
+   ]
+  },
+  "file": "lib/ansible/modules/mount_facts.py",
+  "qname": "gen_aix_filesystems_entries",
+  "line": 455,
+  "before": "if (nodename := mount_info.get(\"nodename\")):",
+  "after": "if (nodename := mount_info.get(\"attributes\")):"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my distro the figure on screen belongs to something else entirely",
+  "symptoms": {
+   "dev": "In distro/_distro.py, distro release info is showing some other setting instead of the right one.",
+   "user": "My distro linux distribution distro is showing some other setting instead of the right one.",
+   "vague": "my distro the figure on screen belongs to something else entirely",
+   "terse": "distro release info on my distro is showing some other setting instead of the right one."
+  },
+  "leaks": {
+   "dev": [
+    "info",
+    "release"
+   ],
+   "user": [
+    "distribution",
+    "linux"
+   ],
+   "vague": [],
+   "terse": [
+    "info",
+    "release"
+   ]
+  },
+  "file": "lib/ansible/module_utils/distro/_distro.py",
+  "qname": "LinuxDistribution._distro_release_info",
+  "line": 1310,
+  "before": "if \"cloudlinux\" in distro_info.get(\"name\", \"\").lower():",
+  "after": "if \"cloudlinux\" in distro_info.get(\"cloudlinux\", \"\").lower():"
+ },
+ {
+  "kind": "wrong_dict_key",
+  "symptom": "my action the label and the value underneath it do not match",
+  "symptoms": {
+   "dev": "In action/dnf.py, run picks up the wrong attribute and shows that instead.",
+   "user": "My action action module dnf picks up the wrong attribute and shows that instead.",
+   "vague": "my action the label and the value underneath it do not match",
+   "terse": "run on my action picks up the wrong attribute and shows that instead."
+  },
+  "leaks": {
+   "dev": [
+    "run"
+   ],
+   "user": [
+    "module"
+   ],
+   "vague": [],
+   "terse": [
+    "run"
+   ]
+  },
+  "file": "lib/ansible/plugins/action/dnf.py",
+  "qname": "ActionModule.run",
+  "line": 44,
+  "before": "if facts.get(\"failed\", False):",
+  "after": "if facts.get(\"ansible_facts\", False):"
+ }
+]

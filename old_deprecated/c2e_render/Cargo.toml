@@ -1,0 +1,16 @@
+[package]
+name = "c2e_render"
+version = "0.1.0"
+edition = "2021"
+
+# Deliberately a SEPARATE crate from c2e_extract. The extractor has zero
+# dependencies so it builds anywhere rustc does; if this crate ever fails to
+# build (a rustpython-parser bump, a toolchain quirk), the gate must keep
+# working. Coupling them would trade the extractor's portability for nothing.
+[dependencies]
+rustpython-parser = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,82 @@
+{
+  "204": {
+    "dirs": ["sympy/utilities"],
+    "terms": ["lambdify", "dummify", "matrixsymbol", "syntaxerror", "name", "symbols", "curlyv"]
+  },
+  "205": {
+    "dirs": ["sympy/simplify", "sympy/functions/elementary"],
+    "terms": ["simplify", "rational", "sin", "cos", "matrix", "dot", "acos", "trigsimp"]
+  },
+  "206": {
+    "dirs": ["sympy/printing"],
+    "terms": ["latex", "matrixsymbol", "printer", "subscript", "mathjax", "sum", "index"]
+  },
+  "207": {
+    "dirs": ["sympy/geometry"],
+    "terms": ["idiff", "eq", "derivs", "solve", "diff", "indexerror", "valueerror"]
+  },
+  "208": {
+    "dirs": ["sympy/printing"],
+    "terms": ["product", "pprint", "pretty", "use_unicode", "printer", "printing"]
+  },
+  "209": {
+    "dirs": ["sympy/utilities", "sympy/codegen"],
+    "terms": ["autowrap", "cython", "backend", "codegen", "args", "matrixsymbol", "numpy", "array"]
+  },
+  "210": {
+    "dirs": ["sympy/sets"],
+    "terms": ["intersection", "emptyset", "piecewise", "eq", "duplicates", "sets"]
+  },
+  "211": {
+    "dirs": ["sympy/simplify", "sympy/core"],
+    "terms": ["simplify", "complex", "trigsimp", "futrig", "bottom_up", "comparison", "typeerror", "greedy"]
+  },
+  "212": {
+    "dirs": ["sympy/matrices/expressions"],
+    "terms": ["blockmatrix", "zeromatrix", "block_collapse", "blockmul", "matmul", "blocksizes", "zero"]
+  },
+  "213": {
+    "dirs": ["sympy/core", "sympy/parsing"],
+    "terms": ["eval", "repr", "sympify", "parse_expr", "eval_expr", "attributeerror", "symbol", "eq"]
+  },
+  "214": {
+    "dirs": ["sympy/solvers"],
+    "terms": ["diophantine", "syms", "permute", "order", "solvers"]
+  },
+  "215": {
+    "dirs": ["sympy/ntheory"],
+    "terms": ["nthroot_mod", "root", "mod", "equation", "ntheory", "modulo"]
+  },
+  "216": {
+    "dirs": ["sympy/core"],
+    "terms": ["atoms", "atom", "args", "leaf", "node", "subclasses"]
+  },
+  "217": {
+    "dirs": ["sympy/matrices/expressions", "sympy/matrices"],
+    "terms": ["blockdiagmatrix", "matrix", "as_explicit", "entry", "dense", "typeerror", "subscriptable"]
+  },
+  "218": {
+    "dirs": ["sympy/polys"],
+    "terms": ["sqf", "sqf_list", "multiplicity", "factors", "poly", "polynomials"]
+  },
+  "219": {
+    "dirs": ["sympy/utilities"],
+    "terms": ["uniq", "iterables", "list", "modify", "runtimeerror", "remove"]
+  },
+  "220": {
+    "dirs": ["sympy/matrices/expressions"],
+    "terms": ["blockmatrix", "matrixsymbol", "element", "simplify", "matrices"]
+  },
+  "221": {
+    "dirs": ["sympy/polys"],
+    "terms": ["dup_zz_mignotte_bound", "dmp_zz_mignotte_bound", "knuth_cohen", "bound", "factortools", "polynomials"]
+  },
+  "222": {
+    "dirs": ["sympy/physics/mechanics", "sympy/physics/vector"],
+    "terms": ["point", "vel", "velocity", "referenceframe", "orientnew", "ang_vel_in", "set_pos"]
+  },
+  "223": {
+    "dirs": ["sympy/utilities"],
+    "terms": ["partitions", "iterables", "dictionaries", "yield", "copy", "iterator"]
+  }
+}

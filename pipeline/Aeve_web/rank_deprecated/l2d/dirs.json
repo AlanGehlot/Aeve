@@ -1,0 +1,163 @@
+{
+ "0": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": []
+ },
+ "1": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": [
+   "board.py"
+  ]
+ },
+ "2": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": [
+   "player.py"
+  ]
+ },
+ "3": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": []
+ },
+ "4": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": []
+ },
+ "5": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": [
+   "player.py"
+  ]
+ },
+ "6": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": []
+ },
+ "7": {
+  "dirs": [
+   "ludo",
+   "cli"
+  ],
+  "prefer": [
+   "player.py"
+  ]
+ },
+ "8": {
+  "dirs": [
+   "ludo"
+  ],
+  "prefer": [
+   "board.py",
+   "renderer.py"
+  ]
+ },
+ "9": {
+  "dirs": [
+   "parser",
+   "cli",
+   ""
+  ],
+  "prefer": []
+ },
+ "10": {
+  "dirs": [
+   "parser",
+   "cli",
+   ""
+  ],
+  "prefer": []
+ },
+ "11": {
+  "dirs": [
+   "parser"
+  ],
+  "prefer": []
+ },
+ "12": {
+  "dirs": [
+   "parser"
+  ],
+  "prefer": []
+ },
+ "13": {
+  "dirs": [
+   "parser",
+   "cli"
+  ],
+  "prefer": []
+ },
+ "14": {
+  "dirs": [
+   "codegen",
+   ""
+  ],
+  "prefer": [
+   "linter.py",
+   "patch_grammars.py"
+  ]
+ },
+ "15": {
+  "dirs": [
+   "codegen",
+   "codegen/reverse"
+  ],
+  "prefer": []
+ },
+ "16": {
+  "dirs": [
+   "codegen",
+   "ir"
+  ],
+  "prefer": [
+   "generator.py",
+   "cpp_generator.py"
+  ]
+ },
+ "17": {
+  "dirs": [
+   "llm",
+   "cli"
+  ],
+  "prefer": [
+   "config.py",
+   "mock_provider.py",
+   "base_provider.py",
+   "openai_provider.py"
+  ]
+ },
+ "18": {
+  "dirs": [
+   "codegen/reverse",
+   "ir"
+  ],
+  "prefer": [
+   "model.py"
+  ]
+ },
+ "19": {
+  "dirs": [
+   "llm",
+   "llm/providers"
+  ],
+  "prefer": [
+   "config.py",
+   "mock_provider.py",
+   "base_provider.py",
+   "openai_provider.py"
+  ]
+ }
+}

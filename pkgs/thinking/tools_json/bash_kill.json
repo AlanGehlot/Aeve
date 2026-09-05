@@ -1,0 +1,11 @@
+{
+  "name": "bash_kill",
+  "description": "Stop a background job and everything it spawned. Always stop servers you started once you are done with them.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "job_id": {"type": "string", "description": "The id returned by bash_background."}
+    },
+    "required": ["job_id"]
+  }
+}

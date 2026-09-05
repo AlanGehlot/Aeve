@@ -1,0 +1,296 @@
+{
+  "83": {
+    "dirs": [
+      "django/core/management/commands"
+    ],
+    "terms": [
+      "inspectdb",
+      "related_name",
+      "reverse",
+      "accessor",
+      "clashes",
+      "model",
+      "foreignkey",
+      "onetoonefield"
+    ]
+  },
+  "84": {
+    "dirs": [
+      "django/db/backends/postgresql",
+      "django/core/management/commands"
+    ],
+    "terms": [
+      "dbshell",
+      "psql",
+      "dbname",
+      "options",
+      "command",
+      "database",
+      "postgresql",
+      "client"
+    ]
+  },
+  "85": {
+    "dirs": [
+      "django/db/migrations",
+      "django/core/serializers"
+    ],
+    "terms": [
+      "enum",
+      "flags",
+      "serialization",
+      "regex",
+      "default",
+      "migrations",
+      "serializer",
+      "decompose"
+    ]
+  },
+  "86": {
+    "dirs": [
+      "django/forms"
+    ],
+    "terms": [
+      "empty_form",
+      "empty_permitted",
+      "form_kwargs",
+      "formset",
+      "formset_factory",
+      "render",
+      "keyerror",
+      "kwargs"
+    ]
+  },
+  "87": {
+    "dirs": [
+      "django/utils"
+    ],
+    "terms": [
+      "numberformat",
+      "format",
+      "null",
+      "string",
+      "index",
+      "range",
+      "admin",
+      "number"
+    ]
+  },
+  "88": {
+    "dirs": [
+      "django/contrib/auth",
+      "django/contrib/admin"
+    ],
+    "terms": [
+      "useradmin",
+      "to_field",
+      "passwordresetform",
+      "userchangeform",
+      "password",
+      "help_text",
+      "link",
+      "admin"
+    ]
+  },
+  "89": {
+    "dirs": [
+      "django/forms",
+      "django/contrib/admin"
+    ],
+    "terms": [
+      "modelform",
+      "callable",
+      "default",
+      "arrayfield",
+      "inline",
+      "admin",
+      "tabularinline",
+      "initial"
+    ]
+  },
+  "90": {
+    "dirs": [
+      "django/contrib/sitemaps"
+    ],
+    "terms": [
+      "sitemaps",
+      "items",
+      "valueerror",
+      "callable",
+      "lastmod",
+      "get_latest_lastmod",
+      "empty",
+      "sequence"
+    ]
+  },
+  "91": {
+    "dirs": [
+      "django/core/cache/backends"
+    ],
+    "terms": [
+      "filebasedcache",
+      "has_key",
+      "race",
+      "condition",
+      "filenotfounderror",
+      "exists",
+      "open",
+      "expired"
+    ]
+  },
+  "92": {
+    "dirs": [
+      "django/core/management/commands",
+      "django/contrib/auth"
+    ],
+    "terms": [
+      "migrate",
+      "database",
+      "parameter",
+      "permissions",
+      "router",
+      "tenant",
+      "read",
+      "write"
+    ]
+  },
+  "93": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "filteredrelation",
+      "select_related",
+      "related",
+      "object",
+      "annotate",
+      "tournament",
+      "wrong",
+      "pool"
+    ]
+  },
+  "94": {
+    "dirs": [
+      "django/contrib/admin/templatetags"
+    ],
+    "terms": [
+      "show_save_as_new",
+      "admin",
+      "permission",
+      "has_add_permission",
+      "templatetags",
+      "admin_modify",
+      "save_as_new",
+      "add"
+    ]
+  },
+  "95": {
+    "dirs": [
+      "django/db/migrations"
+    ],
+    "terms": [
+      "migration",
+      "optimizer",
+      "reduce",
+      "alterfield",
+      "addfield",
+      "elidable",
+      "squashed",
+      "optimize"
+    ]
+  },
+  "96": {
+    "dirs": [
+      "django/contrib/admin"
+    ],
+    "terms": [
+      "error",
+      "e108",
+      "list_display",
+      "questionadmin",
+      "fielddoesnotexist",
+      "label_for_field",
+      "non_gfk_field",
+      "admin"
+    ]
+  },
+  "97": {
+    "dirs": [
+      "django/db/migrations"
+    ],
+    "terms": [
+      "squashing",
+      "migrations",
+      "meta",
+      "index_together",
+      "indexes",
+      "transition",
+      "deprecation",
+      "warnings"
+    ]
+  },
+  "98": {
+    "dirs": [
+      "django/template"
+    ],
+    "terms": [
+      "template",
+      "filter",
+      "join",
+      "escape",
+      "autoescape",
+      "off",
+      "string",
+      "safe"
+    ]
+  },
+  "99": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "queryset",
+      "only",
+      "select_related",
+      "reverse",
+      "onetoonefield",
+      "relation",
+      "sql",
+      "fields"
+    ]
+  },
+  "100": {
+    "dirs": [
+      "django/db/models",
+      "django/db/models/sql"
+    ],
+    "terms": [
+      "returning",
+      "ids",
+      "queryset",
+      "bulk_create",
+      "updating",
+      "conflicts",
+      "ignore_conflicts",
+      "update_conflicts"
+    ]
+  },
+  "101": {
+    "dirs": [
+      "django/db/migrations",
+      "django/db/models"
+    ],
+    "terms": [
+      "class",
+      "methods",
+      "nested",
+      "classes",
+      "field",
+      "default",
+      "migrations",
+      "serialize"
+    ]
+  }
+}

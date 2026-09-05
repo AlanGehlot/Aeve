@@ -1,0 +1,76 @@
+{
+  "132": {
+    "dirs": [
+      "xarray/core"
+    ],
+    "terms": [
+      "concat",
+      "missing",
+      "variables",
+      "nan",
+      "outer",
+      "join",
+      "dataset",
+      "align"
+    ]
+  },
+  "133": {
+    "dirs": [
+      "xarray/core"
+    ],
+    "terms": [
+      "unstacked",
+      "dataset",
+      "single",
+      "dim",
+      "variable",
+      "stack",
+      "to_stacked_array",
+      "to_unstacked_dataset"
+    ]
+  },
+  "134": {
+    "dirs": [
+      "xarray/core"
+    ],
+    "terms": [
+      "units",
+      "dataset",
+      "overview",
+      "repr",
+      "formatting",
+      "display",
+      "attributes",
+      "show"
+    ]
+  },
+  "135": {
+    "dirs": [
+      "xarray/core"
+    ],
+    "terms": [
+      "update",
+      "chunked",
+      "dask",
+      "dataarray",
+      "evaluate",
+      "eagerly",
+      "compute"
+    ]
+  },
+  "136": {
+    "dirs": [
+      "xarray/core"
+    ],
+    "terms": [
+      "trailing",
+      "whitespace",
+      "datasetgroupby",
+      "groupby",
+      "repr",
+      "text",
+      "formatting",
+      "grouped"
+    ]
+  }
+}

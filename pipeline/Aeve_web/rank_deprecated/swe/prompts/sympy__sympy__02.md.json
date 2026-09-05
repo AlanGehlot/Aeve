@@ -1,0 +1,271 @@
+{
+  "224": {
+    "dirs": [
+      "sympy/core"
+    ],
+    "terms": [
+      "pow",
+      "evaluate",
+      "complexinfinity",
+      "zoo",
+      "zero",
+      "infinity",
+      "base",
+      "positive"
+    ]
+  },
+  "225": {
+    "dirs": [
+      "sympy/core",
+      "sympy/simplify",
+      "sympy/parsing",
+      "sympy/functions/elementary"
+    ],
+    "terms": [
+      "sympify",
+      "simplify",
+      "ceiling",
+      "evaluate",
+      "parsing",
+      "parse",
+      "consistent",
+      "behavior"
+    ]
+  },
+  "226": {
+    "dirs": [
+      "sympy/physics/units"
+    ],
+    "terms": [
+      "convert_to",
+      "units",
+      "orthogonal",
+      "joule",
+      "second",
+      "base",
+      "expression",
+      "valid"
+    ]
+  },
+  "227": {
+    "dirs": [
+      "sympy/printing",
+      "sympy/physics/continuum_mechanics"
+    ],
+    "terms": [
+      "_print_singularityfunction",
+      "singularityfunction",
+      "exp",
+      "latex",
+      "doprint",
+      "printer",
+      "beam",
+      "shear_force"
+    ]
+  },
+  "228": {
+    "dirs": [
+      "sympy/core",
+      "sympy/functions/elementary",
+      "sympy/polys"
+    ],
+    "terms": [
+      "polynomialerror",
+      "subs",
+      "piecewise",
+      "generators",
+      "sinh",
+      "cosh",
+      "tanh",
+      "exp"
+    ]
+  },
+  "229": {
+    "dirs": [
+      "sympy/parsing/latex"
+    ],
+    "terms": [
+      "latex",
+      "parse",
+      "parse_latex",
+      "fraction",
+      "missing",
+      "brackets",
+      "denominator",
+      "expression"
+    ]
+  },
+  "230": {
+    "dirs": [
+      "sympy/core",
+      "sympy/functions/elementary"
+    ],
+    "terms": [
+      "is_zero",
+      "cosh",
+      "acos",
+      "acosh",
+      "recursionerror",
+      "recursion",
+      "depth",
+      "maximum"
+    ]
+  },
+  "231": {
+    "dirs": [
+      "sympy/polys"
+    ],
+    "terms": [
+      "itermonomials",
+      "monomials",
+      "min_degrees",
+      "max_degrees",
+      "total_degree",
+      "generator",
+      "monom",
+      "optional"
+    ]
+  },
+  "232": {
+    "dirs": [
+      "sympy/solvers"
+    ],
+    "terms": [
+      "solve_poly_system",
+      "univariate",
+      "zero-dimensional",
+      "systems",
+      "finite",
+      "solutions",
+      "gens",
+      "basis"
+    ]
+  },
+  "233": {
+    "dirs": [
+      "sympy/core",
+      "sympy/geometry",
+      "sympy/parsing"
+    ],
+    "terms": [
+      "sympify",
+      "evaluate",
+      "point2d",
+      "imaginary",
+      "coordinates",
+      "permitted",
+      "parse_expr",
+      "eval_expr"
+    ]
+  },
+  "234": {
+    "dirs": [
+      "sympy/simplify",
+      "sympy/matrices/expressions"
+    ],
+    "terms": [
+      "cse",
+      "matrixsymbol",
+      "indexing",
+      "reduced",
+      "subs",
+      "array",
+      "codegen",
+      "strange"
+    ]
+  },
+  "235": {
+    "dirs": [
+      "sympy/printing",
+      "sympy/vector",
+      "sympy/physics/vector"
+    ],
+    "terms": [
+      "pretty_print",
+      "pprint",
+      "vector",
+      "display",
+      "jumbles",
+      "terminal",
+      "unit",
+      "inserting"
+    ]
+  },
+  "236": {
+    "dirs": [
+      "sympy/printing",
+      "sympy/utilities"
+    ],
+    "terms": [
+      "lambdify",
+      "tuple",
+      "printer",
+      "python",
+      "comma",
+      "missing",
+      "element",
+      "integer"
+    ]
+  },
+  "237": {
+    "dirs": [
+      "sympy/physics/units"
+    ],
+    "terms": [
+      "_collect_factor_and_dimension",
+      "dimensionless",
+      "exponent",
+      "dimension",
+      "si",
+      "units",
+      "exp",
+      "valueerror"
+    ]
+  },
+  "238": {
+    "dirs": [
+      "sympy/parsing"
+    ],
+    "terms": [
+      "parse_mathematica",
+      "mathematica",
+      "greek",
+      "characters",
+      "syntaxerror",
+      "ast",
+      "expression",
+      "parse"
+    ]
+  },
+  "239": {
+    "dirs": [
+      "sympy/physics/quantum",
+      "sympy/core"
+    ],
+    "terms": [
+      "tensorproduct",
+      "expand",
+      "_eval_expand_tensorproduct",
+      "scalar",
+      "factors",
+      "commutative",
+      "summands",
+      "quantum"
+    ]
+  },
+  "240": {
+    "dirs": [
+      "sympy/physics/units"
+    ],
+    "terms": [
+      "_collect_factor_and_dimension",
+      "dimension",
+      "equivalent",
+      "addition",
+      "velocity",
+      "acceleration",
+      "time",
+      "units"
+    ]
+  }
+}

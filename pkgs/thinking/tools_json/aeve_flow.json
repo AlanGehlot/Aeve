@@ -1,0 +1,152 @@
+{
+  "name": "aeve_flow",
+  "description": "An intelligent graph-based auto-fixer and code generator. Use this when you have a complex logic requirement. You fill out a JSON intent (describing structural and logic expectations), and aeve_flow will build a Semantic Code Property Graph (CPG) to localize the required changes and apply them safely.\n\nCRITICAL USAGE EXAMPLE:\nIf a file has a bug where it checks `if (seen == NULL)` inside `PyEval_EvalFrameDefault`, but it SHOULD check `seen != NULL`, you first use `aeve_read` to read the code, then call `aeve_flow` with:\n{\n  \"file\": \"ceval.c\",\n  \"intent\": {\n    \"requirement\": \"the PySet_New result is an allocation error check: seen != NULL\",\n    \"language\": \"c\",\n    \"expectations\": [\n      {\n        \"id\": \"null-check\",\n        \"kind\": \"branch\",\n        \"match\": {\"file\": \"ceval.c\", \"scope\": \"PyEval_EvalFrameDefault\", \"left\": \"seen\", \"op\": \"==\"},\n        \"expect\": {\"op\": \"!=\"},\n        \"severity\": \"logic\",\n        \"note\": \"Invert the allocation check so it correctly handles failure.\"\n      }\n    ]\n  }\n}\n",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "description": "Path to the file to fix."
+      },
+      "intent": {
+        "type": "object",
+        "description": "The JSON intent to feed to aeve_flow.",
+        "required": [
+          "requirement",
+          "language",
+          "expectations"
+        ],
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "description": "One-line natural-language statement of the user's intent for this file."
+          },
+          "language": {
+            "type": "string",
+            "description": "Source language of the target file, e.g. python, javascript, go, c, java."
+          },
+          "expectations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "match",
+                "expect",
+                "severity"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Short stable id, e.g. 'promo-row'."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "branch",
+                    "compare",
+                    "call",
+                    "assign",
+                    "return",
+                    "function"
+                  ],
+                  "description": "Which canonical construct this expectation is about."
+                },
+                "match": {
+                  "type": "object",
+                  "description": "How to LOCATE the construct. Must specify `file` and one or more properties. Only fields you set are required to match.",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "description": "The file path containing this construct, e.g. 'src/main.py'."
+                    },
+                    "scope": {
+                      "type": "string",
+                      "description": "The enclosing function/class name to isolate scope, e.g. 'process_admin'."
+                    },
+                    "left": {
+                      "type": "string",
+                      "description": "Left operand text to locate (branch/compare), e.g. 'row'."
+                    },
+                    "op": {
+                      "type": "string",
+                      "description": "Comparison operator to locate, e.g. '=='."
+                    },
+                    "callee": {
+                      "type": "string",
+                      "description": "Called name to locate (call), e.g. 'send_email'."
+                    },
+                    "target": {
+                      "type": "string",
+                      "description": "Assigned variable name to locate (assign), e.g. 'ptr'."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Function name to locate (function)."
+                    }
+                  }
+                },
+                "expect": {
+                  "type": "object",
+                  "description": "What the located construct's value MUST be. CRITICAL: For 'logic' severity bugs (off-by-one, wrong value), you MUST pin the exact literal `value`, `right` operand, or `op`. Do not leave them blank or use vague descriptions.",
+                  "properties": {
+                    "right": {
+                      "type": "string",
+                      "description": "Required exact right-operand text for branch/compare, e.g. '0'."
+                    },
+                    "op": {
+                      "type": "string",
+                      "description": "Required operator, e.g. '=='."
+                    },
+                    "arg_index": {
+                      "type": "integer",
+                      "description": "Which call arg to check (0-based)."
+                    },
+                    "arg": {
+                      "type": "string",
+                      "description": "Required exact text of that arg, e.g. 'user.email'."
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "Required exact assigned or returned value text for assign/return, e.g. 'NULL'."
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "Required runtime type for UNCHECKABLE delegation, e.g. 'generator'."
+                    },
+                    "thread_safe": {
+                      "type": "string",
+                      "description": "Set true to delegate concurrency checks to UNCHECKABLE."
+                    },
+                    "memory_lifetime": {
+                      "type": "string",
+                      "description": "Set 'safe' to delegate UB checks to UNCHECKABLE."
+                    }
+                  }
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "structure",
+                    "logic"
+                  ],
+                  "description": "structure = the construct must exist/be wired; logic = the value/boundary must be exact."
+                },
+                "note": {
+                  "type": "string",
+                  "description": "Optional human note / rationale."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "file",
+      "intent"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "invoke_subagent",
+  "description": "Invokes one or more specialized sub-agents to perform tasks as a Dependency Graph (DAG). Subagents run in parallel unless they have dependencies. Use this to delegate isolated tasks or massive map-reduce generation.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "subagents": {
+        "type": "array",
+        "description": "Array of subagents to invoke.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Unique identifier for this subagent (e.g., 'Agent_DB')."
+            },
+            "role": {
+              "type": "string",
+              "description": "A 2-5 word description of the subagent's role."
+            },
+            "prompt": {
+              "type": "string",
+              "description": "A clear, actionable task description for the subagent. MUST include strict Data Contracts (what to read from aeve_blackboard and what to write)."
+            },
+            "depends_on": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Array of subagent names that must finish before this subagent starts."
+            },
+            "provides": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Optional but recommended: the aeve_blackboard key(s) this subagent will WRITE as its data contract. Dependents are gated on these being present and non-empty, so a subagent that forgets to write them is marked failed instead of letting a dependent read an empty key and hallucinate the interface."
+            }
+          },
+          "required": [
+            "name",
+            "role",
+            "prompt"
+          ]
+        }
+      }
+    },
+    "required": [
+      "subagents"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "failure": "something the code did wrong: data lost, mangled, duplicated, out of order, or a resource held too long",
+  "failure/data-loss": "content dropped, truncated, chopped, emptied or silently discarded on the way through",
+  "failure/corruption": "content mangled, overwritten, clobbered, double counted or normalised into the wrong shape",
+  "failure/ordering": "things arriving or written in the wrong sequence, mismatched between passes, or racing each other",
+  "failure/resource": "handles, sockets, files or memory held open, leaked, stalled, frozen or exhausted under load",
+  "failure/timing": "clocks, timestamps, timeouts, retries, cold starts and anything where the answer depended on when",
+  "change": "what was altered to make a fault stop happening, and the reasoning behind that choice",
+  "change/keying": "what something is named or looked up by: keys, stems, ids, filenames and case folding",
+  "change/limits": "thresholds, caps, budgets, backoffs and replacing a fixed number with something derived",
+  "change/structure": "splitting, separating or reordering the pipeline, pools, channels and passes",
+  "change/caching": "storing a computed result, deferring work to the end of a batch, or avoiding recomputation"
+}

@@ -1,0 +1,82 @@
+{
+  "43": {
+    "dirs": ["django/contrib/auth"],
+    "terms": ["passwordresettokengenerator", "_make_hash_value", "abstractbaseuser", "email", "token", "password", "reset", "hash"]
+  },
+  "44": {
+    "dirs": ["django/db/models", "django/db/models/sql"],
+    "terms": ["resolve_lookup_value", "range", "namedtuple", "query", "iterator", "far", "tuple", "lookup"]
+  },
+  "45": {
+    "dirs": ["django/core/management"],
+    "terms": ["managementutility", "commandparser", "execute_from_command_line", "prog", "prog_name", "argv", "sys", "basename"]
+  },
+  "46": {
+    "dirs": ["django/core/management", "django/core/management/commands"],
+    "terms": ["shell", "exec", "globals", "options", "command", "isatty", "stdin", "select"]
+  },
+  "47": {
+    "dirs": ["django/contrib/admin"],
+    "terms": ["verbose_name_plural", "verbose_name", "inline", "admin", "model", "meta", "default", "plural"]
+  },
+  "48": {
+    "dirs": ["django/dispatch"],
+    "terms": ["send_robust", "signal", "exception", "logger", "log", "receiver", "robust", "catch"]
+  },
+  "49": {
+    "dirs": ["django/db/models"],
+    "terms": ["w042", "autofield", "primary_key", "default_auto_field", "inherit", "inherited", "model", "pk"]
+  },
+  "50": {
+    "dirs": ["django/forms"],
+    "terms": ["modelchoicefield", "invalid_choice", "validationerror", "modelmultiplechoicefield", "choicefield", "pk", "value", "choices"]
+  },
+  "51": {
+    "dirs": ["django/db/models"],
+    "terms": ["foreignkey", "primary_key", "save", "product_id", "sku", "charfield", "assignment", "commit"]
+  },
+  "52": {
+    "dirs": ["django/db/models"],
+    "terms": ["pickle", "dict_keys", "q", "operator", "keys", "in", "cannot", "typeerror"]
+  },
+  "53": {
+    "dirs": ["django/db/models"],
+    "terms": ["exists", "q", "and", "combine", "typeerror", "rand", "operator", "commutative"]
+  },
+  "54": {
+    "dirs": ["django/urls"],
+    "terms": ["resolvermatch", "repr", "functools", "partial", "func", "unwrap", "arguments", "view"]
+  },
+  "55": {
+    "dirs": ["django/db/models"],
+    "terms": ["default_auto_field", "bigautofield", "smallautofield", "subclass", "options", "prepare", "pk_class", "autofield"]
+  },
+  "56": {
+    "dirs": ["django/core/management"],
+    "terms": ["startapp", "validate_name", "basename", "rstrip", "sep", "trailing", "slash", "directory"]
+  },
+  "57": {
+    "dirs": ["django/forms"],
+    "terms": ["boundwidget", "id_for_label", "choicewidget", "subwidgets", "boundfield", "checkboxselectmultiple", "attrs", "auto_id"]
+  },
+  "58": {
+    "dirs": ["django/db/migrations"],
+    "terms": ["models", "bases", "migration", "import", "nameerror", "writer", "makemigrations", "abstract"]
+  },
+  "59": {
+    "dirs": ["django/forms"],
+    "terms": ["nonform", "formsets", "errorlist", "nonfield", "css", "class", "errors", "rendering"]
+  },
+  "60": {
+    "dirs": ["django/db/models", "django/db/models/sql"],
+    "terms": ["defer", "only", "queryset", "clear", "chaining", "deferred", "select", "fields"]
+  },
+  "61": {
+    "dirs": ["django/db/models"],
+    "terms": ["make_hashable", "through_fields", "manytomanyrel", "identity", "limit_choices_to", "tuple", "hash", "proxy"]
+  },
+  "62": {
+    "dirs": ["django/db/models"],
+    "terms": ["manytomanyfield", "related_name", "symmetrical", "self", "referential", "target", "error", "prevent"]
+  }
+}

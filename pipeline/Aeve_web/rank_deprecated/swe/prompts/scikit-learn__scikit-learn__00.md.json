@@ -1,0 +1,70 @@
+{
+  "156": {
+    "dirs": ["sklearn/linear_model"],
+    "terms": ["ridgeclassifiercv", "store_cv_values", "cv_values", "ridge", "alpha", "normalize", "fit", "init"]
+  },
+  "157": {
+    "dirs": ["sklearn/utils"],
+    "terms": ["warn_on_dtype", "check_array", "dataframe", "pandas", "dataconversionwarning", "object", "float64", "validation"]
+  },
+  "158": {
+    "dirs": ["sklearn/mixture"],
+    "terms": ["n_components", "n_clusters", "labels_", "fit_predict", "mixture", "clusterer", "probabilistic", "predict"]
+  },
+  "159": {
+    "dirs": ["sklearn/preprocessing"],
+    "terms": ["onehotencoder", "handle_unknown", "categories_", "transform", "fit", "ignore", "string", "valueerror"]
+  },
+  "160": {
+    "dirs": ["sklearn/mixture"],
+    "terms": ["gaussianmixture", "predict", "fit_predict", "n_init", "n_components", "mixture", "assert_array_equal", "mismatch"]
+  },
+  "161": {
+    "dirs": ["sklearn/decomposition"],
+    "terms": ["kernelpca", "rbf", "n_components", "fit_transform", "copy_x", "n_jobs", "signs", "eigenvectors"]
+  },
+  "162": {
+    "dirs": ["sklearn/ensemble"],
+    "terms": ["isolationforest", "warm_start", "basebagging", "n_estimators", "baseforest", "randomforestclassifier", "fit", "init"]
+  },
+  "163": {
+    "dirs": ["sklearn/metrics", "sklearn/feature_selection"],
+    "terms": ["_estimate_mi", "discrete_features", "auto", "mutual_info_score", "mutual_info_classif", "mutual_info_regression", "indices", "mask"]
+  },
+  "164": {
+    "dirs": ["sklearn/utils", "sklearn/linear_model", "sklearn/base"],
+    "terms": ["print_changed_only", "logisticregressioncv", "set_config", "repr", "truth", "valueerror", "ambiguous", "vector"]
+  },
+  "165": {
+    "dirs": ["sklearn/ensemble"],
+    "terms": ["votingclassifier", "fit", "sample_weight", "estimator", "none", "set_params", "weights", "logisticregression"]
+  },
+  "166": {
+    "dirs": ["sklearn/linear_model"],
+    "terms": ["logisticregressioncv", "refit", "indexerror", "coefs_paths", "best_indices", "folds", "cs_", "fit"]
+  },
+  "167": {
+    "dirs": ["sklearn/neighbors", "sklearn/utils"],
+    "terms": ["neighborhoodcomponentsanalysis", "n_components", "tol", "check_param", "gridsearchcv", "pipeline", "validation", "type"]
+  },
+  "168": {
+    "dirs": ["sklearn/svm"],
+    "terms": ["_sparse_fit", "svr", "support_vectors_", "zerodivisionerror", "dual_coef_indices", "dual_coef_", "csr_matrix", "empty"]
+  },
+  "169": {
+    "dirs": ["sklearn/cluster"],
+    "terms": ["affinitypropagation", "cluster_centers_indices_", "labels_", "max_iter", "converged", "n_iter_", "affinity", "euclidean"]
+  },
+  "170": {
+    "dirs": ["sklearn/metrics/cluster", "sklearn/metrics"],
+    "terms": ["mutual_info_score", "validation", "clustering", "object", "string", "float", "valueerror", "regression"]
+  },
+  "171": {
+    "dirs": ["sklearn/compose"],
+    "terms": ["columntransformer", "pandas", "set_output", "passthrough", "categorical_features", "_iter", "_add_prefix_for_feature_names_out", "empty"]
+  },
+  "172": {
+    "dirs": ["sklearn/pipeline", "sklearn/utils"],
+    "terms": ["featureunion", "make_union", "pandas", "transform_output", "set_output", "_wrap_data_with_container", "fit_transform", "union"]
+  }
+}
