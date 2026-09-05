@@ -1,4 +1,0 @@
-{
-  "keywords": ["gios", "async_setup_entry", "return", "True", "False", "setup", "bool", "init"],
-  "llm_code": "async def async_setup_entry(hass, entry):\n    client = api(entry.data)\n    try:\n        await client.connect()\n    except Exception:\n        raise Error\n    coordinator = data_update_coordinator(hass, client)\n    await hass.async_forward_entry_setups(entry)\n    return True\n"
-}

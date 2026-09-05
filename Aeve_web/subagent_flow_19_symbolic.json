@@ -1,8 +1,0 @@
-[
-  {
-    "id": 19,
-    "symptom": "Panel won't arm. It keeps rejecting my pin but I know it's right.",
-    "flow_pseudo_code": "def validate_pin(self, %input_pin%):\n    if self.%lockout_active%():\n        return False\n    return str(%input_pin%) == str(self.%stored_pin%)",
-    "possible_names": ["alarm_control_panel", "security_system", "keypad"]
-  }
-]

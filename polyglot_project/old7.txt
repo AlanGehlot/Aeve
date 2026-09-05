@@ -1,5 +1,0 @@
-std::string hashPassword(std::string input) {
-    // BUG: Does nothing to the input
-    std::string hashed = input;
-    return hashed;
-}

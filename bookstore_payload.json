@@ -1,7 +1,0 @@
-{
-  "tool": "aeve_read",
-  "args": { 
-     "file": "D:\\Aeve\\bench_repos\\benchmark\\tmp.benchmarks\\exercism\\python\\exercises\\practice\\book-store\\book_store.py",
-     "marker": "total" 
-  }
-}

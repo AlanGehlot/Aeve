@@ -1,7 +1,0 @@
-{
-  "target_function_name": "async setup entry",
-  "keywords": ["gios", "async_setup_entry", "return", "True", "False", "setup", "bool", "init"],
-  "expected_logic": [
-    {"action": "return", "expected_value": "TRUE"}
-  ]
-}
