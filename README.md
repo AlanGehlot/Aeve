@@ -98,6 +98,61 @@ edit), `multi_edit` (transactional), `search_memory`, `list_checkpoints`,
 Project-level: `AEVE_RULES.md` (standing instructions, auto-learned from
 "from now on…" messages) and `.aeve/hooks.json` (lifecycle hooks).
 
+## Privacy — what Aeve reads, and what leaves your machine
+
+Aeve is a local application. There is no Aeve account and no Aeve backend; the
+only network destinations are the ones **you** configure.
+
+**What it reads.** Only the folders you add as a project (`paths[]` in
+`settings.json`; the edit sandbox is `paths[0]`). `security.safe_join` rejects
+absolute paths and anything escaping the root, symlinks included, and `filesel`
+skips `.gitignore`d files, build debris and vendored trees.
+
+**What leaves the machine — the part worth knowing.** Your source code does.
+Symbol maps, function bodies, diffs and tool output go to whichever model you set
+in `models.*`, and that is by far the largest data flow in the system. Everything
+else is small next to it:
+
+| destination | what goes | when |
+|---|---|---|
+| your model provider (`models.*`) | prompts: source, symbol maps, diffs, tool output | every model call |
+| MCP servers in `mcp_config.json` | whatever those tools take | only ones you configure |
+| openrouter.ai | the OAuth key exchange | only if you sign in with OpenRouter |
+
+That is the whole list. Aeve has **no web access**: there is no search or
+fetch-a-URL tool in the registered set, so nothing it reads from your project can
+be posted anywhere except a model prompt.
+
+**Secrets are scrubbed on the way out.** `security.redact` strips PEM private
+keys, JWTs, bearer and basic auth headers, database URLs, AWS secrets and
+`KEY=value`-shaped assignments from anything heading for a log, the UI, or a
+model prompt. It errs aggressive on purpose: a value wrongly masked in a log is
+cosmetic, a key that reaches a provider is not recoverable.
+
+**You can run it with nothing leaving at all.** Point `models.api_base` at a
+local OpenAI-compatible server — Ollama, LM Studio, llama.cpp, vLLM — and no code
+goes anywhere. An Ollama launcher is bundled for exactly this.
+
+**What stays local, always.** API keys, encrypted at rest (DPAPI on Windows,
+Fernet elsewhere). Conversations, the memory database, and checkpoints — a shadow
+git repo under `.aeve/checkpoints`; your own `.git` is never touched.
+
+**The local server is authenticated.** `aeve-server` binds `127.0.0.1`, but
+loopback is not access control: every process on the machine can reach a loopback
+port, and any web page you visit can POST to it. Since this API can run shell
+commands, it requires a token header and checks the request origin.
+
+**What it can do to your machine.** The `bash` tool classifies *every* command in
+a line — not just the first — as ALLOW / CONFIRM / DENY, and
+`behaviour.auto_approve` sets how far up the risk ladder something runs without
+asking: `off` / `workspace` / `machine` / `network` / `all`. A command needing
+approval with no approval channel available is refused, never silently allowed,
+and every auto-approval is written to the run log.
+
+**If the code is not yours** — a client's, under NDA, or holding production
+secrets — the model calls are the thing to think about, not the file reads. That
+is the flow that leaves the building.
+
 ## Chat commands
 
 `/undo` · `/checkpoints` · `/resume` · `/commit` · `/review` · `/stop` ·
