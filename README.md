@@ -6,9 +6,9 @@ with refusal on ambiguity**. Claude Code's Edit tool is exact-match-only;
 aider-family tools fuzzy-match and take the first hit. Aeve fuzzy-matches AND
 refuses when the target is ambiguous — measured at 0% wrong-function edits on
 ambiguous anchors, vs 39% for aider on the same 3,252-trial benchmark.
-## What using it feels like
+## THIS PROJECT IS NOT RELIABLE AND ONLY WAS MADE IN MY FREE TIME DO NOT USE IT FOR PROFESSIONAL OR ANY KIND OF USAGE, ITS UNSTABLE! IT IS FULLY WRITTEN BY ME AI IS USED FOR DEBUGGING, COMMENTING AND DOCUMENTATION. 
 
-- **State-of-the-art Accuracy.** Achieves a 99.3% pass rate on the Aider-Exercism Python benchmark using Gemini 3.1 Pro (High), significantly outperforming standard search-and-replace architectures. See [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) for full details.
+- **Accuracy.** Achieves a 99.3% pass rate on the Aider-Exercism Python benchmark using Gemini 3.1 Pro (High), significantly outperforming standard search-and-replace architectures. See [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) for full details.( NOT RELIABLE, NEVER DID FULL ON IN DEPTH TESTING, ITS JUST A FUN PROJECT NOT A SERIOUS PROJECT. IT IS JUST TO TEST MY KNOWLEDGE)
 - **Everything is undoable.** A checkpoint is taken automatically at every
   task start and before every batch of edits (a shadow git repo under
   `.aeve/checkpoints` — your own `.git` is never touched). `/undo` reverts the
